@@ -1,138 +1,158 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+@extends('layouts.app')
 
-    <title>NekoMang — Главная страница</title>
+@section('title', 'Главная')
 
-    <link rel="stylesheet"
-          href="{{ asset('css/auth.css') }}">
-</head>
-<body>
+@section('description', 'NekoMang — информационная система для чтения манги онлайн.')
 
-<header class="header">
+@section('body-class', 'home-body')
 
-    <a href="{{ route('home') }}" class="logo">
-        NekoMang
-    </a>
+@push('styles')
+    <link
+        rel="stylesheet"
+        href="{{ asset('nekomang/css/custom/home.css') }}"
+    >
+@endpush
 
-</header>
+@section('content')
 
-<main class="auth-container">
+    <div class="home-page">
 
-    <section class="auth-card">
+        {{-- Main banner --}}
 
-        @if (session('success'))
+        <section class="home-hero">
 
-            <div class="success-message" role="status">
-                {{ session('success') }}
-            </div>
+            <div class="layout-container home-hero-content">
 
-        @endif
+                <h1 class="home-hero-title">
+                    Читайте лучшие манги онлайн бесплатно
+                </h1>
 
-        <h1>Добро пожаловать в NekoMang!</h1>
-
-        <p class="subtitle">
-            Информационная система для чтения манги
-        </p>
-
-        @guest
-
-            <p>
-                Вы находитесь на сайте как гость.
-            </p>
-
-            <p class="auth-link">
-                <a href="{{ route('login') }}">
-                    Войти
-                </a>
-            </p>
-
-            <p class="auth-link">
-                <a href="{{ route('register') }}">
-                    Зарегистрироваться
-                </a>
-            </p>
-
-        @endguest
-
-        @auth
-
-            <div class="success-message">
-                Вы авторизованы в системе.
-            </div>
-
-            <p>
-                <strong>Имя пользователя:</strong>
-                {{ auth()->user()->username }}
-            </p>
-
-            <p>
-                <strong>Электронная почта:</strong>
-                {{ auth()->user()->email }}
-            </p>
-
-            <p>
-                <strong>Роль:</strong>
-                {{ auth()->user()->role->name }}
-            </p>
-
-            <p class="auth-link">
-
-                <a href="{{ route('profile.index') }}">
-                    Личный кабинет
-                </a>
-
-            </p>
-
-            @if (auth()->user()->isAdmin())
-
-                <div class="success-message">
-                    Вы вошли как администратор.
-                </div>
-
-                <p class="auth-link">
-
-                    <a href="{{ route('admin.dashboard') }}">
-                        Панель администратора
-                    </a>
-
+                <p class="home-hero-description">
+                    Откройте для себя новые истории,
+                    любимые произведения и увлекательные главы.
+                    Читайте мангу онлайн без обязательной регистрации.
                 </p>
+
+            </div>
+
+        </section>
+
+        {{-- Manga categories --}}
+
+        <section
+            class="layout-container home-section"
+            aria-labelledby="categories-title"
+        >
+
+            <h2
+                class="home-section-title"
+                id="categories-title"
+            >
+                Категории
+            </h2>
+
+            <div class="home-section-line"></div>
+
+            @if ($categories->isNotEmpty())
+
+                <div class="home-categories">
+
+                    @foreach ($categories as $category)
+
+                        <a
+                            href="{{ route('catalog.index', [
+                                'genre' => $category['slug']
+                            ]) }}"
+                            class="home-category-card"
+                            aria-label="Открыть жанр: {{ $category['name'] }}"
+                        >
+
+                            <img
+                                class="home-category-image"
+                                src="{{ asset('nekomang/img/' . $category['image']) }}"
+                                alt=""
+                                width="134"
+                                height="96"
+                                loading="lazy"
+                            >
+
+                            <h3 class="home-category-title">
+                                {{ $category['name'] }}
+                            </h3>
+
+                        </a>
+
+                    @endforeach
+
+                </div>
 
             @else
 
-                <p>
-                    Вы вошли как читатель.
-                </p>
+                <div class="home-empty">
+                    Категории пока отсутствуют.
+                </div>
 
             @endif
 
-            <form action="{{ route('logout') }}"
-                  method="POST">
+        </section>
 
-                @csrf
+        {{-- Popular and new manga --}}
 
-                <button type="submit"
-                        class="submit-button">
+        @foreach ([
+            [
+                'id' => 'popular-manga',
+                'title' => 'Популярные манги',
+                'items' => $popularManga,
+            ],
+            [
+                'id' => 'new-manga',
+                'title' => 'Новые манги',
+                'items' => $newManga,
+            ],
+        ] as $section)
 
-                    Выйти из аккаунта
+            <section
+                class="layout-container home-section"
+                aria-labelledby="{{ $section['id'] }}-title"
+            >
 
-                </button>
+                <h2
+                    class="home-section-title"
+                    id="{{ $section['id'] }}-title"
+                >
+                    {{ $section['title'] }}
+                </h2>
 
-            </form>
+                <div class="home-section-line"></div>
 
-        @endauth
+                @if ($section['items']->isNotEmpty())
 
-    </section>
+                    <div class="home-manga-grid">
 
-</main>
+                        @foreach ($section['items'] as $manga)
 
-<footer class="footer">
-    &copy; {{ date('Y') }} NekoMang
-</footer>
+                            <x-manga-card
+                                :manga="$manga"
+                                variant="home"
+                            />
 
-</body>
-</html>
+                        @endforeach
+
+                    </div>
+
+                @else
+
+                    <div class="home-empty">
+                        Манга пока отсутствует.
+                    </div>
+
+                @endif
+
+            </section>
+
+        @endforeach
+
+    </div>
+
+@endsection

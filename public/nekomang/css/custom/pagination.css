@@ -1,0 +1,488 @@
+
+/* =========================================================
+   NekoMang — Catalog Pagination
+   ========================================================= */
+
+
+/* =========================================================
+   Catalog results information
+   ========================================================= */
+
+.catalog-results-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    min-width: 0;
+}
+
+.catalog-results-page {
+    margin: 0;
+    color: var(--color-muted, #737373);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   Pagination container
+   ========================================================= */
+
+.nekomang-pagination {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+
+    width: 100%;
+    min-width: 0;
+
+    margin-top: 40px;
+    padding: 28px 16px 10px;
+
+    text-align: center;
+}
+
+
+/* =========================================================
+   Pagination results information
+   ========================================================= */
+
+.nekomang-pagination-info {
+    width: 100%;
+    min-width: 0;
+}
+
+.nekomang-pagination-results {
+    margin: 0;
+
+    color: var(--color-muted, #737373);
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.nekomang-pagination-results strong {
+    color: var(--color-dark, #1A1A2E);
+    font-weight: 700;
+}
+
+
+/* =========================================================
+   Pagination navigation
+   ========================================================= */
+
+.nekomang-pagination-nav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+}
+
+.nekomang-pagination-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    gap: 8px;
+
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.nekomang-pagination-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =========================================================
+   Pagination buttons
+   ========================================================= */
+
+.nekomang-pagination-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 44px;
+    min-height: 44px;
+
+    padding: 8px 12px;
+
+    background: var(--color-white, #FFFFFF);
+
+    color: var(--color-dark, #1A1A2E);
+
+    border: 1px solid var(--color-border, #E0E0E0);
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+/* =========================================================
+   Button hover state
+   ========================================================= */
+
+a.nekomang-pagination-link:hover {
+    background: #FFF0F0;
+
+    color: var(--color-dark, #1A1A2E);
+
+    border-color: var(--color-primary, #FF6B6B);
+
+    box-shadow: 0 3px 8px rgba(26, 26, 46, 0.08);
+}
+
+
+/* =========================================================
+   Current page
+   ========================================================= */
+
+.nekomang-pagination-link.is-active {
+    background: var(--color-primary, #FF6B6B);
+
+    color: var(--color-dark, #1A1A2E);
+
+    border-color: var(--color-primary, #FF6B6B);
+
+    font-weight: 700;
+
+    cursor: default;
+}
+
+
+/* =========================================================
+   Previous and next arrows
+   ========================================================= */
+
+.nekomang-pagination-arrow {
+    padding: 8px;
+}
+
+.nekomang-pagination-arrow svg {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   Disabled buttons
+   ========================================================= */
+
+.nekomang-pagination-link.is-disabled {
+    background: #EDEDED;
+
+    color: #777777;
+
+    border-color: #E0E0E0;
+
+    cursor: not-allowed;
+
+    box-shadow: none;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   Pagination separator
+   ========================================================= */
+
+.nekomang-pagination-dots {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 28px;
+    min-height: 44px;
+
+    padding: 4px;
+
+    color: var(--color-muted, #737373);
+
+    font-size: 15px;
+    font-weight: 600;
+
+    user-select: none;
+}
+
+
+/* =========================================================
+   Current page information
+   ========================================================= */
+
+.nekomang-pagination-current {
+    margin: 0;
+
+    color: var(--color-muted, #737373);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+
+/* =========================================================
+   Invalid page warning
+   ========================================================= */
+
+.catalog-page-warning {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin: 24px 0;
+    padding: 18px 22px;
+
+    background: #FFFBEB;
+
+    color: #92400E;
+
+    border: 1px solid #FCD34D;
+    border-radius: 10px;
+}
+
+.catalog-page-warning-content {
+    display: flex;
+    align-items: center;
+
+    flex: 1 1 240px;
+
+    gap: 12px;
+
+    min-width: 0;
+}
+
+.catalog-page-warning-content svg {
+    flex-shrink: 0;
+}
+
+.catalog-page-warning-content p {
+    margin: 0;
+
+    font-size: 14px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.catalog-page-warning-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+
+    padding: 10px 16px;
+
+    background: #FFFFFF;
+
+    color: #92400E;
+
+    border: 1px solid #FCD34D;
+    border-radius: 8px;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.catalog-page-warning-link:hover {
+    background: #FEF3C7;
+    border-color: #D97706;
+}
+
+
+/* =========================================================
+   Reset all parameters
+   ========================================================= */
+
+.catalog-reset-all {
+    display: flex;
+    justify-content: flex-end;
+
+    margin-top: 20px;
+}
+
+
+/* =========================================================
+   Keyboard accessibility
+   ========================================================= */
+
+a.nekomang-pagination-link:focus-visible,
+.catalog-page-warning-link:focus-visible {
+    outline: 3px solid var(--color-dark, #1A1A2E);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   Tablet layout
+   ========================================================= */
+
+@media (max-width: 780px) {
+
+    .nekomang-pagination {
+        margin-top: 30px;
+        padding-top: 20px;
+    }
+
+    .nekomang-pagination-list {
+        gap: 6px;
+    }
+
+    .catalog-results-meta {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================================
+   Mobile layout
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .catalog-page-warning {
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 12px;
+
+        padding: 15px;
+    }
+
+    .catalog-page-warning-content {
+        flex: 0 1 auto;
+    }
+
+    .catalog-page-warning-link {
+        width: 100%;
+    }
+
+    .catalog-reset-all {
+        justify-content: stretch;
+    }
+
+    .catalog-reset-all .catalog-reset-search {
+        width: 100%;
+    }
+
+}
+
+
+/* =========================================================
+   Small mobile layout
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .nekomang-pagination {
+        gap: 14px;
+
+        margin-top: 24px;
+        padding: 16px 0 5px;
+    }
+
+    .nekomang-pagination-list {
+        gap: 5px;
+    }
+
+    .nekomang-pagination-link {
+        min-width: 44px;
+        min-height: 44px;
+
+        padding: 6px 9px;
+
+        font-size: 13px;
+    }
+
+    .nekomang-pagination-arrow {
+        padding: 6px;
+    }
+
+    .nekomang-pagination-arrow svg {
+        width: 16px;
+        height: 16px;
+    }
+
+    .nekomang-pagination-dots {
+        min-width: 22px;
+
+        padding: 2px;
+
+        font-size: 13px;
+    }
+
+    .nekomang-pagination-results {
+        font-size: 13px;
+    }
+
+    .nekomang-pagination-current {
+        font-size: 12px;
+    }
+
+    .catalog-results-page {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   Reduced motion accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .nekomang-pagination-link,
+    .catalog-page-warning-link {
+        transition: none;
+    }
+
+}

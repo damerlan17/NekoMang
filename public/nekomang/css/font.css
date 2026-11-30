@@ -1,0 +1,152 @@
+
+/* =========================================
+   NekoMang — Footer
+   ========================================= */
+
+.site-footer {
+    flex-shrink: 0;
+
+    width: 100%;
+
+    padding: 28px 0;
+
+    background-color: #1A1A2E;
+    color: #FFFFFF;
+
+    font-family: 'Inter', sans-serif;
+}
+
+/* Контейнер подвала */
+
+.site-footer .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+/* Авторские права */
+
+.site-footer .footer-copyright {
+    margin: 0;
+
+    color: #FFFFFF;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* Навигация */
+
+.site-footer .footer-navigation {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+
+    gap: 24px;
+}
+
+/* Навигационные ссылки */
+
+.site-footer .footer-link {
+    color: #FF6B6B;
+
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.6;
+
+    text-decoration: none;
+
+    transition: color 0.2s ease;
+}
+
+/* Наведение на ссылку */
+
+.site-footer a.footer-link:hover {
+    color: #FFFFFF;
+}
+
+/* Активная страница */
+
+.site-footer .footer-link.is-active {
+    color: #FFFFFF;
+
+    text-decoration: underline;
+    text-underline-offset: 5px;
+}
+
+/* Недоступные разделы */
+
+.site-footer .footer-link.is-disabled {
+    color: #A2A2A2;
+
+    cursor: default;
+}
+
+/* Управление с клавиатуры */
+
+.site-footer a.footer-link:focus-visible {
+    outline: 2px solid #FF6B6B;
+    outline-offset: 5px;
+
+    border-radius: 2px;
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+
+    .site-footer .footer-inner {
+        flex-direction: column;
+        justify-content: center;
+
+        gap: 20px;
+    }
+
+    .site-footer .footer-copyright {
+        text-align: center;
+    }
+
+    .site-footer .footer-navigation {
+        justify-content: center;
+
+        gap: 16px 24px;
+    }
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 480px) {
+
+    .site-footer {
+        padding: 24px 0;
+    }
+
+    .site-footer .footer-inner {
+        gap: 16px;
+    }
+
+    .site-footer .footer-copyright {
+        font-size: 13px;
+    }
+
+    .site-footer .footer-navigation {
+        gap: 12px 18px;
+    }
+
+    .site-footer .footer-link {
+        font-size: 13px;
+    }
+}
+
+/* Уменьшение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-footer .footer-link {
+        transition: none;
+    }
+}

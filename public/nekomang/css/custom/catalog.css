@@ -1,0 +1,686 @@
+
+/* =========================================================
+   NekoMang — Responsive Catalog
+   ========================================================= */
+
+.catalog-page {
+    width: 100%;
+    min-width: 0;
+    padding-top: clamp(24px, 3.75vw, 54px);
+    padding-bottom: clamp(35px, 5.8vw, 83px);
+}
+
+.catalog-intro {
+    text-align: center;
+}
+
+.catalog-title {
+    margin: 0;
+    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--color-text, #1A1A2E);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.catalog-description {
+    max-width: 1000px;
+    margin: clamp(16px, 2.4vw, 34px) auto 0;
+    font-size: clamp(1rem, 1.5vw, 1.3125rem);
+    line-height: 1.6;
+    color: var(--color-muted, #737373);
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Filter panel
+   ========================================================= */
+
+.catalog-filter-panel {
+    width: 100%;
+    min-width: 0;
+    margin-top: clamp(24px, 4.7vw, 68px);
+    padding: clamp(14px, 2vw, 28px);
+    background-color: #FFFFFF;
+    border-radius: 15px;
+}
+
+.catalog-filter-form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 1.7vw, 24px);
+    min-width: 0;
+}
+
+.catalog-filter-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+}
+
+.catalog-filter-label {
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--color-text, #1A1A2E);
+    overflow-wrap: anywhere;
+}
+
+.catalog-filter-select {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 50px;
+    padding: 10px 12px;
+    background-color: #FFFFFF;
+    color: var(--color-text, #1A1A2E);
+    border: 1px solid #9CA3AF;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.catalog-filter-select:not(:disabled):hover {
+    border-color: #B53E3E;
+}
+
+.catalog-filter-select:disabled {
+    background-color: #F5F5F5;
+    color: #737373;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.catalog-filter-note {
+    margin: 20px 0 0;
+    color: var(--color-muted, #737373);
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Filter actions
+   ========================================================= */
+
+.catalog-filter-actions {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 12px;
+}
+
+.catalog-filter-submit,
+.catalog-filter-reset,
+.catalog-reset-search,
+.catalog-show-all {
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 12px 20px;
+    border: 1px solid #FF6B6B;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: none;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.catalog-filter-submit,
+.catalog-show-all {
+    background-color: #FF6B6B;
+    color: #1A1A2E;
+}
+
+.catalog-filter-submit:hover,
+.catalog-show-all:hover {
+    background-color: #F05D5D;
+    border-color: #F05D5D;
+}
+
+.catalog-filter-reset,
+.catalog-reset-search {
+    background-color: #FFFFFF;
+    color: #B53E3E;
+}
+
+.catalog-filter-reset:hover,
+.catalog-reset-search:hover {
+    background-color: #FFF0F0;
+}
+
+/* =========================================================
+   Active filters
+   ========================================================= */
+
+.catalog-active-filters {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 16px;
+    margin: 24px 0;
+    padding: clamp(14px, 1.6vw, 22px);
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 10px;
+}
+
+.catalog-active-filters-content {
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: column;
+    min-width: 0;
+    gap: 10px;
+}
+
+.catalog-active-filters-title {
+    color: #666666;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.catalog-filter-tags {
+    display: flex;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 8px;
+}
+
+.catalog-filter-tag {
+    display: inline-flex;
+    max-width: 100%;
+    min-width: 0;
+    padding: 8px 12px;
+    background-color: #FFF0F0;
+    color: #B53E3E;
+    border: 1px solid #FFD1D1;
+    border-radius: 20px;
+    font-size: 13px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Catalog results
+   ========================================================= */
+
+.catalog-results {
+    width: 100%;
+    min-width: 0;
+    margin-top: clamp(24px, 3vw, 40px);
+}
+
+.catalog-results-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 15px;
+    margin-bottom: 24px;
+}
+
+.catalog-results-title {
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--color-text, #1A1A2E);
+    overflow-wrap: anywhere;
+}
+
+.catalog-results-count {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+    color: #666666;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Responsive manga grid
+   ========================================================= */
+
+.catalog-grid {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    align-items: stretch;
+    gap: clamp(12px, 1.6vw, 24px);
+}
+
+/* =========================================================
+   Manga cards
+   ========================================================= */
+
+.catalog-card {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    padding: clamp(10px, 1.2vw, 18px);
+    gap: clamp(8px, 1vw, 15px);
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    color: var(--color-text, #1A1A2E);
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.catalog-card-cover {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 14;
+    flex-shrink: 0;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 6px;
+    background-color: #E5E7EB;
+}
+
+.catalog-card-placeholder {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    aspect-ratio: 11 / 14;
+    flex-shrink: 0;
+    padding: clamp(6px, 1vw, 15px);
+    background-color: #1A1A2E;
+    color: #FF6B6B;
+    border-radius: 6px;
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.catalog-card-title {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+    font-weight: 700;
+    line-height: 1.45;
+    color: var(--color-text, #1A1A2E);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+.catalog-card-chapters {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    color: #666666;
+    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Manga statuses
+   ========================================================= */
+
+.catalog-card-status {
+    align-self: flex-start;
+    max-width: 100%;
+    min-width: 0;
+    padding: 6px 10px;
+    border-radius: 15px;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.catalog-status-ongoing {
+    background-color: #FFF3CD;
+    color: #856404;
+}
+
+.catalog-status-completed {
+    background-color: #DCFCE7;
+    color: #166534;
+}
+
+.catalog-status-hiatus {
+    background-color: #DBEAFE;
+    color: #1D4ED8;
+}
+
+.catalog-status-cancelled {
+    background-color: #FEE2E2;
+    color: #991B1B;
+}
+
+.catalog-status-unknown {
+    background-color: #E5E7EB;
+    color: #4B5563;
+}
+
+/* =========================================================
+   Manga genres
+   ========================================================= */
+
+.catalog-card-genres {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    min-width: 0;
+    gap: 6px;
+    margin-top: auto;
+}
+
+.catalog-card-genre {
+    max-width: 100%;
+    min-width: 0;
+    padding: 4px 8px;
+    background-color: #F5F5F5;
+    color: #595959;
+    border-radius: 5px;
+    font-size: 12px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .catalog-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(26, 26, 46, 0.12);
+    }
+}
+
+/* =========================================================
+   Empty catalog
+   ========================================================= */
+
+.catalog-empty {
+    width: 100%;
+    min-width: 0;
+    padding: clamp(24px, 4vw, 50px) 16px;
+    background-color: #FFFFFF;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.catalog-empty-title {
+    margin: 0 0 15px;
+    color: var(--color-text, #1A1A2E);
+    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.catalog-empty-description {
+    margin: 0;
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.catalog-show-all {
+    margin-top: 20px;
+}
+
+/* =========================================================
+   Search summary
+   ========================================================= */
+
+.catalog-search-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 16px;
+    margin: 24px 0;
+    padding: clamp(14px, 1.6vw, 22px);
+    background-color: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-left: 4px solid #FF6B6B;
+    border-radius: 10px;
+}
+
+.catalog-search-summary > div {
+    min-width: 0;
+    flex: 1 1 200px;
+}
+
+.catalog-search-label {
+    color: #666666;
+    font-size: 14px;
+}
+
+.catalog-search-value {
+    margin-left: 5px;
+    color: #1A1A2E;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Search and filter errors
+   ========================================================= */
+
+.catalog-search-error {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    min-width: 0;
+    gap: 15px;
+    margin: 24px 0;
+    padding: clamp(14px, 1.6vw, 22px);
+    background-color: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+    border-radius: 10px;
+    overflow-wrap: anywhere;
+}
+
+.catalog-search-error p {
+    min-width: 0;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   Medium desktop
+   ========================================================= */
+
+@media (max-width: 1399px) {
+    .catalog-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   Small desktop
+   ========================================================= */
+
+@media (max-width: 1100px) {
+    .catalog-filter-form {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .catalog-filter-field:nth-of-type(3) {
+        grid-column: 1 / -1;
+    }
+}
+
+/* =========================================================
+   Tablet
+   ========================================================= */
+
+@media (max-width: 1000px) {
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+    }
+}
+
+@media (max-width: 780px) {
+    .catalog-grid {
+        gap: 16px;
+    }
+
+    .catalog-results-header {
+        align-items: flex-start;
+    }
+
+    .catalog-filter-select {
+        font-size: 16px;
+    }
+}
+
+/* =========================================================
+   Mobile
+   ========================================================= */
+
+@media (max-width: 600px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .catalog-filter-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .catalog-filter-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalog-filter-submit,
+    .catalog-filter-reset {
+        width: 100%;
+    }
+
+    .catalog-active-filters,
+    .catalog-search-summary,
+    .catalog-search-error {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .catalog-active-filters-content,
+    .catalog-search-summary > div {
+        flex: 0 1 auto;
+    }
+
+    .catalog-reset-search {
+        width: 100%;
+    }
+
+    .catalog-results-header {
+        flex-direction: column;
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   Small phones
+   ========================================================= */
+
+@media (max-width: 480px) {
+    .catalog-grid {
+        gap: 12px;
+    }
+
+    .catalog-card {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .catalog-card-status {
+        padding: 5px 8px;
+    }
+
+    .catalog-card-genre {
+        padding: 4px 6px;
+    }
+
+    .catalog-filter-panel {
+        border-radius: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    .catalog-grid {
+        gap: 10px;
+    }
+
+    .catalog-card {
+        padding: 8px;
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   Keyboard accessibility
+   ========================================================= */
+
+.catalog-filter-select:focus-visible,
+.catalog-filter-submit:focus-visible,
+.catalog-filter-reset:focus-visible,
+.catalog-reset-search:focus-visible,
+.catalog-show-all:focus-visible {
+    outline: 3px solid #B53E3E;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   Reduced motion
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .catalog-card,
+    .catalog-filter-select,
+    .catalog-filter-submit,
+    .catalog-filter-reset,
+    .catalog-reset-search,
+    .catalog-show-all {
+        transition: none;
+    }
+
+    .catalog-card:hover {
+        transform: none;
+    }
+}

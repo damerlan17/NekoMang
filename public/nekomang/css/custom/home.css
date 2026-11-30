@@ -1,0 +1,591 @@
+
+/* =========================================================
+   NekoMang — Home Page
+   ========================================================= */
+
+.home-page {
+    padding-bottom: 83px;
+}
+
+/* =========================================================
+   Main responsive banner
+   ========================================================= */
+
+.home-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: clamp(260px, 31.25vw, 500px);
+
+    padding:
+        clamp(30px, 4vw, 64px)
+        clamp(12px, 2vw, 32px);
+
+    box-sizing: border-box;
+
+    background-color: #494949;
+    color: #FFFFFF;
+
+    text-align: center;
+}
+
+.home-hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 1100px;
+    min-width: 0;
+
+    gap: clamp(18px, 2vw, 25px);
+}
+
+.home-hero-title {
+    width: 100%;
+    max-width: 1000px;
+
+    margin: 0;
+
+    font-size: clamp(1.75rem, 3.8vw, 3.4375rem);
+    font-weight: 700;
+    line-height: 1.3;
+
+    color: #FFFFFF;
+
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+.home-hero-description {
+    width: 100%;
+    max-width: 850px;
+
+    margin: 0;
+
+    font-size: clamp(1rem, 1.46vw, 1.3125rem);
+    font-weight: 400;
+    line-height: 1.7;
+
+    color: #FFFFFF;
+
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+/* =========================================================
+   Home sections
+   ========================================================= */
+
+.home-section {
+    margin-top: 60px;
+}
+
+.home-section-title {
+    margin: 0 0 15px;
+
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #1A1A2E;
+}
+
+.home-section-line {
+    width: 100%;
+    height: 2px;
+
+    margin-bottom: 30px;
+
+    background-color: #FF6B6B;
+}
+
+/* =========================================================
+   Responsive category grid
+   ========================================================= */
+
+.home-categories {
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(12px, 1.5vw, 24px);
+}
+
+/* =========================================================
+   Category cards
+   ========================================================= */
+
+.home-category-card {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+
+    min-height: clamp(140px, 14vw, 180px);
+
+    padding:
+        clamp(12px, 1.5vw, 20px)
+        clamp(8px, 1vw, 12px);
+
+    gap: clamp(10px, 1vw, 15px);
+
+    background-color: #FFFFFF;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    color: #1A1A2E;
+
+    text-decoration: none;
+    text-align: center;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease,
+        background-color 0.2s ease;
+}
+
+/* =========================================================
+   Category images
+   ========================================================= */
+
+.home-category-image {
+    display: block;
+
+    width: clamp(80px, 10vw, 134px);
+    max-width: 100%;
+
+    height: clamp(64px, 7.5vw, 96px);
+
+    flex-shrink: 0;
+
+    object-fit: contain;
+    object-position: center;
+}
+
+/* =========================================================
+   Category titles
+   ========================================================= */
+
+.home-category-title {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    font-size: clamp(0.875rem, 1.15vw, 1rem);
+    font-weight: 700;
+    line-height: 1.4;
+
+    color: #1A1A2E;
+
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+/* =========================================================
+   Category interaction states
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    a.home-category-card:hover {
+        transform: translateY(-4px);
+
+        border-color: #FF6B6B;
+
+        box-shadow:
+            0 8px 20px rgba(26, 26, 46, 0.12);
+    }
+
+    a.home-category-card:hover .home-category-title {
+        color: #B53E3E;
+    }
+}
+
+a.home-category-card:focus-visible {
+    outline: 3px solid #B53E3E;
+    outline-offset: 3px;
+
+    border-color: #B53E3E;
+}
+
+a.home-category-card:active {
+    transform: translateY(0);
+
+    background-color: #FFF0F0;
+}
+
+/* =========================================================
+   Responsive manga grid
+   Shared by popular manga and new manga
+   ========================================================= */
+
+.home-manga-grid {
+    display: grid;
+
+    width: 100%;
+    min-width: 0;
+
+    grid-template-columns:
+        repeat(6, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: clamp(12px, 1.6vw, 24px);
+}
+
+/* =========================================================
+   Responsive manga cards
+   ========================================================= */
+
+.home-manga-card {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: clamp(10px, 1.2vw, 18px);
+
+    gap: clamp(10px, 1vw, 15px);
+
+    background-color: #FFFFFF;
+
+    border-radius: 10px;
+
+    color: #1A1A2E;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+/* =========================================================
+   Manga covers
+   ========================================================= */
+
+.home-manga-cover {
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+
+    aspect-ratio: 11 / 14;
+
+    flex-shrink: 0;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: 6px;
+
+    background-color: #E5E7EB;
+}
+
+/* =========================================================
+   Missing cover placeholder
+   ========================================================= */
+
+.home-manga-placeholder {
+    box-sizing: border-box;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    height: auto;
+
+    aspect-ratio: 11 / 14;
+
+    flex-shrink: 0;
+
+    padding: clamp(6px, 1vw, 15px);
+
+    background-color: #1A1A2E;
+
+    color: #FF6B6B;
+
+    border-radius: 6px;
+
+    font-size: clamp(1rem, 1.5vw, 1.375rem);
+    font-weight: 700;
+    line-height: 1.4;
+
+    text-align: center;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Manga titles
+   ========================================================= */
+
+.home-manga-title {
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+    font-weight: 700;
+    line-height: 1.45;
+
+    color: #1A1A2E;
+
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+}
+
+/* =========================================================
+   Manga chapter count
+   ========================================================= */
+
+.home-manga-chapters {
+    width: 100%;
+    min-width: 0;
+
+    margin: auto 0 0;
+
+    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+    line-height: 1.5;
+
+    color: #737373;
+
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Manga interaction states
+   ========================================================= */
+
+@media (hover: hover) and (pointer: fine) {
+
+    .home-manga-card:hover {
+        transform: translateY(-4px);
+
+        box-shadow:
+            0 8px 20px rgba(26, 26, 46, 0.12);
+    }
+}
+
+/* =========================================================
+   Empty state
+   ========================================================= */
+
+.home-empty {
+    padding: 40px 20px;
+
+    background-color: #FFFFFF;
+
+    color: #737373;
+
+    border-radius: 10px;
+
+    font-size: 16px;
+    line-height: 1.5;
+
+    text-align: center;
+}
+
+/* =========================================================
+   Medium desktop layout
+   ========================================================= */
+
+@media (max-width: 1399px) {
+
+    .home-manga-grid {
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+    }
+}
+
+/* =========================================================
+   Small desktop and tablet categories
+   ========================================================= */
+
+@media (max-width: 1199px) {
+
+    .home-categories {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+}
+
+/* =========================================================
+   Tablet layout
+   ========================================================= */
+
+@media (max-width: 1000px) {
+
+    .home-manga-grid {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 20px;
+    }
+}
+
+/* =========================================================
+   Mobile layout
+   ========================================================= */
+
+@media (max-width: 780px) {
+
+    .home-page {
+        padding-bottom: 50px;
+    }
+
+    .home-section {
+        margin-top: 40px;
+    }
+
+    .home-section-title {
+        font-size: 25px;
+    }
+
+    .home-section-line {
+        margin-bottom: 22px;
+    }
+
+    .home-categories {
+        gap: 15px;
+    }
+
+    .home-category-card {
+        min-height: 150px;
+    }
+
+    .home-manga-grid {
+        gap: 16px;
+    }
+}
+
+/* =========================================================
+   Large phone layout
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .home-manga-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 14px;
+    }
+}
+
+/* =========================================================
+   Small phone layout
+   ========================================================= */
+
+@media (max-width: 480px) {
+
+    .home-page {
+        padding-bottom: 35px;
+    }
+
+    .home-section {
+        margin-top: 30px;
+    }
+
+    .home-section-title {
+        font-size: 22px;
+    }
+
+    .home-categories {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 12px;
+    }
+
+    .home-category-card {
+        min-height: 140px;
+
+        padding: 12px 8px;
+
+        gap: 10px;
+    }
+
+    .home-category-image {
+        width: 90px;
+        height: 70px;
+    }
+
+    .home-category-title {
+        font-size: 0.875rem;
+    }
+
+    .home-manga-grid {
+        gap: 12px;
+    }
+
+    .home-manga-card {
+        padding: 10px;
+
+        gap: 10px;
+    }
+}
+
+/* =========================================================
+   Very small phone layout
+   ========================================================= */
+
+@media (max-width: 360px) {
+
+    .home-manga-grid {
+        gap: 10px;
+    }
+
+    .home-manga-card {
+        padding: 8px;
+
+        gap: 8px;
+    }
+}
+
+/* =========================================================
+   Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-category-card,
+    .home-manga-card {
+        transition: none;
+    }
+
+    a.home-category-card:hover,
+    a.home-category-card:active,
+    .home-manga-card:hover {
+        transform: none;
+    }
+}

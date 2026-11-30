@@ -9,11 +9,15 @@ use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\CatalogController;
 
 // Общедоступные маршруты
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
+
+Route::get('/catalog', [CatalogController::class, 'index'])
+    ->name('catalog.index');
 
 // Маршруты для гостей
 
