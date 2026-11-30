@@ -67,7 +67,7 @@
 
             <p>
                 <strong>Имя пользователя:</strong>
-                {{ auth()->user()->name }}
+                {{ auth()->user()->username }}
             </p>
 
             <p>

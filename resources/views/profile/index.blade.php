@@ -31,7 +31,7 @@
 
         <p>
             <strong>Имя пользователя:</strong>
-            {{ $user->name }}
+            {{ $user->username }}
         </p>
 
         <p>

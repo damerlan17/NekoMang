@@ -21,12 +21,12 @@ class RegisterController extends Controller
     {
         $validated = $request->validate(
             [
-                'name' => [
+                'username' => [
                     'required',
                     'string',
                     'min:3',
                     'max:50',
-                    'unique:users,name',
+                    'unique:users,username',
                 ],
 
                 'email' => [
@@ -51,16 +51,16 @@ class RegisterController extends Controller
                 ],
             ],
             [
-                'name.required' =>
+                'username.required' =>
                     'Введите имя пользователя.',
 
-                'name.min' =>
+                'username.min' =>
                     'Имя должно содержать минимум 3 символа.',
 
-                'name.max' =>
+                'username.max' =>
                     'Имя не должно превышать 50 символов.',
 
-                'name.unique' =>
+                'username.unique' =>
                     'Это имя пользователя уже занято.',
 
                 'email.required' =>
@@ -97,7 +97,7 @@ class RegisterController extends Controller
 
         $user = new User();
 
-        $user->name = $validated['name'];
+        $user->username = $validated['username'];
 
         $user->email = $validated['email'];
 

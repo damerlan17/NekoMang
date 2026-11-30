@@ -15,10 +15,11 @@ class User extends Authenticatable
     protected $table = 'users';
 
     protected $fillable = [
-        'name',
+        'username',
         'email',
         'password',
-        'avatar',
+        'avatar_url',
+        'avatar_alt',
     ];
 
     protected $hidden = [

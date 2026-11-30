@@ -15,7 +15,7 @@ class RegistrationTest extends TestCase
     private function registrationData(): array
     {
         return [
-            'name' => 'NewReader',
+            'username' => 'NewReader',
             'email' => 'newreader@example.com',
             'password' => 'TestPassword123!',
             'password_confirmation' => 'TestPassword123!',
@@ -43,7 +43,7 @@ class RegistrationTest extends TestCase
             'newreader@example.com'
         )->firstOrFail();
 
-        $this->assertSame('NewReader', $user->name);
+        $this->assertSame('NewReader', $user->username);
         $this->assertSame('reader', $user->role->slug);
 
         $this->assertTrue(
@@ -79,13 +79,13 @@ class RegistrationTest extends TestCase
     public function test_duplicate_name_is_rejected(): void
     {
         User::factory()->create([
-            'name' => 'NewReader',
+            'username' => 'NewReader',
         ]);
 
         $this->post(
             route('register.store'),
             $this->registrationData()
-        )->assertSessionHasErrors('name');
+        )->assertSessionHasErrors('username');
     }
 
     public function test_short_password_is_rejected(): void

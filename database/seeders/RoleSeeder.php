@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Models\Role;
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
 
 class RoleSeeder extends Seeder
 {
@@ -21,12 +21,12 @@ class RoleSeeder extends Seeder
         ];
 
         foreach ($roles as $role) {
-            DB::table('roles')->updateOrInsert(
-                ['slug' => $role['slug']],
+            Role::updateOrCreate(
+                [
+                    'slug' => $role['slug'],
+                ],
                 [
                     'name' => $role['name'],
-                    'updated_at' => now(),
-                    'created_at' => now(),
                 ]
             );
         }

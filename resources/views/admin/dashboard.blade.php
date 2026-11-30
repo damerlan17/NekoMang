@@ -31,7 +31,7 @@
 
         <p>
             Добро пожаловать,
-            <strong>{{ auth()->user()->name }}</strong>!
+            <strong>{{ auth()->user()->username }}</strong>!
         </p>
 
         <h2>Статистика системы</h2>

@@ -16,8 +16,15 @@ class UserSeeder extends Seeder
         ]);
 
         if (!$admin->exists) {
-            $admin->name = 'Admin';
-            $admin->password = Hash::make('Admin12345!');
+            $admin->username = 'Admin';
+
+            $admin->password = Hash::make(
+                'Admin12345!'
+            );
+
+            $admin->avatar_url = null;
+
+            $admin->avatar_alt = null;
         }
 
         $admin->role_id = Role::where(
@@ -31,8 +38,15 @@ class UserSeeder extends Seeder
         ]);
 
         if (!$reader->exists) {
-            $reader->name = 'Reader';
-            $reader->password = Hash::make('Reader12345!');
+            $reader->username = 'Reader';
+
+            $reader->password = Hash::make(
+                'Reader12345!'
+            );
+
+            $reader->avatar_url = null;
+
+            $reader->avatar_alt = null;
         }
 
         $reader->role_id = Role::where(

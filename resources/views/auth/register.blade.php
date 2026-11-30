@@ -50,21 +50,21 @@
 
             <div class="form-group">
 
-                <label for="name">
+                <label for="username">
                     Имя пользователя
                 </label>
 
                 <input type="text"
-                       id="name"
-                       name="name"
-                       value="{{ old('name') }}"
+                       id="username"
+                       name="username"
+                       value="{{ old('username') }}"
                        placeholder="Введите никнейм"
                        autocomplete="username"
                        minlength="3"
                        maxlength="50"
                        required>
 
-                @error('name')
+                @error('username')
                 <span class="error">
                         {{ $message }}
                     </span>
