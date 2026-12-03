@@ -22,15 +22,20 @@
         : 'unknown';
 
     $chaptersCount = (int) $manga->chapters_count;
+
+    $mangaUrl = route('manga.show', [
+        'manga' => $manga->slug,
+    ]);
 @endphp
 
 <article
-    {{ $attributes->class([$isCatalog ? 'catalog-card' : 'home-manga-card']) }}
+    {{ $attributes->class([
+        $isCatalog ? 'catalog-card' : 'home-manga-card'
+    ]) }}
+    style="position: relative;"
 >
 
-    {{-- =====================================
-         Обложка произведения
-         ===================================== --}}
+    {{-- Обложка произведения --}}
 
     @if ($manga->cover)
 
@@ -56,19 +61,27 @@
 
     @endif
 
-    {{-- =====================================
-         Название произведения
-         ===================================== --}}
+    {{-- Название и ссылка --}}
 
     <h3 class="{{ $prefix }}-title">
 
-        {{ $manga->title }}
+        <a
+            href="{{ $mangaUrl }}"
+            style="color: inherit; text-decoration: none;"
+        >
+
+            {{ $manga->title }}
+
+            <span
+                aria-hidden="true"
+                style="position: absolute; inset: 0; z-index: 1;"
+            ></span>
+
+        </a>
 
     </h3>
 
-    {{-- =====================================
-         Статус произведения
-         ===================================== --}}
+    {{-- Статус произведения --}}
 
     @if ($isCatalog)
 
@@ -80,9 +93,7 @@
 
     @endif
 
-    {{-- =====================================
-         Количество глав
-         ===================================== --}}
+    {{-- Количество глав --}}
 
     <p class="{{ $prefix }}-chapters">
 
@@ -97,9 +108,7 @@
 
     </p>
 
-    {{-- =====================================
-         Жанры произведения
-         ===================================== --}}
+    {{-- Жанры произведения --}}
 
     @if ($isCatalog && $manga->genres->isNotEmpty())
 

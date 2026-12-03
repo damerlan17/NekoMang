@@ -1,0 +1,572 @@
+
+/* =========================================
+   NekoMang — страница произведения
+   ========================================= */
+
+.manga-container {
+    width: 95%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 28px 0 64px;
+    min-width: 0;
+}
+
+/* Навигационная цепочка */
+
+.manga-breadcrumbs {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #666675;
+}
+
+.manga-breadcrumbs a {
+    color: #555565;
+    text-decoration: none;
+}
+
+.manga-breadcrumbs a:hover {
+    color: #b63d3d;
+    text-decoration: underline;
+}
+
+.manga-breadcrumbs [aria-current="page"] {
+    color: #1a1a2e;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+/* Основной блок */
+
+.manga-overview {
+    display: grid;
+    grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
+    gap: 48px;
+    padding: 32px;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(26, 26, 46, 0.06);
+}
+
+.manga-sidebar {
+    min-width: 0;
+}
+
+.manga-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    border-radius: 10px;
+    background: #e8e8ed;
+}
+
+.manga-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 20px;
+    color: #ff6b6b;
+    background: #1a1a2e;
+    text-align: center;
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.manga-cover-placeholder small {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+/* Кнопки */
+
+.manga-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.manga-button {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 48px;
+    padding: 12px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    text-align: center;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    transition: background-color 0.2s ease;
+}
+
+.manga-button-primary {
+    color: #1a1a2e;
+    background: #ff6b6b;
+}
+
+.manga-button-primary:hover {
+    background: #ff8585;
+}
+
+.manga-button-secondary {
+    color: #1a1a2e;
+    border-color: #dedee5;
+    background: #ffffff;
+}
+
+.manga-button-secondary:hover {
+    background: #f0f0f4;
+}
+
+.manga-button-disabled {
+    color: #666675;
+    background: #e9e9ee;
+}
+
+/* Название */
+
+.manga-information {
+    min-width: 0;
+}
+
+.manga-title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.manga-title-row h1 {
+    margin: 0;
+    font-size: clamp(24px, 3vw, 40px);
+    line-height: 1.25;
+    color: #1a1a2e;
+    overflow-wrap: anywhere;
+}
+
+.manga-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    background: #eeeeF2;
+    color: #555565;
+}
+
+.manga-status-ongoing {
+    background: #e0f3e7;
+    color: #21643b;
+}
+
+.manga-status-completed {
+    background: #e1edff;
+    color: #244e91;
+}
+
+.manga-status-hiatus {
+    background: #fff0cf;
+    color: #805a10;
+}
+
+.manga-status-cancelled {
+    background: #ffe2e2;
+    color: #9c3030;
+}
+
+/* Рейтинг и статистика */
+
+.manga-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.manga-statistic {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 8px;
+    padding: 16px;
+    min-width: 0;
+    border-radius: 8px;
+    background: #f5f5f7;
+}
+
+.manga-statistic-label {
+    color: #666675;
+    font-size: 13px;
+}
+
+.manga-statistic strong {
+    color: #1a1a2e;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+.manga-statistic .manga-rating {
+    color: #9b6208;
+}
+
+/* Характеристики */
+
+.manga-details {
+    margin: 0;
+}
+
+.manga-detail-row {
+    display: grid;
+    grid-template-columns: minmax(130px, 35%) minmax(0, 1fr);
+    align-items: start;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1px solid #e8e8ee;
+}
+
+.manga-detail-row:last-child {
+    border-bottom: none;
+}
+
+.manga-detail-row dt {
+    color: #666675;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.manga-detail-row dd {
+    min-width: 0;
+    margin: 0;
+    color: #1a1a2e;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* Жанры */
+
+.manga-genres {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.manga-genre {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: #f0f0f4;
+    color: #1a1a2e;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.manga-genre:hover {
+    background: #ffe0e0;
+}
+
+/* Общие секции */
+
+.manga-section {
+    margin-top: 36px;
+    padding: 28px 32px;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 4px 18px rgba(26, 26, 46, 0.06);
+}
+
+.manga-section-title {
+    margin: 0 0 24px;
+    padding-left: 14px;
+    border-left: 5px solid #ff6b6b;
+    color: #1a1a2e;
+    font-size: clamp(21px, 2.5vw, 28px);
+    line-height: 1.4;
+}
+
+.manga-description p {
+    margin: 0;
+    color: #3c3c4a;
+    font-size: 16px;
+    line-height: 1.9;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+/* Список глав */
+
+#manga-chapters {
+    scroll-margin-top: 24px;
+}
+
+.manga-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.manga-section-heading .manga-section-title {
+    margin-bottom: 0;
+}
+
+.manga-chapter-total {
+    color: #666675;
+    font-size: 14px;
+}
+
+.manga-chapters {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.manga-chapter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    min-width: 0;
+    padding: 18px 20px;
+    border: 1px solid #e4e4eb;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.manga-chapter-information {
+    min-width: 0;
+}
+
+.manga-chapter-title {
+    margin: 0;
+    color: #1a1a2e;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.manga-chapter-name {
+    margin: 5px 0 0;
+    color: #444454;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.manga-chapter-meta {
+    margin: 6px 0 0;
+    color: #666675;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.manga-chapter-link {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 44px;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #ff6b6b;
+    color: #1a1a2e;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.manga-chapter-link:hover {
+    background: #ff8585;
+}
+
+.manga-chapter-unavailable {
+    color: #666675;
+    font-size: 13px;
+    text-align: right;
+}
+
+.manga-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666675;
+    background: #f5f5f7;
+    border-radius: 8px;
+}
+
+.manga-empty h3 {
+    margin: 0 0 12px;
+    color: #1a1a2e;
+}
+
+.manga-empty p {
+    margin: 0;
+}
+
+/* Доступность */
+
+.manga-container a:focus-visible {
+    outline: 3px solid #b63d3d;
+    outline-offset: 4px;
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+
+    .manga-overview {
+        grid-template-columns: minmax(0, 240px) minmax(0, 1fr);
+        gap: 28px;
+        padding: 24px;
+    }
+
+    .manga-section {
+        padding: 24px;
+    }
+
+    .manga-statistic {
+        padding: 12px;
+    }
+
+    .manga-detail-row {
+        grid-template-columns: minmax(100px, 36%) minmax(0, 1fr);
+        gap: 12px;
+    }
+
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 700px) {
+
+    .manga-container {
+        padding: 20px 0 36px;
+    }
+
+    .manga-overview {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 28px;
+        padding: 20px;
+    }
+
+    .manga-sidebar {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+
+    .manga-title-row {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .manga-section {
+        margin-top: 24px;
+        padding: 20px;
+    }
+
+    .manga-description p {
+        font-size: 15px;
+        line-height: 1.8;
+    }
+
+}
+
+/* Маленькие экраны */
+
+@media (max-width: 480px) {
+
+    .manga-container {
+        width: 92%;
+    }
+
+    .manga-breadcrumbs {
+        gap: 6px;
+        font-size: 12px;
+        margin-bottom: 18px;
+    }
+
+    .manga-overview,
+    .manga-section {
+        padding: 16px;
+        border-radius: 10px;
+    }
+
+    .manga-sidebar {
+        max-width: 240px;
+    }
+
+    .manga-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .manga-statistic:first-child {
+        grid-column: 1 / -1;
+    }
+
+    .manga-statistic strong {
+        font-size: 16px;
+    }
+
+    .manga-detail-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+        padding: 12px 0;
+    }
+
+    .manga-detail-row dt {
+        font-size: 13px;
+    }
+
+    .manga-detail-row dd {
+        font-size: 14px;
+    }
+
+    .manga-chapter {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .manga-chapter-link {
+        width: 100%;
+    }
+
+    .manga-chapter-unavailable {
+        text-align: left;
+    }
+
+}
+
+/* Уменьшение анимации */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .manga-container *,
+    .manga-container *::before,
+    .manga-container *::after {
+        transition: none;
+        animation: none;
+    }
+
+}

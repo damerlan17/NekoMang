@@ -1,17 +1,25 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
+
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\CatalogController;
+use App\Http\Controllers\MangaController;
+use App\Http\Controllers\ReaderController;
 use App\Http\Controllers\ProfileController;
+
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-use App\Http\Controllers\Admin\DashboardController;
-use App\Http\Controllers\CatalogController;
 
+use App\Http\Controllers\Admin\DashboardController;
+
+// ==========================================
 // Общедоступные маршруты
+// ==========================================
 
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
@@ -19,7 +27,24 @@ Route::get('/', [HomeController::class, 'index'])
 Route::get('/catalog', [CatalogController::class, 'index'])
     ->name('catalog.index');
 
+// Страница произведения
+
+Route::get('/manga/{manga:slug}', [MangaController::class, 'show'])
+    ->name('manga.show');
+
+// Читалка манги
+
+Route::get(
+    '/manga/{manga:slug}/read/{chapter}',
+    [ReaderController::class, 'show']
+)
+    ->whereNumber('chapter')
+    ->scopeBindings()
+    ->name('reader.show');
+
+// ==========================================
 // Маршруты для гостей
+// ==========================================
 
 Route::middleware('guest')->group(function () {
 
@@ -74,7 +99,9 @@ Route::middleware('guest')->group(function () {
 
 });
 
-// Маршруты авторизованных пользователей
+// ==========================================
+// Авторизованные пользователи
+// ==========================================
 
 Route::middleware('auth')->group(function () {
 
@@ -90,7 +117,9 @@ Route::middleware('auth')->group(function () {
 
 });
 
-// Маршруты администратора
+// ==========================================
+// Панель администратора
+// ==========================================
 
 Route::middleware(['auth', 'admin'])
     ->prefix('admin')
