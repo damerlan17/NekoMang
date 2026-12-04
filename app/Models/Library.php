@@ -9,6 +9,14 @@ class Library extends Model
 {
     protected $table = 'libraries';
 
+    public const STATUSES = [
+        'reading' => 'Читаю',
+        'planned' => 'В планах',
+        'completed' => 'Прочитано',
+        'on_hold' => 'Отложено',
+        'dropped' => 'Брошено',
+    ];
+
     protected $fillable = [
         'user_id',
         'manga_id',

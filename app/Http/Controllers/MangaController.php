@@ -55,7 +55,11 @@ class MangaController extends Controller
             'cancelled' => 'Отменено',
         ];
 
+        $progress = $request->user()?->readingProgress()->where('manga_id', $manga->id)->with(['chapterPage.chapter', 'manga'])->first();
+        $readingPosition = \App\Support\ReadingPosition::from($progress);
+
         return view('manga.show', [
+            'readingPosition' => $readingPosition,
             'manga' => $manga,
             'firstChapter' => $firstChapter,
             'types' => $types,

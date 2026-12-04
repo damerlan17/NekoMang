@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @php
@@ -19,6 +18,9 @@
 
 @push('scripts')
     <script src="{{ asset('nekomang/js/reader.js') }}" defer></script>
+    @auth
+        <script src="{{ asset('nekomang/js/reading-progress.js') }}" defer></script>
+    @endauth
 @endpush
 
 @section('content')
@@ -344,6 +346,11 @@
                         <img
                             class="reader-image"
                             id="reader-image"
+                            @auth
+                                data-progress-url="{{ route('reader.progress', ['manga' => $manga->slug, 'chapter' => $chapter->id]) }}"
+                                data-page-id="{{ $currentPage->id }}"
+                                data-csrf="{{ csrf_token() }}"
+                            @endauth
                             src="{{ $imageUrl }}"
                             alt="{{ $manga->title }}, глава {{ $chapterNumber }}, страница {{ $pageNumber }}"
                             decoding="async"

@@ -1,0 +1,6 @@
+.reading-position { display: grid; gap: 8px; width: 100%; min-width: 0; }
+.reading-position p { margin: 0; font-size: 13px; color: #686875; }
+.reading-position progress { width: 100%; height: 12px; accent-color: #ff6b6b; }
+.reading-position a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px; background: #ff6b6b; color: #1a1a2e; border-radius: 6px; font-size: 14px; font-weight: 700; text-align: center; }
+.reading-history-item { margin-bottom: 12px; }
+.reading-history-item h3 { margin-top: 0; }

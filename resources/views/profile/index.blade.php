@@ -1,97 +1,200 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
+@extends('layouts.app')
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+@section('title', 'Личный кабинет')
 
-    <title>Личный кабинет — NekoMang</title>
-
+@push('styles')
     <link rel="stylesheet"
-          href="{{ asset('css/auth.css') }}">
-</head>
-<body>
+          href="{{ asset('nekomang/css/custom/progress.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/profile.css') }}">
+@endpush
 
-<header class="header">
-    <a href="{{ route('home') }}" class="logo">
-        NekoMang
-    </a>
-</header>
+@section('content')
 
-<main class="auth-container">
+    <div class="layout-container profile-page">
 
-    <section class="auth-card">
+        <nav class="profile-breadcrumb" aria-label="Хлебные крошки">
+            <a href="{{ route('home') }}">Главная</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Личный кабинет</span>
+        </nav>
 
-        <h1>Личный кабинет</h1>
+        <h1 class="profile-page-title">Личный кабинет</h1>
 
-        <div class="success-message">
-            Доступ разрешён.
-        </div>
+        <section class="profile-card profile-identity">
 
-        <p>
-            <strong>Имя пользователя:</strong>
-            {{ $user->username }}
-        </p>
+            <div class="profile-avatar">
 
-        <p>
-            <strong>Электронная почта:</strong>
-            {{ $user->email }}
-        </p>
+                @if ($user->avatar_url)
 
-        <p>
-            <strong>Роль:</strong>
-            {{ $user->role->name }}
-        </p>
+                    <img
+                        src="{{ asset('storage/' . $user->avatar_url) }}"
+                        alt="{{ $user->avatar_alt ?? 'Аватар пользователя' }}"
+                        width="120"
+                        height="120"
+                    >
 
-        <p>
-            <strong>Дата регистрации:</strong>
-            {{ $user->created_at->format('d.m.Y') }}
-        </p>
+                @else
 
-        <p class="subtitle">
-            Полноценный личный кабинет будет
-            разработан на пятом дне.
-        </p>
+                    <span aria-hidden="true">
+                    {{ mb_strtoupper(mb_substr($user->username, 0, 1)) }}
+                </span>
 
-        @if ($user->isAdmin())
+                @endif
 
-            <p class="auth-link">
-                <a href="{{ route('admin.dashboard') }}">
-                    Панель администратора
+            </div>
+
+            <div class="profile-user-info">
+
+                <h2>{{ $user->username }}</h2>
+
+                <span class="profile-role">
+                {{ $user->role?->name ?? 'Читатель' }}
+            </span>
+
+                <p>{{ $user->email }}</p>
+
+                <p class="profile-muted">
+                    На сайте с {{ $user->created_at?->format('d.m.Y') }}
+                </p>
+
+                <a href="{{ route('profile.edit') }}"
+                   class="profile-button">
+                    Редактировать профиль
                 </a>
-            </p>
 
-        @endif
+            </div>
 
-        <form action="{{ route('logout') }}"
-              method="POST">
+        </section>
 
-            @csrf
+        <section class="profile-section">
 
-            <button type="submit"
-                    class="submit-button">
+            <h2 class="profile-section-title">Моя статистика</h2>
 
-                Выйти из аккаунта
+            <div class="profile-stats">
 
-            </button>
+                <div class="profile-card profile-stat">
+                    <strong>{{ $user->libraries_count }}</strong>
+                    <span>В библиотеке</span>
+                </div>
 
-        </form>
+                <div class="profile-card profile-stat">
+                    <strong>{{ $user->favorites_count }}</strong>
+                    <span>В избранном</span>
+                </div>
 
-        <a href="{{ route('home') }}"
-           class="back-link">
+                <div class="profile-card profile-stat">
+                    <strong>{{ $user->reading_progress_count }}</strong>
+                    <span>История чтения</span>
+                </div>
 
-            Вернуться на главную
+                <div class="profile-card profile-stat">
+                    <strong>{{ $user->reviews_count }}</strong>
+                    <span>Мои отзывы</span>
+                </div>
 
-        </a>
+            </div>
 
-    </section>
+        </section>
 
-</main>
+        <section class="profile-section">
 
-<footer class="footer">
-    &copy; {{ date('Y') }} NekoMang
-</footer>
+            <h2 class="profile-section-title">Мои разделы</h2>
 
-</body>
-</html>
+            <div class="profile-navigation">
+
+                <article class="profile-card profile-navigation-card">
+
+                    <h3>Моя библиотека</h3>
+
+                    <p>
+                        Управляйте произведениями и статусами чтения.
+                    </p>
+
+                    @if (\Illuminate\Support\Facades\Route::has('library.index'))
+
+                        <a href="{{ route('library.index') }}"
+                           class="profile-button">
+                            Открыть библиотеку
+                        </a>
+
+                    @else
+
+                        <span class="profile-button profile-disabled">
+                        Скоро будет доступно
+                    </span>
+
+                    @endif
+
+                </article>
+
+                <article class="profile-card profile-navigation-card">
+
+                    <h3>Избранное</h3>
+
+                    <p>
+                        Все ваши любимые произведения в одном месте.
+                    </p>
+
+                    @if (\Illuminate\Support\Facades\Route::has('favorites.index'))
+
+                        <a href="{{ route('favorites.index') }}"
+                           class="profile-button">
+                            Открыть избранное
+                        </a>
+
+                    @else
+
+                        <span class="profile-button profile-disabled">
+                        Скоро будет доступно
+                    </span>
+
+                    @endif
+
+                </article>
+
+                <article class="profile-card profile-navigation-card">
+
+                    <h3>Каталог произведений</h3>
+
+                    <p>
+                        Найдите новую мангу, манхву или маньхуа.
+                    </p>
+
+                    <a href="{{ route('catalog.index') }}"
+                       class="profile-button">
+                        Перейти в каталог
+                    </a>
+
+                </article>
+
+                @if ($user->isAdmin())
+
+                    <article class="profile-card profile-navigation-card">
+
+                        <h3>Панель администратора</h3>
+
+                        <p>
+                            Управление информационной системой NekoMang.
+                        </p>
+
+                        <a href="{{ route('admin.dashboard') }}"
+                           class="profile-button">
+                            Открыть панель
+                        </a>
+
+                    </article>
+
+                @endif
+
+            </div>
+
+        </section>
+
+
+    </div>
+    <div class="layout-container">
+        @include('progress.history', ['user' => auth()->user()])
+    </div>
+
+@endsection

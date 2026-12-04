@@ -1,4 +1,3 @@
-
 @extends('layouts.app')
 
 @section('title', $manga->title)
@@ -8,6 +7,9 @@
 @push('styles')
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/manga.css') }}">
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/library.css') }}">
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/favorites.css') }}">
 @endpush
 
 @section('content')
@@ -71,6 +73,13 @@
 
                 <div class="manga-actions">
 
+                    @if ($readingPosition)
+                        <a class="manga-button manga-button-primary" href="{{ $readingPosition['url'] }}">
+                            Продолжить чтение
+                        </a>
+                        <p>Глава {{ $readingPosition['chapter'] }}, страница {{ $readingPosition['page'] }} из {{ $readingPosition['total'] }}</p>
+                    @endif
+
                     @if ($firstChapter)
 
                         @if (Route::has('reader.show'))
@@ -114,6 +123,9 @@
                     </a>
 
                 </div>
+
+                @include('library.controls', ['manga' => $manga])
+                @include('favorites.controls', ['manga' => $manga])
 
             </div>
 

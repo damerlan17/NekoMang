@@ -6,6 +6,7 @@ use App\Models\Manga;
 use App\Models\Chapter;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Storage;
 
 class ReaderController extends Controller
@@ -145,5 +146,29 @@ class ReaderController extends Controller
             'nextPageUrl' => $nextPageUrl,
             'imageUrl' => $imageUrl,
         ]);
+    }
+    public function saveProgress(Request $request, Manga $manga, Chapter $chapter): JsonResponse
+    {
+        abort_unless((int) $chapter->manga_id === (int) $manga->id, 404);
+
+        $validated = $request->validate([
+            'chapter_page_id' => ['required', 'integer'],
+        ]);
+
+        $page = $chapter->pages()->findOrFail($validated['chapter_page_id']);
+        abort_unless(Storage::disk('public')->exists($page->image_path), 404);
+
+        \App\Models\ReadingProgress::query()->upsert(
+            [[
+                'user_id' => $request->user()->id,
+                'manga_id' => $manga->id,
+                'chapter_page_id' => $page->id,
+                'updated_at' => now(),
+            ]],
+            ['user_id', 'manga_id'],
+            ['chapter_page_id', 'updated_at']
+        );
+
+        return response()->json(['saved' => true]);
     }
 }

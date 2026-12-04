@@ -9,7 +9,7 @@ class Favorite extends Model
 {
     protected $table = 'favorites';
 
-    const UPDATED_AT = null;
+    public const UPDATED_AT = null;
 
     protected $fillable = [
         'user_id',

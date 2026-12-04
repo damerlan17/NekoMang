@@ -1,0 +1,583 @@
+/* =========================================
+   NekoMang — Personal library
+   ========================================= */
+
+.library-page {
+    padding-top: 24px;
+    padding-bottom: 48px;
+    color: #1a1a2e;
+}
+
+.library-breadcrumbs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: #686875;
+    font-size: 14px;
+}
+
+.library-breadcrumbs a:hover {
+    color: #b83c3c;
+    text-decoration: underline;
+}
+
+/* Main layout */
+
+.library-layout {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 1fr);
+    align-items: start;
+    gap: 28px;
+}
+
+.library-sidebar {
+    min-width: 0;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e8e8ed;
+    border-radius: 12px;
+}
+
+.library-user {
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.library-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 16px;
+    overflow: hidden;
+    border-radius: 50%;
+    background: #1a1a2e;
+    color: #ff6b6b;
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.library-avatar img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.library-user h2 {
+    margin: 0 0 10px;
+    font-size: 20px;
+}
+
+.library-user p {
+    margin: 0;
+    color: #686875;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Sidebar navigation */
+
+.library-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #e8e8ed;
+}
+
+.library-navigation a,
+.library-nav-disabled,
+.library-logout {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    width: 100%;
+    padding: 10px 12px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+}
+
+.library-navigation a:hover {
+    background: #f0f0f5;
+}
+
+.library-navigation .library-nav-active {
+    background: #ff6b6b;
+    font-weight: 700;
+}
+
+.library-nav-disabled {
+    color: #85858f;
+}
+
+.library-logout {
+    color: #b42318;
+    cursor: pointer;
+}
+
+.library-logout:hover {
+    background: #fff0f0;
+}
+
+/* Main content */
+
+.library-content {
+    min-width: 0;
+}
+
+.library-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.library-heading h1 {
+    margin: 0 0 10px;
+    font-size: clamp(26px, 4vw, 36px);
+    line-height: 1.25;
+}
+
+.library-heading p {
+    margin: 0;
+    color: #686875;
+    font-size: 14px;
+}
+
+/* Status tabs */
+
+.library-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px;
+    border: 1px solid #e8e8ed;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.library-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: #f0f0f5;
+    color: #1a1a2e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.library-tab:hover {
+    background: #e4e4eb;
+}
+
+.library-tab-active,
+.library-tab-active:hover {
+    background: #ff6b6b;
+}
+
+.library-tab span {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 22px;
+    min-height: 22px;
+    padding: 2px 6px;
+    border-radius: 20px;
+    background: rgba(26, 26, 46, 0.08);
+    font-size: 12px;
+}
+
+/* Manga grid */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 20px;
+}
+
+.library-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #e8e8ed;
+    border-radius: 10px;
+    background: #ffffff;
+    box-shadow: 0 3px 10px rgba(26, 26, 46, 0.04);
+}
+
+.library-cover-link {
+    display: block;
+    overflow: hidden;
+}
+
+.library-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 11 / 14;
+    object-fit: cover;
+    background: #e8e8ed;
+}
+
+.library-cover-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #1a1a2e;
+    color: #ff6b6b;
+    text-align: center;
+}
+
+.library-cover-placeholder small {
+    color: #ffffff;
+    font-size: 12px;
+}
+
+.library-card-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 14px;
+}
+
+.library-card-body h2 {
+    min-width: 0;
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.library-card-body h2 a:hover {
+    color: #b83c3c;
+}
+
+.library-chapters {
+    margin: 0 0 auto;
+    color: #686875;
+    font-size: 13px;
+}
+
+/* Reading status */
+
+.library-status {
+    display: inline-flex;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #f0f0f5;
+    color: #1a1a2e;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.library-status-reading {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.library-status-planned {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.library-status-completed {
+    background: #ede9fe;
+    color: #5b21b6;
+}
+
+.library-status-on_hold {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.library-status-dropped {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Forms */
+
+.library-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.library-form label {
+    color: #686875;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.library-form select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px;
+    border: 1px solid #d5d5df;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.library-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 10px 14px;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: #ff6b6b;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.library-button:hover {
+    background: #ff8585;
+}
+
+.library-button-remove {
+    background: #ffffff;
+    border-color: #e7b5b5;
+    color: #b42318;
+}
+
+.library-button-remove:hover {
+    background: #fff0f0;
+}
+
+.library-button:focus-visible,
+.library-form select:focus-visible,
+.library-tab:focus-visible {
+    outline: 3px solid #1a1a2e;
+    outline-offset: 3px;
+}
+
+/* Manga details controls */
+
+.library-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e8e8ed;
+}
+
+.library-controls h3 {
+    margin: 0;
+    color: #1a1a2e;
+    font-size: 18px;
+}
+
+.library-current-status,
+.library-muted {
+    margin: 0;
+    color: #686875;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.library-current-status strong {
+    color: #1a1a2e;
+}
+
+.library-text-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: #a83232;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.library-text-link:hover {
+    text-decoration: underline;
+}
+
+/* Empty library */
+
+.library-empty {
+    padding: 48px 24px;
+    border: 1px solid #e8e8ed;
+    border-radius: 12px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.library-empty h2 {
+    margin: 0 0 16px;
+    font-size: 23px;
+}
+
+.library-empty p {
+    max-width: 480px;
+    margin: 0 auto 24px;
+    color: #686875;
+    line-height: 1.7;
+}
+
+.library-pagination {
+    margin-top: 28px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1250px) {
+
+    .library-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 1000px) {
+
+    .library-layout {
+        grid-template-columns: 210px minmax(0, 1fr);
+        gap: 20px;
+    }
+
+    .library-sidebar {
+        padding: 16px;
+    }
+
+    .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .library-layout {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .library-sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .library-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 0;
+    }
+
+    .library-heading {
+        align-items: flex-start;
+    }
+
+    .library-tabs {
+        padding: 10px;
+        gap: 8px;
+    }
+
+    .library-tab {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .library-form select {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .library-page {
+        padding-top: 18px;
+        padding-bottom: 32px;
+    }
+
+    .library-grid {
+        gap: 10px;
+    }
+
+    .library-card-body {
+        padding: 10px;
+        gap: 10px;
+    }
+
+    .library-card-body h2 {
+        font-size: 14px;
+    }
+
+    .library-card-body .library-button {
+        padding: 8px;
+        font-size: 12px;
+    }
+
+    .library-heading > .library-button {
+        width: 100%;
+    }
+
+    .library-empty {
+        padding: 32px 16px;
+    }
+
+}
+
+@media (max-width: 360px) {
+
+    .library-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .library-navigation {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .library-button {
+        transition: none;
+    }
+
+}

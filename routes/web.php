@@ -8,6 +8,7 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\MangaController;
 use App\Http\Controllers\ReaderController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\LibraryController;
 
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\LoginController;
@@ -27,12 +28,8 @@ Route::get('/', [HomeController::class, 'index'])
 Route::get('/catalog', [CatalogController::class, 'index'])
     ->name('catalog.index');
 
-// Страница произведения
-
 Route::get('/manga/{manga:slug}', [MangaController::class, 'show'])
     ->name('manga.show');
-
-// Читалка манги
 
 Route::get(
     '/manga/{manga:slug}/read/{chapter}',
@@ -48,8 +45,6 @@ Route::get(
 
 Route::middleware('guest')->group(function () {
 
-    // Регистрация
-
     Route::get('/register', [
         RegisterController::class,
         'create',
@@ -61,8 +56,6 @@ Route::middleware('guest')->group(function () {
     ])->middleware('throttle:10,1')
         ->name('register.store');
 
-    // Авторизация
-
     Route::get('/login', [
         LoginController::class,
         'create',
@@ -72,8 +65,6 @@ Route::middleware('guest')->group(function () {
         LoginController::class,
         'store',
     ])->name('login.store');
-
-    // Восстановление пароля
 
     Route::get('/forgot-password', [
         ForgotPasswordController::class,
@@ -105,10 +96,58 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
+    // Личный кабинет
+
     Route::get('/profile', [
         ProfileController::class,
         'index',
     ])->name('profile.index');
+
+    Route::get('/profile/edit', [
+        ProfileController::class,
+        'edit',
+    ])->name('profile.edit');
+
+    Route::patch('/profile', [
+        ProfileController::class,
+        'update',
+    ])->name('profile.update');
+
+    Route::patch('/profile/password', [
+        ProfileController::class,
+        'updatePassword',
+    ])->middleware('throttle:5,1')
+        ->name('profile.password');
+
+    Route::delete('/profile/avatar', [
+        ProfileController::class,
+        'destroyAvatar',
+    ])->name('profile.avatar.destroy');
+
+    Route::delete('/profile', [
+        ProfileController::class,
+        'destroy',
+    ])->middleware('throttle:5,1')
+        ->name('profile.destroy');
+
+    // Личная библиотека
+
+    Route::get('/library', [
+        LibraryController::class,
+        'index',
+    ])->name('library.index');
+
+    Route::post('/library/{manga:slug}', [
+        LibraryController::class,
+        'store',
+    ])->name('library.store');
+
+    Route::delete('/library/{manga:slug}', [
+        LibraryController::class,
+        'destroy',
+    ])->name('library.destroy');
+
+    // Выход из аккаунта
 
     Route::post('/logout', [
         LogoutController::class,
@@ -132,3 +171,7 @@ Route::middleware(['auth', 'admin'])
         ])->name('dashboard');
 
     });
+
+require __DIR__ . '/favorites.php';
+require __DIR__ . '/favorites.php';
+require __DIR__ . '/progress.php';
