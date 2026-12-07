@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -15,8 +14,6 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\LogoutController;
 use App\Http\Controllers\Auth\ForgotPasswordController;
 use App\Http\Controllers\Auth\ResetPasswordController;
-
-use App\Http\Controllers\Admin\DashboardController;
 
 // ==========================================
 // Общедоступные маршруты
@@ -96,8 +93,6 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    // Личный кабинет
-
     Route::get('/profile', [
         ProfileController::class,
         'index',
@@ -130,8 +125,6 @@ Route::middleware('auth')->group(function () {
     ])->middleware('throttle:5,1')
         ->name('profile.destroy');
 
-    // Личная библиотека
-
     Route::get('/library', [
         LibraryController::class,
         'index',
@@ -147,8 +140,6 @@ Route::middleware('auth')->group(function () {
         'destroy',
     ])->name('library.destroy');
 
-    // Выход из аккаунта
-
     Route::post('/logout', [
         LogoutController::class,
         'destroy',
@@ -157,21 +148,13 @@ Route::middleware('auth')->group(function () {
 });
 
 // ==========================================
-// Панель администратора
+// Дополнительные маршруты
 // ==========================================
 
-Route::middleware(['auth', 'admin'])
-    ->prefix('admin')
-    ->name('admin.')
-    ->group(function () {
-
-        Route::get('/', [
-            DashboardController::class,
-            'index',
-        ])->name('dashboard');
-
-    });
-
-require __DIR__ . '/favorites.php';
 require __DIR__ . '/favorites.php';
 require __DIR__ . '/progress.php';
+require __DIR__ . '/admin.php';
+require __DIR__ . '/chapters.php';
+
+require __DIR__ . '/reviews.php';
+require __DIR__ . '/management.php';

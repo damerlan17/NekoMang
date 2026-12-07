@@ -11,17 +11,13 @@ class AdminMiddleware
     public function handle(
         Request $request,
         Closure $next
-    ): Response
-    {
+    ): Response {
         if (!$request->user()) {
             return redirect()->route('login');
         }
 
         if (!$request->user()->isAdmin()) {
-            abort(
-                403,
-                'У вас недостаточно прав для доступа к этой странице.'
-            );
+            abort(403, 'Доступ разрешён только администраторам.');
         }
 
         return $next($request);

@@ -1,0 +1,396 @@
+/* ==========================================
+   NekoMang — Administration Chapters
+   ========================================== */
+
+.chapter-admin-panel {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.chapter-admin-panel h2 {
+    margin: 0 0 20px;
+    font-size: 20px;
+    color: #1a1a2e;
+}
+
+.chapter-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.chapter-filter .chapter-field {
+    flex: 1;
+    min-width: 220px;
+    margin: 0;
+}
+
+.chapter-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+    min-width: 0;
+}
+
+.chapter-field label {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.chapter-field input,
+.chapter-field select {
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dcdce5;
+    border-radius: 8px;
+    background: #fff;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.chapter-field input:focus,
+.chapter-field select:focus {
+    border-color: #ff6b6b;
+    outline: 2px solid rgba(255, 107, 107, .2);
+}
+
+.chapter-field select:disabled {
+    background: #f0f0f4;
+    color: #666675;
+}
+
+.chapter-field small {
+    color: #666675;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.chapter-admin-table {
+    min-width: 850px;
+}
+
+.chapter-admin-table td {
+    vertical-align: top;
+}
+
+.chapter-title-link {
+    color: #1a1a2e;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.chapter-title-link:hover {
+    color: #c83c3c;
+}
+
+.chapter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 38px;
+    min-height: 32px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: #f0f0f4;
+    font-weight: 700;
+}
+
+.chapter-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.chapter-admin-table .admin-button {
+    font-size: 12px;
+    padding: 8px 12px;
+}
+
+.chapter-form-panel {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 28px;
+}
+
+.chapter-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid #dedee5;
+}
+
+.chapter-notice {
+    padding: 16px;
+    border: 1px solid #dedee5;
+    border-left: 4px solid #ff6b6b;
+    border-radius: 8px;
+    background: #f9f9fb;
+    color: #555568;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.chapter-upload {
+    padding: 28px;
+    margin-bottom: 20px;
+    border: 2px dashed #c9c9d5;
+    border-radius: 12px;
+    background: #f9f9fb;
+}
+
+.chapter-upload label {
+    display: block;
+    margin-bottom: 14px;
+    font-weight: 700;
+    color: #1a1a2e;
+}
+
+.chapter-upload input {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.chapter-upload input::file-selector-button,
+.chapter-field input::file-selector-button {
+    padding: 9px 12px;
+    margin-right: 10px;
+    border: 1px solid #dcdce5;
+    border-radius: 6px;
+    background: #fff;
+    color: #1a1a2e;
+    cursor: pointer;
+}
+
+.chapter-upload p {
+    margin: 12px 0 0;
+    color: #666675;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.chapter-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 18px;
+}
+
+.chapter-section-heading h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.chapter-section-heading span {
+    padding: 5px 12px;
+    border-radius: 20px;
+    background: #e7e7ed;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.chapter-pages-grid {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(min(100%, 240px), 1fr)
+    );
+    gap: 20px;
+}
+
+.chapter-page-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid #dedee5;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.chapter-page-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 4;
+    padding: 12px;
+    background: #f0f0f4;
+    border-bottom: 1px solid #dedee5;
+}
+
+.chapter-page-preview a {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.chapter-page-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.chapter-image-missing {
+    padding: 16px;
+    color: #77778a;
+    text-align: center;
+    font-size: 13px;
+}
+
+.chapter-page-content {
+    padding: 18px;
+}
+
+.chapter-page-content h3 {
+    margin: 0 0 18px;
+    font-size: 17px;
+}
+
+.chapter-page-content .chapter-field {
+    margin-bottom: 14px;
+}
+
+.chapter-page-content input[type="file"] {
+    padding: 8px;
+    font-size: 12px;
+}
+
+.chapter-full-button {
+    width: 100%;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.chapter-delete-details {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fff7f7;
+    color: #991b1b;
+    font-size: 12px;
+}
+
+.chapter-delete-details summary {
+    cursor: pointer;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.chapter-delete-details p {
+    margin: 12px 0;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.chapter-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.chapter-confirm input {
+    flex-shrink: 0;
+    accent-color: #ff6b6b;
+}
+
+.chapter-error {
+    color: #b91c1c;
+    font-size: 12px;
+}
+
+.chapter-error-summary {
+    margin-bottom: 24px;
+    padding: 16px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #fef2f2;
+    color: #991b1b;
+    line-height: 1.6;
+}
+
+.chapter-error-summary ul {
+    padding-left: 20px;
+    margin-bottom: 0;
+}
+
+.chapter-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666675;
+}
+
+.chapter-empty h3 {
+    color: #1a1a2e;
+}
+
+.chapter-pagination {
+    padding: 20px;
+}
+
+@media (max-width: 700px) {
+
+    .chapter-admin-panel,
+    .chapter-form-panel {
+        padding: 18px;
+    }
+
+    .chapter-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .chapter-filter .chapter-field {
+        min-width: 0;
+    }
+
+    .chapter-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .chapter-form-actions .admin-button,
+    .chapter-filter .admin-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .chapter-upload {
+        padding: 18px;
+    }
+
+    .chapter-pages-grid {
+        gap: 14px;
+    }
+
+    .chapter-field input,
+    .chapter-field select {
+        font-size: 16px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .chapter-pages-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chapter-actions .admin-button {
+        min-height: 44px;
+    }
+
+}

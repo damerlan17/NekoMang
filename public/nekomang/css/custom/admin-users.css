@@ -1,0 +1,383 @@
+/* NekoMang — Users and Review Management */
+
+.management-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.management-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 24px;
+    border: 1px solid #dedee5;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.management-stat span {
+    font-size: 13px;
+    color: #666675;
+}
+
+.management-stat strong {
+    color: #1a1a2e;
+    font-size: 32px;
+    line-height: 1.2;
+}
+
+.management-panel {
+    padding: 24px;
+    margin-bottom: 24px;
+}
+
+.management-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.management-filter .management-field {
+    flex: 1;
+    min-width: 180px;
+    margin: 0;
+}
+
+.management-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+    min-width: 0;
+}
+
+.management-field label {
+    color: #1a1a2e;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.management-field input,
+.management-field select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #dcdce5;
+    border-radius: 8px;
+    box-sizing: border-box;
+    background: #fff;
+    color: #1a1a2e;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.management-field input:focus,
+.management-field select:focus {
+    border-color: #ff6b6b;
+    outline: 2px solid rgba(255, 107, 107, .2);
+}
+
+.management-table {
+    min-width: 900px;
+}
+
+.management-table td {
+    overflow-wrap: anywhere;
+}
+
+.management-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.management-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.management-avatar-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffe0e0;
+    color: #1a1a2e;
+    font-weight: 700;
+}
+
+.management-role {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.management-role-admin {
+    background: #e9e4ff;
+    color: #5b21b6;
+}
+
+.management-role-reader {
+    background: #e8f4ec;
+    color: #166534;
+}
+
+.management-muted {
+    color: #666675;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.management-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.management-actions .admin-button {
+    padding: 8px 12px;
+    font-size: 12px;
+}
+
+.management-result {
+    padding: 16px;
+    color: #666675;
+    font-size: 13px;
+}
+
+.management-form-panel {
+    max-width: 760px;
+    padding: 28px;
+    margin: 0 auto;
+}
+
+.management-form-panel h2 {
+    margin: 0 0 24px;
+    font-size: 21px;
+}
+
+.management-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 20px;
+    margin-top: 24px;
+    border-top: 1px solid #dedee5;
+}
+
+.management-warning {
+    padding: 16px;
+    margin: 20px 0;
+    border: 1px solid #fed7aa;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.management-warning p {
+    margin: 8px 0 0;
+}
+
+.management-details {
+    margin: 20px 0;
+}
+
+.management-details > div {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid #dedee5;
+}
+
+.management-details dt {
+    color: #666675;
+    font-size: 14px;
+}
+
+.management-details dd {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.management-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin: 18px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.management-confirm input {
+    flex-shrink: 0;
+    accent-color: #ff6b6b;
+}
+
+.management-error {
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.management-empty {
+    padding: 40px 20px;
+    text-align: center;
+    color: #666675;
+}
+
+.management-pagination {
+    padding: 20px;
+}
+
+.management-review-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.management-review {
+    padding: 24px;
+}
+
+.management-review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.management-review-header h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.management-review-header p {
+    margin: 6px 0 0;
+}
+
+.management-manga-link {
+    color: #b83c3c;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.management-review-rating {
+    text-align: right;
+}
+
+.management-review-rating > div {
+    font-size: 22px;
+}
+
+.management-review-rating strong {
+    font-size: 13px;
+}
+
+.management-star-filled {
+    color: #d58b00;
+}
+
+.management-star-empty {
+    color: #d5d5df;
+}
+
+.management-review-comment {
+    padding: 16px;
+    margin: 20px 0;
+    border-radius: 8px;
+    background: #f5f5f7;
+    font-size: 14px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.management-delete-review {
+    padding-top: 16px;
+    border-top: 1px solid #dedee5;
+    color: #b91c1c;
+    font-size: 13px;
+}
+
+.management-delete-review summary {
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.management-delete-review p {
+    line-height: 1.6;
+}
+
+@media (max-width: 800px) {
+    .management-stats {
+        gap: 12px;
+    }
+
+    .management-stat {
+        padding: 16px;
+    }
+
+    .management-stat strong {
+        font-size: 26px;
+    }
+}
+
+@media (max-width: 600px) {
+    .management-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .management-filter {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .management-filter .management-field {
+        min-width: 0;
+    }
+
+    .management-panel,
+    .management-form-panel,
+    .management-review {
+        padding: 16px;
+    }
+
+    .management-form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .management-form-actions .admin-button,
+    .management-filter .admin-button {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .management-field input,
+    .management-field select {
+        font-size: 16px;
+    }
+
+    .management-details > div {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .management-review-rating {
+        text-align: left;
+    }
+}

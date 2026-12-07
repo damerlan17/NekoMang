@@ -7,9 +7,17 @@
 @push('styles')
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/manga.css') }}">
+
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/library.css') }}">
+
     <link rel="stylesheet" href="{{ asset('nekomang/css/custom/favorites.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/reviews.css') }}">
+
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/pagination.css') }}">
 @endpush
 
 @section('content')
@@ -77,7 +85,8 @@
                         <a class="manga-button manga-button-primary" href="{{ $readingPosition['url'] }}">
                             Продолжить чтение
                         </a>
-                        <p>Глава {{ $readingPosition['chapter'] }}, страница {{ $readingPosition['page'] }} из {{ $readingPosition['total'] }}</p>
+                        <p>Глава {{ $readingPosition['chapter'] }}, страница {{ $readingPosition['page'] }}
+                            из {{ $readingPosition['total'] }}</p>
                     @endif
 
                     @if ($firstChapter)
@@ -407,7 +416,7 @@
                                 @endif
 
                             </p>
-
+                            @include('reviews.section', ['manga' => $manga])
                         </div>
 
                         @if (
