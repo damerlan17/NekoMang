@@ -37,18 +37,18 @@
 
             <div class="favorites-hero-content">
 
-                <h1>Мои избранные манги</h1>
+                <h1>Любимые истории</h1>
 
                 <p>
-                    Сохранённые вами произведения
-                    для быстрого доступа
+                    То, к чему хочется вернуться.
+                    Всё сохранённое — в одном месте.
                 </p>
 
                 <div class="favorites-counter">
 
                     <span aria-hidden="true">♥</span>
 
-                    Всего произведений:
+                    В избранном:
                     {{ $favorites->total() }}
 
                 </div>
@@ -58,7 +58,7 @@
             <a href="{{ route('catalog.index') }}"
                class="favorite-button favorite-button-primary">
 
-                + Добавить мангу
+                + Найти историю
 
             </a>
 
@@ -94,13 +94,6 @@
 
                     @php
                         $manga = $favorite->manga;
-
-                        $statuses = [
-                            'ongoing' => 'Выходит',
-                            'completed' => 'Завершено',
-                            'hiatus' => 'На паузе',
-                            'cancelled' => 'Отменено',
-                        ];
                     @endphp
 
                     <article class="favorite-card">
@@ -160,7 +153,7 @@
 
                             <span class="favorite-status">
 
-                                {{ $statuses[$manga->status] ?? 'Неизвестно' }}
+                                {{ $manga->statusLabel() }}
 
                             </span>
 
@@ -179,7 +172,7 @@
 
                             <p class="favorite-date">
 
-                                Добавлено:
+                                В избранном с
                                 {{ $favorite->created_at?->format('d.m.Y') }}
 
                             </p>
@@ -198,7 +191,8 @@
                                 <form action="{{ route('favorites.destroy', [
                                             'manga' => $manga->slug,
                                         ]) }}"
-                                      method="POST">
+                                      method="POST"
+                                      onsubmit="return confirm('Убрать это произведение из избранного?');">
 
                                     @csrf
                                     @method('DELETE')
@@ -206,7 +200,7 @@
                                     <button type="submit"
                                             class="favorite-button favorite-button-remove">
 
-                                        Удалить
+                                        Убрать
 
                                     </button>
 
@@ -238,14 +232,14 @@
                     <h2>В избранном пока ничего нет</h2>
 
                     <p>
-                        Найдите интересную мангу в каталоге
-                        и добавьте её в избранное.
+                        Если история запала в душу — добавьте её сюда,
+                        чтобы не потерять.
                     </p>
 
                     <a href="{{ route('catalog.index') }}"
                        class="favorite-button favorite-button-primary">
 
-                        Перейти в каталог
+                        Найти историю
 
                     </a>
 

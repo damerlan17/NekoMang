@@ -23,16 +23,18 @@
 
     <section class="auth-card">
 
-        <h1>Новый пароль</h1>
+        <h1>Придумаем новый пароль</h1>
 
         <p class="subtitle">
-            Придумайте новый пароль для своего аккаунта.
+            Минимум 8 символов — и можно снова
+            вернуться к любимым историям.
         </p>
 
         @if ($errors->any())
 
             <div class="error-summary" role="alert">
-                Проверьте введённые данные.
+                Пароль пока не сохранился.
+                Проверьте поля ниже.
             </div>
 
         @endif
@@ -73,14 +75,28 @@
                     Новый пароль
                 </label>
 
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="Минимум 8 символов"
-                       autocomplete="new-password"
-                       minlength="8"
-                       maxlength="72"
-                       required>
+                <div class="password-field">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Минимум 8 символов"
+                           autocomplete="new-password"
+                           minlength="8"
+                           maxlength="72"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Показать пароль"
+                            aria-pressed="false">
+
+                        <span aria-hidden="true">Показать</span>
+
+                    </button>
+
+                </div>
 
                 @error('password')
                 <span class="error">
@@ -96,21 +112,35 @@
                     Повторите пароль
                 </label>
 
-                <input type="password"
-                       id="password_confirmation"
-                       name="password_confirmation"
-                       placeholder="Повторите новый пароль"
-                       autocomplete="new-password"
-                       minlength="8"
-                       maxlength="72"
-                       required>
+                <div class="password-field">
+
+                    <input type="password"
+                           id="password_confirmation"
+                           name="password_confirmation"
+                           placeholder="Повторите новый пароль"
+                           autocomplete="new-password"
+                           minlength="8"
+                           maxlength="72"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Показать пароль"
+                            aria-pressed="false">
+
+                        <span aria-hidden="true">Показать</span>
+
+                    </button>
+
+                </div>
 
             </div>
 
             <button type="submit"
                     class="submit-button">
 
-                Сохранить новый пароль
+                Сохранить пароль
 
             </button>
 
@@ -131,6 +161,8 @@
 <footer class="footer">
     &copy; {{ date('Y') }} NekoMang
 </footer>
+
+<script src="{{ asset('js/auth.js') }}" defer></script>
 
 </body>
 </html>

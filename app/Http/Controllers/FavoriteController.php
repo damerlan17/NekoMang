@@ -41,7 +41,7 @@ class FavoriteController extends Controller
 
         return back()->with(
             'success',
-            'Произведение добавлено в избранное.'
+            'Добавили в избранное — история теперь под рукой.'
         );
     }
 
@@ -56,7 +56,7 @@ class FavoriteController extends Controller
 
         return back()->with(
             'success',
-            'Произведение удалено из избранного.'
+            'Убрали произведение из избранного.'
         );
     }
 }

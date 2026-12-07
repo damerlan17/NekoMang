@@ -85,8 +85,12 @@
                         <a class="manga-button manga-button-primary" href="{{ $readingPosition['url'] }}">
                             Продолжить чтение
                         </a>
-                        <p>Глава {{ $readingPosition['chapter'] }}, страница {{ $readingPosition['page'] }}
-                            из {{ $readingPosition['total'] }}</p>
+                        <p class="manga-reading-note">
+                            Вы остановились на главе
+                            {{ $readingPosition['chapter'] }},
+                            странице {{ $readingPosition['page'] }}
+                            из {{ $readingPosition['total'] }}
+                        </p>
                     @endif
 
                     @if ($firstChapter)
@@ -99,7 +103,7 @@
                                    'chapter' => $firstChapter->id,
                                ]) }}">
 
-                                Начать читать
+                                Начать с первой главы
 
                             </a>
 
@@ -118,7 +122,7 @@
 
                         <span class="manga-button manga-button-disabled">
 
-                            Нет доступных глав
+                            Главы скоро появятся
 
                         </span>
 
@@ -127,7 +131,7 @@
                     <a class="manga-button manga-button-secondary"
                        href="{{ route('catalog.index') }}">
 
-                        Вернуться в каталог
+                        В каталог
 
                     </a>
 
@@ -150,7 +154,7 @@
 
                     <span class="manga-status manga-status-{{ $manga->status }}">
 
-                        {{ $statuses[$manga->status] ?? 'Неизвестно' }}
+                        {{ $manga->statusLabel() }}
 
                     </span>
 
@@ -242,7 +246,7 @@
                         <dt>Тип</dt>
 
                         <dd>
-                            {{ $types[$manga->type] ?? 'Неизвестно' }}
+                            {{ $manga->typeLabel() }}
                         </dd>
 
                     </div>
@@ -262,7 +266,7 @@
                         <dt>Статус</dt>
 
                         <dd>
-                            {{ $statuses[$manga->status] ?? 'Неизвестно' }}
+                            {{ $manga->statusLabel() }}
                         </dd>
 
                     </div>
@@ -334,7 +338,9 @@
 
             <div class="manga-description">
 
-                <p>{{ $manga->description ?: 'Описание пока отсутствует.' }}</p>
+                <p>
+                    {{ $manga->description ?: 'Описание скоро появится — автор ещё собирает слова.' }}
+                </p>
 
             </div>
 
@@ -416,7 +422,7 @@
                                 @endif
 
                             </p>
-                            @include('reviews.section', ['manga' => $manga])
+
                         </div>
 
                         @if (
@@ -453,10 +459,11 @@
 
                     <div class="manga-empty">
 
-                        <h3>Глав пока нет</h3>
+                        <h3>Главы ещё не появились</h3>
 
                         <p>
-                            Главы произведения ещё не добавлены.
+                            Мы уже готовим их к публикации.
+                            Загляните чуть позже — будет что почитать.
                         </p>
 
                     </div>
@@ -466,6 +473,10 @@
             </div>
 
         </section>
+
+        {{-- Оценки и отзывы читателей --}}
+
+        @include('reviews.section', ['manga' => $manga])
 
     </div>
 

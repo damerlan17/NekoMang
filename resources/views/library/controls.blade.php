@@ -75,7 +75,8 @@
                         'manga' => $manga->slug,
                     ]) }}"
                   method="POST"
-                  class="library-form">
+                  class="library-form"
+                  onsubmit="return confirm('Убрать это произведение из библиотеки?');">
 
                 @csrf
                 @method('DELETE')
@@ -83,7 +84,7 @@
                 <button type="submit"
                         class="library-button library-button-remove">
 
-                    Удалить из библиотеки
+                    Убрать из библиотеки
 
                 </button>
 

@@ -1,59 +1,188 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NekoMang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Сайт для чтения манги, манхвы и маньхуа. В проекте есть каталог с
+фильтрами, библиотека пользователя, избранное, сохранение прогресса
+чтения и отзывы.
 
-## About Laravel
+## Что уже умеет
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Каталог** — поиск по названию, фильтры по жанру и статусу,
+  сортировка, пагинация и аккуратные пустые состояния.
+- **Страница произведения** — обложка, описание, характеристики,
+  список глав и оценки читателей.
+- **Читалка** — постраничное чтение, переходы между главами,
+  светлая и тёмная темы, настройка ширины страницы,
+  управление с клавиатуры и сохранение прогресса.
+- **Личная библиотека** — статусы чтения: «Читаю», «В планах»,
+  «Прочитано», «Отложено», «Брошено».
+- **Избранное** — истории, к которым хочется вернуться.
+- **Профиль** — аватар, смена имени и почты, смена пароля,
+  удаление аккаунта, история чтения и статистика.
+- **Отзывы** — оценка от 1 до 5 и текстовый отзыв.
+- **Админ-панель** — управление мангой, главами и страницами,
+  жанрами, пользователями и отзывами.
+- **Русская локализация** — интерфейс, валидация и сообщения об ошибках
+  доступны на русском языке.
+- **Доступность** — семантическая разметка, skip-link, focus-visible,
+  поддержка `prefers-reduced-motion`, понятные alt-тексты.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Стек
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- PHP 8.2+ и Laravel 12
+- MySQL / MariaDB (в тестах используется отдельная база)
+- Blade, обычный CSS и немного JavaScript без тяжёлых фреймворков
+- Vite для сборки фронтенда
+- PHPUnit для тестов
 
-## Learning Laravel
+## Быстрый старт
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Зависимости
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+```bash
+composer install
+npm install
+```
 
-## Laravel Sponsors
+### 2. Окружение
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+```bash
+copy .env.example .env
+php artisan key:generate
+```
 
-### Premium Partners
+Откройте `.env` и настройте базу данных.
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+**Вариант с MySQL (как в XAMPP):**
 
-## Contributing
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nekomang
+DB_USERNAME=root
+DB_PASSWORD=
+```
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Создайте базу `nekomang` в phpMyAdmin или через консоль MySQL.
 
-## Code of Conduct
+**Вариант с SQLite:**
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```env
+DB_CONNECTION=sqlite
+```
 
-## Security Vulnerabilities
+И создайте пустой файл базы (PowerShell):
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```powershell
+New-Item database/database.sqlite -ItemType File -Force
+```
 
-## License
+### 3. База и демо-данные
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+```bash
+php artisan migrate --seed
+php artisan storage:link
+```
+
+`storage:link` нужен, чтобы открывались обложки и аватары из
+`storage/app/public`.
+
+### 4. Запуск
+
+```bash
+npm run build
+php artisan serve
+```
+
+Откройте [http://127.0.0.1:8000](http://127.0.0.1:8000).
+
+Для разработки удобнее держать Vite запущенным:
+
+```bash
+npm run dev
+```
+
+## Демо-аккаунты
+
+Демо-данные создаются только в окружениях `local` и `testing`.
+
+| Роль | Почта | Пароль |
+| --- | --- | --- |
+| Администратор | `admin@nekomang.test` | `Admin12345!` |
+| Читатель | `reader@nekomang.test` | `Reader12345!` |
+
+После входа под администратором в меню профиля появится
+«Панель администратора».
+
+## Тесты
+
+```bash
+php artisan test
+```
+
+Тесты используют MySQL-базу `nekomang_testing` (см. `phpunit.xml`).
+Создайте её заранее или измените настройки подключения в `phpunit.xml`
+под своё окружение.
+
+Быстрый запуск только одного набора:
+
+```bash
+php artisan test --filter=CatalogTest
+```
+
+## Структура проекта
+
+```text
+app/
+  Http/Controllers/       контроллеры сайта и админ-панели
+  Http/Middleware/        проверка прав администратора
+  Models/                 модели и бизнес-константы
+  Support/                небольшие вспомогательные классы
+database/
+  migrations/             схема базы данных
+  seeders/                роли, демо-манга, главы и примеры данных
+lang/ru/                  русские тексты валидации и ошибок
+public/nekomang/          стили, скрипты и изображения интерфейса
+resources/views/          Blade-шаблоны
+routes/                   маршруты, разбитые по разделам
+tests/                    feature- и unit-тесты
+```
+
+## Частые вопросы
+
+**Стили не загружаются или ссылки ведут не туда.**
+Проверьте `APP_URL` в `.env` и выполните `php artisan optimize:clear`.
+
+**Не открываются обложки и аватары.**
+Выполните `php artisan storage:link`.
+
+**При открытии админки — 403.**
+У аккаунта нет роли администратора. Используйте демо-админа или
+назначьте роль в базе.
+
+**Хочу начать с чистого листа.**
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+**Сообщения форм остались на английском.**
+Проверьте, что в `.env` указано `APP_LOCALE=ru`, и очистите кеш:
+
+```bash
+php artisan optimize:clear
+```
+
+## Интерфейс
+
+- Формы показывают сообщения об ошибках и требования к полям.
+- Перед удалением данных требуется подтверждение.
+- Основные элементы доступны с клавиатуры.
+
+Если вы нашли ошибку или хотите предложить изменение, сообщите
+администратору проекта.
+
+## Лицензия
+
+Проект распространяется по лицензии MIT. Он использует Laravel,
+который также распространяется по лицензии MIT.

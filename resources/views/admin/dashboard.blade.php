@@ -2,11 +2,7 @@
 @section('title', 'Обзор системы')
 @section('content')
     @php
-        $types = [
-            'manga' => 'Манга',
-            'manhwa' => 'Манхва',
-            'manhua' => 'Маньхуа',
-        ];
+        $types = \App\Models\Manga::TYPES;
     @endphp
     <section class="admin-welcome">
         <div>

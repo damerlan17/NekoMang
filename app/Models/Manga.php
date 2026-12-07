@@ -8,6 +8,25 @@ use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Manga extends Model
 {
+    /**
+     * Человекочитаемые названия статусов произведения.
+     */
+    public const STATUSES = [
+        'ongoing' => 'Выходит',
+        'completed' => 'Завершено',
+        'hiatus' => 'На паузе',
+        'cancelled' => 'Отменено',
+    ];
+
+    /**
+     * Человекочитаемые названия типов произведений.
+     */
+    public const TYPES = [
+        'manga' => 'Манга',
+        'manhwa' => 'Манхва',
+        'manhua' => 'Маньхуа',
+    ];
+
     protected $table = 'manga';
 
     protected $fillable = [
@@ -73,5 +92,15 @@ class Manga extends Model
             (float) $this->reviews()->avg('rating'),
             1
         );
+    }
+
+    public function statusLabel(): string
+    {
+        return self::STATUSES[$this->status] ?? 'Неизвестно';
+    }
+
+    public function typeLabel(): string
+    {
+        return self::TYPES[$this->type] ?? 'Неизвестно';
     }
 }

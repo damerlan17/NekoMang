@@ -14,7 +14,8 @@
             <form action="{{ route('favorites.destroy', [
                         'manga' => $manga->slug,
                     ]) }}"
-                  method="POST">
+                  method="POST"
+                  onsubmit="return confirm('Убрать это произведение из избранного?');">
 
                 @csrf
                 @method('DELETE')
@@ -24,7 +25,7 @@
 
                     <span aria-hidden="true">♥</span>
 
-                    Удалить из избранного
+                    Убрать из избранного
 
                 </button>
 

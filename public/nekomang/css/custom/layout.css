@@ -252,6 +252,11 @@ summary:focus-visible {
 .site-alert,
 .flash-message,
 .alert {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 12px;
+
     margin: 0 0 12px;
     padding: 14px 18px;
 
@@ -262,6 +267,39 @@ summary:focus-visible {
     line-height: 1.6;
 
     overflow-wrap: anywhere;
+}
+
+.site-alert-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex: 0 0 24px;
+
+    width: 24px;
+    height: 24px;
+
+    border-radius: 50%;
+
+    background-color: rgba(0, 0, 0, 0.08);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.site-alert-body {
+    min-width: 0;
+}
+
+.site-alert-body strong {
+    display: block;
+
+    margin-bottom: 2px;
+}
+
+.site-alert-body p {
+    margin: 0;
 }
 
 .site-alert-success,

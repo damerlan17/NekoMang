@@ -24,10 +24,11 @@
 
     <section class="auth-card">
 
-        <h1>Регистрация</h1>
+        <h1>Давайте знакомиться</h1>
 
         <p class="subtitle">
-            Создайте свой аккаунт в NekoMang
+            Создайте аккаунт — и все ваши истории,
+            закладки и оценки будут под рукой.
         </p>
 
         @if (session('success'))
@@ -38,7 +39,8 @@
 
         @if ($errors->any())
             <div class="error-summary" role="alert">
-                Проверьте правильность введённых данных.
+                Почти получилось! Проверьте поля,
+                отмеченные ниже.
             </div>
         @endif
 
@@ -101,14 +103,28 @@
                     Пароль
                 </label>
 
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="Минимум 8 символов"
-                       autocomplete="new-password"
-                       minlength="8"
-                       maxlength="72"
-                       required>
+                <div class="password-field">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Минимум 8 символов"
+                           autocomplete="new-password"
+                           minlength="8"
+                           maxlength="72"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Показать пароль"
+                            aria-pressed="false">
+
+                        <span aria-hidden="true">Показать</span>
+
+                    </button>
+
+                </div>
 
                 @error('password')
                 <span class="error">
@@ -124,12 +140,26 @@
                     Повторите пароль
                 </label>
 
-                <input type="password"
-                       id="password_confirmation"
-                       name="password_confirmation"
-                       placeholder="Повторите пароль"
-                       autocomplete="new-password"
-                       required>
+                <div class="password-field">
+
+                    <input type="password"
+                           id="password_confirmation"
+                           name="password_confirmation"
+                           placeholder="Повторите пароль"
+                           autocomplete="new-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Показать пароль"
+                            aria-pressed="false">
+
+                        <span aria-hidden="true">Показать</span>
+
+                    </button>
+
+                </div>
 
             </div>
 
@@ -143,8 +173,8 @@
                        required>
 
                 <span>
-                    Я согласен с правилами использования
-                    системы и обработкой персональных данных.
+                    Я принимаю правила использования
+                    и соглашаюсь на обработку персональных данных.
                 </span>
 
             </label>
@@ -159,14 +189,14 @@
                     id="register-button"
                     class="submit-button">
 
-                Зарегистрироваться
+                Создать аккаунт
 
             </button>
 
         </form>
 
         <p class="auth-link">
-            Уже есть аккаунт?
+            Уже с нами?
 
             @if (Route::has('login'))
                 <a href="{{ route('login') }}">
@@ -180,7 +210,7 @@
         @if (Route::has('password.request'))
             <p class="auth-link">
                 <a href="{{ route('password.request') }}">
-                    Восстановить доступ
+                    Забыли пароль?
                 </a>
             </p>
         @endif
@@ -188,7 +218,7 @@
         <a href="{{ route('home') }}"
            class="back-link">
 
-            Вернуться на главную
+            ← На главную
 
         </a>
 
@@ -200,20 +230,16 @@
     &copy; {{ date('Y') }} NekoMang
 </footer>
 
-<script>
-    const form = document.getElementById('register-form');
+<script src="{{ asset('js/auth.js') }}" defer></script>
 
+<script>
     const password = document.getElementById('password');
 
     const confirmation = document.getElementById(
         'password_confirmation'
     );
 
-    const button = document.getElementById(
-        'register-button'
-    );
-
-    function validateForm() {
+    function checkPasswords() {
 
         const passwordsMatch =
             password.value === confirmation.value;
@@ -221,15 +247,11 @@
         confirmation.setCustomValidity(
             passwordsMatch ? '' : 'Пароли не совпадают'
         );
-
-        button.disabled = !form.checkValidity();
     }
 
-    form.addEventListener('input', validateForm);
+    password.addEventListener('input', checkPasswords);
 
-    form.addEventListener('change', validateForm);
-
-    validateForm();
+    confirmation.addEventListener('input', checkPasswords);
 </script>
 
 </body>

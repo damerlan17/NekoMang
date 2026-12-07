@@ -3,11 +3,18 @@
 
     <div class="layout-container footer-inner">
 
-        {{-- Авторские права --}}
-        <p class="footer-copyright">
-            &copy; {{ now()->year }} NekoMang —
-            Все права защищены
-        </p>
+        {{-- Подпись проекта --}}
+        <div class="footer-brand">
+
+            <p class="footer-copyright">
+                &copy; {{ now()->year }} NekoMang
+            </p>
+
+            <p class="footer-tagline">
+                Манга, манхва и маньхуа онлайн
+            </p>
+
+        </div>
 
         {{-- Навигация подвала --}}
         <nav class="footer-navigation"

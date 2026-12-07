@@ -138,7 +138,8 @@
 
                 <form action="{{ route('profile.avatar.destroy') }}"
                       method="POST"
-                      class="profile-avatar-delete">
+                      class="profile-avatar-delete"
+                      onsubmit="return confirm('Удалить аватар? Его можно будет загрузить снова.');">
 
                     @csrf
                     @method('DELETE')
@@ -159,7 +160,8 @@
             <h2>Изменение пароля</h2>
 
             <p class="profile-muted">
-                Для изменения пароля необходимо подтвердить текущий пароль.
+                Чтобы сменить пароль, сначала подтвердите текущий —
+                так безопаснее.
             </p>
 
             <form action="{{ route('profile.password') }}"

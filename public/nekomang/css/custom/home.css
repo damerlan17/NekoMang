@@ -27,7 +27,19 @@
 
     box-sizing: border-box;
 
-    background-color: #494949;
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 107, 107, 0.26),
+            transparent 45%
+        ),
+        radial-gradient(
+            circle at 85% 80%,
+            rgba(126, 146, 255, 0.18),
+            transparent 45%
+        ),
+        linear-gradient(135deg, #1A1A2E 0%, #33334D 55%, #494949 100%);
+
     color: #FFFFFF;
 
     text-align: center;
@@ -44,6 +56,30 @@
     min-width: 0;
 
     gap: clamp(18px, 2vw, 25px);
+}
+
+.home-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+
+    max-width: 100%;
+
+    padding: 8px 16px;
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    border-radius: 999px;
+
+    background-color: rgba(255, 255, 255, 0.08);
+    color: #FFD9D9;
+
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    font-weight: 700;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+
+    text-align: center;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
 }
 
 .home-hero-title {
@@ -79,11 +115,107 @@
 }
 
 /* =========================================================
+   Hero actions
+   ========================================================= */
+
+.home-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    gap: 12px;
+
+    margin-top: 6px;
+}
+
+.home-hero-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 48px;
+    max-width: 100%;
+
+    padding: 12px 24px;
+
+    border: 1px solid transparent;
+    border-radius: 999px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    text-align: center;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.home-hero-button-primary {
+    background-color: #FF6B6B;
+    color: #1A1A2E;
+}
+
+.home-hero-button-secondary {
+    border-color: rgba(255, 255, 255, 0.4);
+
+    background-color: rgba(255, 255, 255, 0.04);
+    color: #FFFFFF;
+}
+
+@media (hover: hover) and (pointer: fine) {
+
+    .home-hero-button-primary:hover {
+        background-color: #FF8585;
+
+        transform: translateY(-2px);
+    }
+
+    .home-hero-button-secondary:hover {
+        border-color: rgba(255, 255, 255, 0.7);
+
+        background-color: rgba(255, 255, 255, 0.12);
+    }
+}
+
+.home-hero-button:focus-visible {
+    outline: 3px solid #FFFFFF;
+    outline-offset: 3px;
+}
+
+.home-hero-button:active {
+    transform: translateY(0);
+}
+
+/* =========================================================
    Home sections
    ========================================================= */
 
 .home-section {
     margin-top: 60px;
+}
+
+.home-section-heading .home-section-title {
+    margin-bottom: 6px;
+}
+
+.home-section-note {
+    margin: 0;
+
+    color: #737373;
+
+    font-size: 15px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
 }
 
 .home-section-title {
@@ -413,6 +545,22 @@ a.home-category-card:active {
     text-align: center;
 }
 
+.home-empty strong {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #1A1A2E;
+
+    font-size: 17px;
+}
+
+.home-empty p {
+    max-width: 460px;
+
+    margin: 0 auto;
+}
+
 /* =========================================================
    Medium desktop layout
    ========================================================= */
@@ -512,8 +660,29 @@ a.home-category-card:active {
         padding-bottom: 35px;
     }
 
+    .home-hero-eyebrow {
+        padding: 6px 12px;
+
+        font-size: 11px;
+        letter-spacing: 0.03em;
+    }
+
+    .home-hero-actions {
+        flex-direction: column;
+
+        width: 100%;
+    }
+
+    .home-hero-button {
+        width: 100%;
+    }
+
     .home-section {
         margin-top: 30px;
+    }
+
+    .home-section-note {
+        font-size: 14px;
     }
 
     .home-section-title {
@@ -579,13 +748,16 @@ a.home-category-card:active {
 @media (prefers-reduced-motion: reduce) {
 
     .home-category-card,
-    .home-manga-card {
+    .home-manga-card,
+    .home-hero-button {
         transition: none;
     }
 
     a.home-category-card:hover,
     a.home-category-card:active,
-    .home-manga-card:hover {
+    .home-manga-card:hover,
+    .home-hero-button:hover,
+    .home-hero-button:active {
         transform: none;
     }
 }

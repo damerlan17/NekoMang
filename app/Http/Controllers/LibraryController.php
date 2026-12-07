@@ -81,8 +81,8 @@ class LibraryController extends Controller
             );
 
         $message = $entry->wasRecentlyCreated
-            ? 'Произведение добавлено в библиотеку.'
-            : 'Статус чтения успешно изменён.';
+            ? 'История сохранена в вашей библиотеке.'
+            : 'Статус чтения обновлён.';
 
         return back()->with('success', $message);
     }
@@ -98,7 +98,7 @@ class LibraryController extends Controller
 
         return back()->with(
             'success',
-            'Произведение удалено из библиотеки.'
+            'Убрали произведение из библиотеки.'
         );
     }
 }

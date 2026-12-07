@@ -262,6 +262,76 @@ h1 {
 }
 
 /* =========================================================
+   Password visibility toggle
+   ========================================================= */
+
+.password-field {
+    position: relative;
+}
+
+.password-field input {
+    padding-right: 92px;
+}
+
+.password-toggle {
+    position: absolute;
+
+    top: 50%;
+    right: 6px;
+
+    transform: translateY(-50%);
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 38px;
+
+    padding: 6px 10px;
+
+    border: 0;
+    border-radius: 6px;
+
+    background-color: transparent;
+    color: #8F3030;
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .password-toggle:hover {
+        background-color: #FFF0F0;
+    }
+}
+
+.password-toggle:focus-visible {
+    outline: 2px solid #B53E3E;
+    outline-offset: 2px;
+}
+
+/* =========================================================
+   Small helper text
+   ========================================================= */
+
+.auth-note {
+    margin: 16px 0 0;
+
+    color: #666666;
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
    Checkboxes
    ========================================================= */
 

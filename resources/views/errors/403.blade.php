@@ -1,60 +1,63 @@
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
+@extends('layouts.app')
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+@section('title', 'Доступ закрыт — NekoMang')
 
-    <title>403 — Доступ запрещён</title>
+@section('body-class', 'error-page')
 
+@push('styles')
     <link rel="stylesheet"
-          href="{{ asset('css/auth.css') }}">
-</head>
-<body>
+          href="{{ asset('nekomang/css/custom/errors.css') }}">
+@endpush
 
-<header class="header">
-    <a href="{{ route('home') }}" class="logo">
-        NekoMang
-    </a>
-</header>
+@section('content')
 
-<main class="auth-container">
+    <section class="neko-error-container">
 
-    <section class="auth-card">
+        <div class="neko-error-card">
 
-        <h1 style="font-size: 64px; color: #FF6B6B;">
-            403
-        </h1>
+            <div class="neko-error-brand">
+                NekoMang
+            </div>
 
-        <h1>Доступ запрещён</h1>
+            <div class="neko-error-code"
+                 aria-hidden="true">
+                403
+            </div>
 
-        <div class="error-summary" role="alert">
+            <h1 class="neko-error-title">
+                Доступ закрыт
+            </h1>
 
-            У вас недостаточно прав для доступа
-            к этой странице.
+            <p class="neko-error-description">
+                Сюда могут заглядывать только администраторы NekoMang.
+                У вашего аккаунта пока нет таких прав.
+            </p>
+
+            <p class="neko-error-hint">
+                Если вы попали сюда по ошибке, вернитесь на главную
+                или выберите новую историю в каталоге.
+            </p>
+
+            <div class="neko-error-actions">
+
+                <a
+                    class="neko-error-button neko-error-primary"
+                    href="{{ route('home') }}"
+                >
+                    На главную
+                </a>
+
+                <a
+                    class="neko-error-button neko-error-secondary"
+                    href="{{ route('catalog.index') }}"
+                >
+                    В каталог
+                </a>
+
+            </div>
 
         </div>
 
-        <p class="subtitle">
-            Данная страница доступна только
-            администраторам системы.
-        </p>
-
-        <a href="{{ route('home') }}"
-           class="back-link">
-
-            Вернуться на главную
-
-        </a>
-
     </section>
 
-</main>
-
-<footer class="footer">
-    &copy; {{ date('Y') }} NekoMang
-</footer>
-
-</body>
-</html>
+@endsection

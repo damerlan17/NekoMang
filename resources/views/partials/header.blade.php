@@ -73,6 +73,20 @@
 
                 @endif
 
+                @if (Route::has('about'))
+
+                    <a
+                        class="header-link {{ request()->routeIs('about') ? 'is-active' : '' }}"
+                        href="{{ route('about') }}"
+                        @if (request()->routeIs('about'))
+                            aria-current="page"
+                        @endif
+                    >
+                        О проекте
+                    </a>
+
+                @endif
+
             </nav>
 
             {{-- Поиск произведений --}}
@@ -155,9 +169,9 @@
                         type="search"
                         name="search"
                         value="{{ $headerSearch }}"
-                        placeholder="Поиск манги..."
+                        placeholder="Найти историю..."
                         maxlength="100"
-                        aria-label="Поиск манги"
+                        aria-label="Найти мангу по названию"
                         enterkeyhint="search"
                     >
 

@@ -23,10 +23,11 @@
 
     <section class="auth-card">
 
-        <h1>Вход</h1>
+        <h1>С возвращением!</h1>
 
         <p class="subtitle">
-            Войдите в свой аккаунт NekoMang
+            Войдите, чтобы продолжить читать
+            и сохранять любимые истории.
         </p>
 
         @if (session('success'))
@@ -37,7 +38,8 @@
 
         @if ($errors->any())
             <div class="error-summary" role="alert">
-                Не удалось выполнить вход.
+                Кажется, войти не удалось.
+                Проверьте почту и пароль — и попробуем ещё раз.
             </div>
         @endif
 
@@ -76,12 +78,26 @@
                     Пароль
                 </label>
 
-                <input type="password"
-                       id="password"
-                       name="password"
-                       placeholder="Введите пароль"
-                       autocomplete="current-password"
-                       required>
+                <div class="password-field">
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Введите пароль"
+                           autocomplete="current-password"
+                           required>
+
+                    <button type="button"
+                            class="password-toggle"
+                            data-password-toggle
+                            aria-label="Показать пароль"
+                            aria-pressed="false">
+
+                        <span aria-hidden="true">Показать</span>
+
+                    </button>
+
+                </div>
 
                 @error('password')
                 <span class="error">
@@ -106,7 +122,7 @@
                     id="login-button"
                     class="submit-button">
 
-                Войти
+                Войти в аккаунт
 
             </button>
 
@@ -121,17 +137,17 @@
         @endif
 
         <p class="auth-link">
-            Нет аккаунта?
+            Ещё нет аккаунта?
 
             <a href="{{ route('register') }}">
-                Зарегистрироваться
+                Создать
             </a>
         </p>
 
         <a href="{{ route('home') }}"
            class="back-link">
 
-            Вернуться на главную
+            ← На главную
 
         </a>
 
@@ -143,19 +159,7 @@
     &copy; {{ date('Y') }} NekoMang
 </footer>
 
-<script>
-    const form = document.getElementById('login-form');
-
-    const button = document.getElementById('login-button');
-
-    function validateForm() {
-        button.disabled = !form.checkValidity();
-    }
-
-    form.addEventListener('input', validateForm);
-
-    validateForm();
-</script>
+<script src="{{ asset('js/auth.js') }}" defer></script>
 
 </body>
 </html>

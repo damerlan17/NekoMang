@@ -40,30 +40,19 @@ class MangaController extends Controller
         $firstChapter = $manga->chapters
             ->first(fn ($chapter) => $chapter->pages_count > 0);
 
-        // Русские названия типов произведений.
-        $types = [
-            'manga' => 'Манга',
-            'manhwa' => 'Манхва',
-            'manhua' => 'Маньхуа',
-        ];
+        // Последняя сохранённая позиция чтения.
+        $progress = $request->user()
+            ?->readingProgress()
+            ->where('manga_id', $manga->id)
+            ->with(['chapterPage.chapter', 'manga'])
+            ->first();
 
-        // Русские названия статусов.
-        $statuses = [
-            'ongoing' => 'Выходит',
-            'completed' => 'Завершено',
-            'hiatus' => 'На паузе',
-            'cancelled' => 'Отменено',
-        ];
-
-        $progress = $request->user()?->readingProgress()->where('manga_id', $manga->id)->with(['chapterPage.chapter', 'manga'])->first();
         $readingPosition = \App\Support\ReadingPosition::from($progress);
 
         return view('manga.show', [
             'readingPosition' => $readingPosition,
             'manga' => $manga,
             'firstChapter' => $firstChapter,
-            'types' => $types,
-            'statuses' => $statuses,
         ]);
     }
 }

@@ -61,9 +61,9 @@ class LoginController extends Controller
             return back()
                 ->withErrors([
                     'email' =>
-                        'Слишком много попыток входа. '
-                        . 'Повторите через '
-                        . $seconds . ' сек.',
+                        'Слишком много попыток. '
+                        . 'Подождите ' . $seconds
+                        . ' сек. и попробуйте снова.',
                 ])
                 ->withInput(
                     $request->only('email', 'remember')
@@ -85,7 +85,8 @@ class LoginController extends Controller
             return back()
                 ->withErrors([
                     'email' =>
-                        'Неверная электронная почта или пароль.',
+                        'Кажется, почта или пароль не совпали. '
+                        . 'Попробуйте ещё раз.',
                 ])
                 ->withInput(
                     $request->only('email', 'remember')
@@ -100,7 +101,7 @@ class LoginController extends Controller
             ->intended(route('home'))
             ->with(
                 'success',
-                'Вы успешно вошли в аккаунт!'
+                'С возвращением! Рады видеть вас снова.'
             );
     }
 }

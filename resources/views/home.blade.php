@@ -24,15 +24,41 @@
 
             <div class="layout-container home-hero-content">
 
+                <span class="home-hero-eyebrow">
+                    NekoMang · манга, манхва и маньхуа онлайн
+                </span>
+
                 <h1 class="home-hero-title">
-                    Читайте лучшие манги онлайн бесплатно
+                    Читайте мангу онлайн
                 </h1>
 
                 <p class="home-hero-description">
-                    Откройте для себя новые истории,
-                    любимые произведения и увлекательные главы.
-                    Читайте мангу онлайн без обязательной регистрации.
+                    Манга, манхва и маньхуа — бесплатно и без регистрации.
+                    Найдите историю на вечер, сохраните её в библиотеку
+                    и читайте с любого устройства.
                 </p>
+
+                <div class="home-hero-actions">
+
+                    <a
+                        class="home-hero-button home-hero-button-primary"
+                        href="{{ route('catalog.index') }}"
+                    >
+                        Открыть каталог
+                    </a>
+
+                    @if (Route::has('about'))
+
+                        <a
+                            class="home-hero-button home-hero-button-secondary"
+                            href="{{ route('about') }}"
+                        >
+                            О проекте
+                        </a>
+
+                    @endif
+
+                </div>
 
             </div>
 
@@ -45,12 +71,21 @@
             aria-labelledby="categories-title"
         >
 
-            <h2
-                class="home-section-title"
-                id="categories-title"
-            >
-                Категории
-            </h2>
+            <div class="home-section-heading">
+
+                <h2
+                    class="home-section-title"
+                    id="categories-title"
+                >
+                    Категории
+                </h2>
+
+                <p class="home-section-note">
+                    Найдите жанр под настроение — от лёгкой романтики
+                    до тёмного хоррора.
+                </p>
+
+            </div>
 
             <div class="home-section-line"></div>
 
@@ -90,7 +125,10 @@
             @else
 
                 <div class="home-empty">
-                    Категории пока отсутствуют.
+                    <strong>Категории пока отсутствуют.</strong>
+                    <p>
+                        Добавьте категории в панели администратора.
+                    </p>
                 </div>
 
             @endif
@@ -103,11 +141,13 @@
             [
                 'id' => 'popular-manga',
                 'title' => 'Популярные манги',
+                'note' => 'Что чаще всего читают на NekoMang.',
                 'items' => $popularManga,
             ],
             [
                 'id' => 'new-manga',
                 'title' => 'Новые манги',
+                'note' => 'Свежие поступления — можно начинать первым.',
                 'items' => $newManga,
             ],
         ] as $section)
@@ -117,12 +157,20 @@
                 aria-labelledby="{{ $section['id'] }}-title"
             >
 
-                <h2
-                    class="home-section-title"
-                    id="{{ $section['id'] }}-title"
-                >
-                    {{ $section['title'] }}
-                </h2>
+                <div class="home-section-heading">
+
+                    <h2
+                        class="home-section-title"
+                        id="{{ $section['id'] }}-title"
+                    >
+                        {{ $section['title'] }}
+                    </h2>
+
+                    <p class="home-section-note">
+                        {{ $section['note'] }}
+                    </p>
+
+                </div>
 
                 <div class="home-section-line"></div>
 
@@ -144,7 +192,10 @@
                 @else
 
                     <div class="home-empty">
-                        Манга пока отсутствует.
+                        <strong>Манга пока отсутствует.</strong>
+                        <p>
+                            Добавьте произведения через панель администратора.
+                        </p>
                     </div>
 
                 @endif

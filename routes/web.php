@@ -22,6 +22,9 @@ use App\Http\Controllers\Auth\ResetPasswordController;
 Route::get('/', [HomeController::class, 'index'])
     ->name('home');
 
+Route::view('/about', 'about')
+    ->name('about');
+
 Route::get('/catalog', [CatalogController::class, 'index'])
     ->name('catalog.index');
 

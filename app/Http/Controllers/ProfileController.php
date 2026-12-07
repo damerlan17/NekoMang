@@ -132,7 +132,7 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('profile.index')
-            ->with('success', 'Профиль успешно обновлён.');
+            ->with('success', 'Профиль обновлён — всё сохранилось.');
     }
 
     public function destroyAvatar(Request $request): RedirectResponse
@@ -149,7 +149,7 @@ class ProfileController extends Controller
         $this->deleteAvatarFile($oldAvatar, $user->id);
 
         return back()
-            ->with('success', 'Аватар успешно удалён.');
+            ->with('success', 'Аватар удалён. Можно загрузить новый.');
     }
 
     public function updatePassword(Request $request): RedirectResponse
@@ -190,7 +190,7 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('profile.index')
-            ->with('success', 'Пароль успешно изменён.');
+            ->with('success', 'Пароль изменён. Теперь он новый и надёжный.');
     }
 
     public function destroy(Request $request): RedirectResponse
@@ -234,7 +234,7 @@ class ProfileController extends Controller
 
         return redirect()
             ->route('home')
-            ->with('success', 'Ваш аккаунт успешно удалён.');
+            ->with('success', 'Аккаунт удалён. Спасибо, что были с нами.');
     }
 
     private function deleteAvatarFile(

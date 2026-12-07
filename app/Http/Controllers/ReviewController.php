@@ -52,7 +52,7 @@ class ReviewController extends Controller
             ]) . '#reviews'
         )->with(
             'success',
-            'Ваша оценка и отзыв сохранены.'
+            'Спасибо! Ваша оценка и отзыв сохранены.'
         );
     }
 
@@ -71,7 +71,7 @@ class ReviewController extends Controller
             ]) . '#reviews'
         )->with(
             'success',
-            'Ваша оценка и отзыв удалены.'
+            'Оценка и отзыв удалены.'
         );
     }
 }

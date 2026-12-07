@@ -55,7 +55,7 @@
                 <p>{{ $user->email }}</p>
 
                 <p class="profile-muted">
-                    На сайте с {{ $user->created_at?->format('d.m.Y') }}
+                    С нами с {{ $user->created_at?->format('d.m.Y') }}
                 </p>
 
                 <a href="{{ route('profile.edit') }}"
@@ -99,7 +99,7 @@
 
         <section class="profile-section">
 
-            <h2 class="profile-section-title">Мои разделы</h2>
+            <h2 class="profile-section-title">Куда дальше</h2>
 
             <div class="profile-navigation">
 
@@ -108,7 +108,8 @@
                     <h3>Моя библиотека</h3>
 
                     <p>
-                        Управляйте произведениями и статусами чтения.
+                        Сохраняйте истории и отмечайте,
+                        что уже прочитано.
                     </p>
 
                     @if (\Illuminate\Support\Facades\Route::has('library.index'))

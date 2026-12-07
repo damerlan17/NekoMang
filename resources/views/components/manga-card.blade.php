@@ -2,12 +2,7 @@
 @props([
     'manga',
     'variant' => 'home',
-    'statuses' => [
-        'ongoing' => 'Выходит',
-        'completed' => 'Завершено',
-        'hiatus' => 'На паузе',
-        'cancelled' => 'Отменено',
-    ],
+    'statuses' => \App\Models\Manga::STATUSES,
 ])
 
 @php
