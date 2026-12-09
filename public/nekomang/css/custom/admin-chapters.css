@@ -1,6 +1,4 @@
-/* ==========================================
-   NekoMang — Administration Chapters
-   ========================================== */
+/* NekoMang — Administration Chapters */
 
 .chapter-admin-panel {
     padding: 24px;
@@ -10,7 +8,7 @@
 .chapter-admin-panel h2 {
     margin: 0 0 20px;
     font-size: 20px;
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 .chapter-filter {
@@ -37,7 +35,7 @@
 .chapter-field label {
     font-size: 14px;
     font-weight: 700;
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 .chapter-field input,
@@ -46,10 +44,10 @@
     min-width: 0;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #dcdce5;
+    border: 1px solid light-dark(#dcdce5, var(--night-edge));
     border-radius: 8px;
-    background: #fff;
-    color: #1a1a2e;
+    background: light-dark(#fff, var(--night-panel));
+    color: var(--ui-ink);
     font-family: inherit;
     font-size: 14px;
     box-sizing: border-box;
@@ -62,12 +60,12 @@
 }
 
 .chapter-field select:disabled {
-    background: #f0f0f4;
-    color: #666675;
+    background: light-dark(#f0f0f4, var(--night-raised));
+    color: var(--ui-secondary);
 }
 
 .chapter-field small {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 12px;
     line-height: 1.5;
 }
@@ -81,13 +79,13 @@
 }
 
 .chapter-title-link {
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-weight: 700;
     text-decoration: none;
 }
 
 .chapter-title-link:hover {
-    color: #c83c3c;
+    color: light-dark(#c83c3c, #ffaba2);
 }
 
 .chapter-count {
@@ -98,7 +96,7 @@
     min-height: 32px;
     padding: 4px 8px;
     border-radius: 6px;
-    background: #f0f0f4;
+    background: light-dark(#f0f0f4, var(--night-raised));
     font-weight: 700;
 }
 
@@ -127,16 +125,16 @@
     gap: 12px;
     padding-top: 20px;
     margin-top: 24px;
-    border-top: 1px solid #dedee5;
+    border-top: 1px solid var(--ui-line);
 }
 
 .chapter-notice {
     padding: 16px;
-    border: 1px solid #dedee5;
+    border: 1px solid var(--ui-line);
     border-left: 4px solid #ff6b6b;
     border-radius: 8px;
-    background: #f9f9fb;
-    color: #555568;
+    background: light-dark(#f9f9fb, var(--night-raised));
+    color: light-dark(#555568, var(--night-muted));
     font-size: 13px;
     line-height: 1.7;
 }
@@ -144,16 +142,16 @@
 .chapter-upload {
     padding: 28px;
     margin-bottom: 20px;
-    border: 2px dashed #c9c9d5;
+    border: 2px dashed light-dark(#c9c9d5, var(--night-edge));
     border-radius: 12px;
-    background: #f9f9fb;
+    background: light-dark(#f9f9fb, var(--night-raised));
 }
 
 .chapter-upload label {
     display: block;
     margin-bottom: 14px;
     font-weight: 700;
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 .chapter-upload input {
@@ -168,16 +166,16 @@
 .chapter-field input::file-selector-button {
     padding: 9px 12px;
     margin-right: 10px;
-    border: 1px solid #dcdce5;
+    border: 1px solid light-dark(#dcdce5, var(--night-edge));
     border-radius: 6px;
-    background: #fff;
-    color: #1a1a2e;
+    background: light-dark(#fff, var(--night-panel));
+    color: var(--ui-ink);
     cursor: pointer;
 }
 
 .chapter-upload p {
     margin: 12px 0 0;
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -197,7 +195,7 @@
 .chapter-section-heading span {
     padding: 5px 12px;
     border-radius: 20px;
-    background: #e7e7ed;
+    background: light-dark(#e7e7ed, #403730);
     font-size: 13px;
     font-weight: 700;
 }
@@ -214,9 +212,9 @@
 .chapter-page-card {
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #dedee5;
+    border: 1px solid var(--ui-line);
     border-radius: 12px;
-    background: #fff;
+    background: light-dark(#fff, var(--night-panel));
 }
 
 .chapter-page-preview {
@@ -225,8 +223,8 @@
     justify-content: center;
     aspect-ratio: 3 / 4;
     padding: 12px;
-    background: #f0f0f4;
-    border-bottom: 1px solid #dedee5;
+    background: light-dark(#f0f0f4, var(--night-raised));
+    border-bottom: 1px solid var(--ui-line);
 }
 
 .chapter-page-preview a {
@@ -244,7 +242,7 @@
 
 .chapter-image-missing {
     padding: 16px;
-    color: #77778a;
+    color: light-dark(#77778a, var(--night-muted));
     text-align: center;
     font-size: 13px;
 }
@@ -276,10 +274,10 @@
 .chapter-delete-details {
     margin-top: 12px;
     padding: 12px;
-    border: 1px solid #fecaca;
+    border: 1px solid light-dark(#fecaca, var(--night-edge));
     border-radius: 8px;
-    background: #fff7f7;
-    color: #991b1b;
+    background: light-dark(#fff7f7, var(--night-raised));
+    color: light-dark(#991b1b, #ffaba2);
     font-size: 12px;
 }
 
@@ -309,17 +307,17 @@
 }
 
 .chapter-error {
-    color: #b91c1c;
+    color: light-dark(#b91c1c, #ffaba2);
     font-size: 12px;
 }
 
 .chapter-error-summary {
     margin-bottom: 24px;
     padding: 16px;
-    border: 1px solid #fecaca;
+    border: 1px solid light-dark(#fecaca, var(--night-edge));
     border-radius: 8px;
-    background: #fef2f2;
-    color: #991b1b;
+    background: light-dark(#fef2f2, var(--night-raised));
+    color: light-dark(#991b1b, #ffaba2);
     line-height: 1.6;
 }
 
@@ -331,11 +329,11 @@
 .chapter-empty {
     padding: 40px 20px;
     text-align: center;
-    color: #666675;
+    color: var(--ui-secondary);
 }
 
 .chapter-empty h3 {
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 .chapter-pagination {
@@ -380,7 +378,6 @@
     .chapter-field select {
         font-size: 16px;
     }
-
 }
 
 @media (max-width: 480px) {
@@ -392,5 +389,4 @@
     .chapter-actions .admin-button {
         min-height: 44px;
     }
-
 }

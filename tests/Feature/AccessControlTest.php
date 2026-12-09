@@ -27,9 +27,9 @@ class AccessControlTest extends TestCase
             ->assertOk();
     }
 
-    public function test_guest_cannot_access_profile(): void
+    public function test_guest_cannot_access_library(): void
     {
-        $this->get(route('profile.index'))
+        $this->get(route('library.index'))
             ->assertRedirect(route('login'));
     }
 
@@ -39,12 +39,12 @@ class AccessControlTest extends TestCase
             ->assertRedirect(route('login'));
     }
 
-    public function test_reader_can_access_profile(): void
+    public function test_reader_can_access_library(): void
     {
         $reader = $this->createUserWithRole('reader');
 
         $this->actingAs($reader)
-            ->get(route('profile.index'))
+            ->get(route('library.index'))
             ->assertOk();
     }
 
@@ -66,12 +66,12 @@ class AccessControlTest extends TestCase
             ->assertOk();
     }
 
-    public function test_admin_can_access_profile(): void
+    public function test_admin_can_access_library(): void
     {
         $admin = $this->createUserWithRole('admin');
 
         $this->actingAs($admin)
-            ->get(route('profile.index'))
+            ->get(route('library.index'))
             ->assertOk();
     }
 

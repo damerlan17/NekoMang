@@ -20,7 +20,7 @@ class ReadingPosition
             'chapter' => rtrim(rtrim((string) $chapter->number, '0'), '.'),
             'page' => $index + 1,
             'total' => $pages->count(),
-            'url' => route('reader.show', ['manga' => $progress->manga->slug, 'chapter' => $chapter->id, 'page' => $index + 1]),
+            'url' => route('reader.show', ['manga' => $progress->manga->slug, 'chapter' => $chapter->id, 'page' => $index + 1, 'resume' => (int) $progress->scroll_position]),
         ];
     }
 }

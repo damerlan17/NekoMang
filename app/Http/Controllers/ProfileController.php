@@ -13,24 +13,6 @@ use Illuminate\View\View;
 
 class ProfileController extends Controller
 {
-    public function index(Request $request): View
-    {
-        $user = $request->user();
-
-        $user->load('role');
-
-        $user->loadCount([
-            'libraries',
-            'favorites',
-            'readingProgress',
-            'reviews',
-        ]);
-
-        return view('profile.index', [
-            'user' => $user,
-        ]);
-    }
-
     public function edit(Request $request): View
     {
         return view('profile.edit', [
@@ -131,7 +113,7 @@ class ProfileController extends Controller
         }
 
         return redirect()
-            ->route('profile.index')
+            ->route('library.index')
             ->with('success', 'Профиль обновлён — всё сохранилось.');
     }
 
@@ -189,7 +171,7 @@ class ProfileController extends Controller
         $request->session()->regenerate();
 
         return redirect()
-            ->route('profile.index')
+            ->route('library.index')
             ->with('success', 'Пароль изменён. Теперь он новый и надёжный.');
     }
 

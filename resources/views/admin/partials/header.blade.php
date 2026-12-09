@@ -31,6 +31,7 @@
     </div>
 
     <div class="admin-header-right">
+        @include('partials.theme-choice')
 
         <a href="{{ route('home') }}"
            class="admin-button admin-button-secondary admin-site-link">
@@ -39,7 +40,7 @@
 
         </a>
 
-        <a href="{{ route('profile.index') }}"
+        <a href="{{ route('library.index') }}"
            class="admin-user">
 
             @if (auth()->user()->avatar_url)

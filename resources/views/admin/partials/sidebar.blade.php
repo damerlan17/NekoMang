@@ -1,7 +1,7 @@
 @php
     $navigation = [
         [
-            'label' => 'Обзор системы',
+            'label' => 'Сводка',
             'route' => 'admin.dashboard',
             'pattern' => 'admin.dashboard',
         ],
@@ -40,7 +40,7 @@
             NekoMang
         </span>
         <span class="admin-brand-description">
-            ADMIN PANEL
+            Редакция
         </span>
     </a>
     <nav class="admin-navigation"
@@ -94,12 +94,12 @@
             Вернуться на сайт
         </a>
 
-        <a href="{{ route('profile.index') }}"
+        <a href="{{ route('library.index') }}"
            class="admin-nav-link">
             <span class="admin-nav-icon"
                   aria-hidden="true">
             </span>
-            Личный кабинет
+            Моя библиотека
         </a>
 
         <form action="{{ route('logout') }}"
@@ -114,8 +114,4 @@
             </button>
         </form>
     </nav>
-    <div class="admin-sidebar-bottom">
-        <span class="admin-status-dot"></span>
-        Система управления NekoMang
-    </div>
 </aside>

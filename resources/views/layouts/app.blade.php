@@ -43,6 +43,7 @@
 
     @stack('styles')
 
+    @include('partials.theme-head')
 </head>
 
 <body class="site-body @yield('body-class')">
@@ -80,10 +81,7 @@
 
 @include('partials.footer')
 
-{{-- Header JavaScript --}}
 
-<script src="{{ asset('nekomang/js/header.js') }}"
-        defer></script>
 
 {{-- Page-specific scripts --}}
 

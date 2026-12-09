@@ -69,16 +69,10 @@
                 <nav class="library-navigation"
                      aria-label="Личные разделы">
 
-                    <a href="{{ route('profile.index') }}">
-                        Личный кабинет
-                    </a>
-
                     <a href="{{ route('library.index') }}"
                        class="library-nav-active"
                        aria-current="page">
-
                         Моя библиотека
-
                     </a>
 
                     @if (Route::has('favorites.index'))
@@ -145,9 +139,7 @@
 
                     <a href="{{ route('catalog.index') }}"
                        class="library-button">
-
-                        + Найти историю
-
+                        + Добавить мангу
                     </a>
 
                 </div>
@@ -165,15 +157,10 @@
                        @if ($status === 'all')
                            aria-current="page"
                         @endif>
-
                         Все
-
                         <span>{{ $total }}</span>
-
                     </a>
-
                     @foreach ($statuses as $value => $label)
-
                         <a href="{{ route('library.index', [
                         'status' => $value,
                     ]) }}"
@@ -184,23 +171,15 @@
                            @if ($status === $value)
                                aria-current="page"
                             @endif>
-
                             {{ $label }}
-
                             <span>
                             {{ $counts->get($value, 0) }}
                         </span>
-
                         </a>
-
                     @endforeach
-
                 </nav>
-
                 {{-- Список произведений --}}
-
                 @if ($entries->count())
-
                     <div class="library-grid">
                         @php
                             $readingPositions = $user->readingProgress()
@@ -284,7 +263,13 @@
                                         ) }}
 
                                     </p>
-                                    @include('progress.position', ['position' => $position])
+                                    @if ($position)
+                                        <div class="reading-position">
+                                            <p>Глава {{ $position['chapter'] }} · страница {{ $position['page'] }} из {{ $position['total'] }}</p>
+                                            <progress value="{{ $position['page'] }}" max="{{ $position['total'] }}" aria-label="Позиция в текущей главе"></progress>
+                                            <a class="library-button" href="{{ $position['url'] }}">Продолжить чтение</a>
+                                        </div>
+                                    @endif
 
                                     <form action="{{ route('library.store', [
                                             'manga' => $manga->slug,

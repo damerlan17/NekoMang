@@ -84,7 +84,7 @@ class MangaController extends Controller
 
     public function create(): View
     {
-        return view('admin.manga.create', [
+        return view('admin.manga.form', [
             'manga' => new Manga([
                 'type' => 'manga',
                 'status' => 'ongoing',
@@ -140,7 +140,7 @@ class MangaController extends Controller
 
     public function edit(Manga $manga): View
     {
-        return view('admin.manga.edit', [
+        return view('admin.manga.form', [
             'manga' => $manga,
             'genres' => Genre::orderBy('name')->get(),
             'selectedGenres' => $manga

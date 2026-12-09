@@ -24,19 +24,11 @@
 
             <div class="layout-container home-hero-content">
 
-                <span class="home-hero-eyebrow">
-                    NekoMang · манга, манхва и маньхуа онлайн
-                </span>
-
                 <h1 class="home-hero-title">
                     Читайте мангу онлайн
                 </h1>
 
-                <p class="home-hero-description">
-                    Манга, манхва и маньхуа — бесплатно и без регистрации.
-                    Найдите историю на вечер, сохраните её в библиотеку
-                    и читайте с любого устройства.
-                </p>
+                <p class="home-hero-description">Манга, манхва и маньхуа на русском языке.</p>
 
                 <div class="home-hero-actions">
 
@@ -80,11 +72,6 @@
                     Категории
                 </h2>
 
-                <p class="home-section-note">
-                    Найдите жанр под настроение — от лёгкой романтики
-                    до тёмного хоррора.
-                </p>
-
             </div>
 
             <div class="home-section-line"></div>
@@ -103,14 +90,7 @@
                             aria-label="Открыть жанр: {{ $category['name'] }}"
                         >
 
-                            <img
-                                class="home-category-image"
-                                src="{{ asset('nekomang/img/' . $category['image']) }}"
-                                alt=""
-                                width="134"
-                                height="96"
-                                loading="lazy"
-                            >
+
 
                             <h3 class="home-category-title">
                                 {{ $category['name'] }}
@@ -140,13 +120,13 @@
         @foreach ([
             [
                 'id' => 'popular-manga',
-                'title' => 'Популярные манги',
+                'title' => 'Популярное',
                 'note' => 'Что чаще всего читают на NekoMang.',
                 'items' => $popularManga,
             ],
             [
                 'id' => 'new-manga',
-                'title' => 'Новые манги',
+                'title' => 'Недавно добавленные',
                 'note' => 'Свежие поступления — можно начинать первым.',
                 'items' => $newManga,
             ],
@@ -165,10 +145,6 @@
                     >
                         {{ $section['title'] }}
                     </h2>
-
-                    <p class="home-section-note">
-                        {{ $section['note'] }}
-                    </p>
 
                 </div>
 

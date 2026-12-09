@@ -84,15 +84,10 @@
                 method="GET"
             >
 
-                {{-- Preserve search query --}}
-
-                @if ($search !== '')
-                    <input
-                        type="hidden"
-                        name="search"
-                        value="{{ $search }}"
-                    >
-                @endif
+                <div class="catalog-filter-field" style="grid-column: 1 / -1">
+                    <label class="catalog-filter-label" for="catalog-search">Поиск по названию</label>
+                    <input class="catalog-filter-select" id="catalog-search" type="search" name="search" value="{{ $search }}" maxlength="100">
+                </div>
 
                 {{-- Genre filter --}}
 

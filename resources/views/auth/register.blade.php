@@ -2,6 +2,7 @@
 <!DOCTYPE html>
 <html lang="ru">
 <head>
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/layout.css') }}">
     <meta charset="UTF-8">
 
     <meta name="viewport"
@@ -11,14 +12,13 @@
 
     <link rel="stylesheet"
           href="{{ asset('css/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/header.css') }}">
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/footer.css') }}">
+    @include('partials.theme-head')
 </head>
 <body>
 
-<header class="header">
-    <a href="{{ route('home') }}" class="logo">
-        NekoMang
-    </a>
-</header>
+@include('partials.header')
 
 <main class="auth-container">
 
@@ -226,9 +226,7 @@
 
 </main>
 
-<footer class="footer">
-    &copy; {{ date('Y') }} NekoMang
-</footer>
+@include('partials.footer')
 
 <script src="{{ asset('js/auth.js') }}" defer></script>
 

@@ -1,11 +1,9 @@
-/* =========================================
-   NekoMang — Favorites
-   ========================================= */
+/* NekoMang — Favorites */
 
 .favorites-page {
     padding-top: 24px;
     padding-bottom: 48px;
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 /* Breadcrumbs */
@@ -16,12 +14,12 @@
     align-items: center;
     gap: 10px;
     margin-bottom: 24px;
-    color: #686875;
+    color: var(--ui-caption);
     font-size: 14px;
 }
 
 .favorites-breadcrumbs a:hover {
-    color: #b83c3c;
+    color: light-dark(#b83c3c, #ffaba2);
     text-decoration: underline;
 }
 
@@ -35,9 +33,9 @@
     gap: 24px;
     padding: 32px;
     margin-bottom: 24px;
-    border: 1px solid #e8e8ed;
+    border: 1px solid var(--ui-soft-line);
     border-radius: 12px;
-    background: #ffffff;
+    background: var(--ui-panel);
 }
 
 .favorites-hero-content {
@@ -52,7 +50,7 @@
 
 .favorites-hero p {
     margin: 0 0 20px;
-    color: #686875;
+    color: var(--ui-caption);
     font-size: 15px;
     line-height: 1.6;
 }
@@ -63,8 +61,8 @@
     gap: 8px;
     padding: 10px 14px;
     border-radius: 6px;
-    background: #fff0f0;
-    color: #a83232;
+    background: light-dark(#fff0f0, var(--night-raised));
+    color: light-dark(#a83232, #ffaba2);
     font-size: 14px;
     font-weight: 700;
 }
@@ -84,20 +82,20 @@
     justify-content: center;
     min-height: 44px;
     padding: 10px 18px;
-    border: 1px solid #e8e8ed;
+    border: 1px solid var(--ui-soft-line);
     border-radius: 6px;
-    background: #ffffff;
-    color: #1a1a2e;
+    background: var(--ui-panel);
+    color: var(--ui-ink);
     font-size: 14px;
     font-weight: 700;
 }
 
 .favorites-navigation a:hover {
-    background: #f0f0f5;
+    background: light-dark(#f0f0f5, var(--night-raised));
 }
 
 .favorites-navigation .favorites-nav-active {
-    background: #ff6b6b;
+    background: light-dark(#ff6b6b, #93453f);
     border-color: #ff6b6b;
 }
 
@@ -115,9 +113,9 @@
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    border: 1px solid #e8e8ed;
+    border: 1px solid var(--ui-soft-line);
     border-radius: 10px;
-    background: #ffffff;
+    background: var(--ui-panel);
     box-shadow: 0 3px 10px rgba(26, 26, 46, 0.05);
 }
 
@@ -133,7 +131,7 @@
     height: auto;
     aspect-ratio: 11 / 14;
     object-fit: cover;
-    background: #e8e8ed;
+    background: light-dark(#e8e8ed, var(--night-raised));
 }
 
 .favorite-placeholder {
@@ -142,13 +140,13 @@
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #1a1a2e;
-    color: #ff6b6b;
+    background: light-dark(#1a1a2e, #201b18);
+    color: light-dark(#ff6b6b, #ffaba2);
     text-align: center;
 }
 
 .favorite-placeholder small {
-    color: #ffffff;
+    color: var(--ui-inverse);
     font-size: 12px;
 }
 
@@ -162,8 +160,8 @@
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background: #ffffff;
-    color: #c83d3d;
+    background: var(--ui-panel);
+    color: light-dark(#c83d3d, #ffaba2);
     font-size: 22px;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
@@ -188,15 +186,15 @@
 }
 
 .favorite-card-content h2 a:hover {
-    color: #b83c3c;
+    color: light-dark(#b83c3c, #ffaba2);
 }
 
 .favorite-status {
     display: inline-flex;
     padding: 6px 10px;
     border-radius: 5px;
-    background: #f0f0f5;
-    color: #1a1a2e;
+    background: light-dark(#f0f0f5, var(--night-raised));
+    color: var(--ui-ink);
     font-size: 12px;
     font-weight: 700;
 }
@@ -204,7 +202,7 @@
 .favorite-chapters,
 .favorite-date {
     margin: 0;
-    color: #686875;
+    color: var(--ui-caption);
     font-size: 13px;
     line-height: 1.5;
 }
@@ -226,8 +224,8 @@
     padding: 10px 14px;
     border: 1px solid #ff6b6b;
     border-radius: 6px;
-    background: #ffffff;
-    color: #1a1a2e;
+    background: var(--ui-panel);
+    color: var(--ui-ink);
     font-family: inherit;
     font-size: 14px;
     font-weight: 700;
@@ -239,34 +237,34 @@
 }
 
 .favorite-button:hover {
-    background: #fff0f0;
+    background: light-dark(#fff0f0, var(--night-raised));
 }
 
 .favorite-button span {
     flex-shrink: 0;
-    color: #b42318;
+    color: light-dark(#b42318, #ffaba2);
     font-size: 22px;
     line-height: 1;
 }
 
 .favorite-button-primary {
-    background: #ff6b6b;
+    background: light-dark(#ff6b6b, #93453f);
 }
 
 .favorite-button-primary:hover {
-    background: #ff8585;
+    background: light-dark(#ff8585, #93453f);
 }
 
 .favorite-button-active,
 .favorite-button-remove {
-    background: #fff0f0;
-    border-color: #e7b5b5;
-    color: #b42318;
+    background: light-dark(#fff0f0, var(--night-raised));
+    border-color: light-dark(#e7b5b5, var(--night-edge));
+    color: light-dark(#b42318, #ffaba2);
 }
 
 .favorite-button-active:hover,
 .favorite-button-remove:hover {
-    background: #ffe0e0;
+    background: light-dark(#ffe0e0, #403730);
 }
 
 .favorite-card-actions {
@@ -307,7 +305,7 @@
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    color: #a83232;
+    color: light-dark(#a83232, #ffaba2);
     font-size: 14px;
     font-weight: 700;
 }
@@ -320,15 +318,15 @@
 
 .favorites-empty {
     padding: 60px 24px;
-    border: 1px solid #e8e8ed;
+    border: 1px solid var(--ui-soft-line);
     border-radius: 12px;
-    background: #ffffff;
+    background: var(--ui-panel);
     text-align: center;
 }
 
 .favorites-empty-icon {
     margin-bottom: 12px;
-    color: #ff6b6b;
+    color: light-dark(#ff6b6b, #ffaba2);
     font-size: 72px;
     line-height: 1;
 }
@@ -341,7 +339,7 @@
 .favorites-empty p {
     max-width: 460px;
     margin: 0 auto 24px;
-    color: #686875;
+    color: var(--ui-caption);
     line-height: 1.7;
 }
 
@@ -354,7 +352,7 @@
 .favorite-button:focus-visible,
 .favorite-cover-link:focus-visible,
 .favorites-navigation a:focus-visible {
-    outline: 3px solid #1a1a2e;
+    outline: 3px solid light-dark(#1a1a2e, var(--night-edge));
     outline-offset: 3px;
 }
 
@@ -365,7 +363,6 @@
     .favorites-grid {
         grid-template-columns: repeat(4, minmax(0, 1fr));
     }
-
 }
 
 @media (max-width: 1000px) {
@@ -374,7 +371,6 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 16px;
     }
-
 }
 
 @media (max-width: 600px) {
@@ -419,7 +415,6 @@
     .favorites-empty {
         padding: 36px 16px;
     }
-
 }
 
 @media (max-width: 360px) {
@@ -427,7 +422,6 @@
     .favorites-grid {
         grid-template-columns: minmax(0, 1fr);
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -435,5 +429,4 @@
     .favorite-button {
         transition: none;
     }
-
 }

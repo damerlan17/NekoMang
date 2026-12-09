@@ -1,7 +1,4 @@
-
-/* =========================================================
-   NekoMang — Responsive Authentication
-   ========================================================= */
+/* NekoMang — Responsive Authentication */
 
 @font-face {
     font-family: Inter;
@@ -21,9 +18,7 @@
     font-display: swap;
 }
 
-/* =========================================================
-   Global styles
-   ========================================================= */
+/* Global styles */
 
 *,
 *::before,
@@ -35,7 +30,6 @@ html {
     width: 100%;
     margin: 0;
     padding: 0;
-
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -43,22 +37,16 @@ html {
 body {
     display: flex;
     flex-direction: column;
-
     width: 100%;
     min-width: 0;
-
     min-height: 100vh;
     min-height: 100dvh;
-
     margin: 0;
-
-    background-color: #F5F5F5;
-    color: #1A1A2E;
-
+    background-color: light-dark(#F5F5F5, var(--night-raised));
+    color: var(--ui-ink);
     font-family: Inter, Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-
     overflow-wrap: break-word;
 }
 
@@ -85,20 +73,14 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-/* =========================================================
-   Header
-   ========================================================= */
+/* Header */
 
 .header {
     flex-shrink: 0;
-
     width: 100%;
     min-width: 0;
-
     padding: clamp(14px, 2vw, 22px) 16px;
-
-    background-color: #1A1A2E;
-
+    background-color: light-dark(#1A1A2E, #201b18);
     text-align: center;
 }
 
@@ -106,16 +88,12 @@ textarea:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 44px;
     max-width: 100%;
-
-    color: #FF6B6B;
-
-    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    color: light-dark(#FF6B6B, #ffaba2);
+    font-size: clamp(22px, 3vw, 28px);
     font-weight: 700;
     line-height: 1.3;
-
     text-decoration: none;
 }
 
@@ -123,19 +101,15 @@ textarea:focus-visible {
     outline-color: #FF6B6B;
 }
 
-/* =========================================================
-   Authentication layout
-   ========================================================= */
+/* Authentication layout */
 
 .auth-container {
     display: flex;
     flex: 1 0 auto;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     min-width: 0;
-
     padding:
         clamp(24px, 4vw, 40px)
         clamp(12px, 2vw, 20px);
@@ -145,15 +119,10 @@ textarea:focus-visible {
     width: 100%;
     max-width: 460px;
     min-width: 0;
-
     padding: clamp(20px, 3vw, 32px);
-
-    background-color: #FFFFFF;
-
+    background-color: var(--ui-panel);
     border-radius: 16px;
-
-    box-shadow:
-        0 8px 30px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
 }
 
 .auth-card form {
@@ -161,94 +130,71 @@ textarea:focus-visible {
     min-width: 0;
 }
 
-/* =========================================================
-   Titles and descriptions
-   ========================================================= */
+/* Titles and descriptions */
 
 h1 {
     margin: 0 0 12px;
-
-    color: #1A1A2E;
-
-    font-size: clamp(1.375rem, 3vw, 1.75rem);
+    color: var(--ui-ink);
+    font-size: clamp(22px, 3vw, 28px);
     font-weight: 700;
     line-height: 1.3;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .subtitle {
     margin: 0 0 28px;
-
-    color: #666666;
-
+    color: light-dark(#666666, var(--night-muted));
     font-size: 14px;
     line-height: 1.6;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Form groups
-   ========================================================= */
+/* Form groups */
 
 .form-group {
     width: 100%;
     min-width: 0;
-
     margin-bottom: 18px;
 }
 
 .form-group label {
     display: block;
-
     margin-bottom: 8px;
-
-    color: #1A1A2E;
-
+    color: var(--ui-ink);
     font-size: 14px;
     font-weight: 700;
     line-height: 1.5;
-
     overflow-wrap: anywhere;
 }
 
 .form-group input {
     display: block;
-
     width: 100%;
     min-width: 0;
     min-height: 48px;
-
     padding: 12px 14px;
-
-    background-color: #FFFFFF;
-    color: #1A1A2E;
-
-    border: 1px solid #9CA3AF;
+    background-color: var(--ui-panel);
+    color: var(--ui-ink);
+    border: 1px solid light-dark(#9CA3AF, var(--night-edge));
     border-radius: 8px;
-
     font: inherit;
     font-size: 16px;
     line-height: 1.5;
-
     transition:
         border-color 0.2s ease,
         box-shadow 0.2s ease;
 }
 
 .form-group input::placeholder {
-    color: #666666;
+    color: light-dark(#666666, var(--night-muted));
     opacity: 1;
 }
 
 .form-group input:focus {
     border-color: #B53E3E;
-
-    box-shadow:
-        0 0 0 3px rgba(181, 62, 62, 0.12);
+    box-shadow: 0 0 0 3px rgba(181, 62, 62, 0.12);
 }
 
 .form-group input[aria-invalid="true"] {
@@ -256,14 +202,12 @@ h1 {
 }
 
 .form-group input:disabled {
-    background-color: #F5F5F5;
-    color: #666666;
+    background-color: light-dark(#F5F5F5, var(--night-raised));
+    color: light-dark(#666666, var(--night-muted));
     cursor: not-allowed;
 }
 
-/* =========================================================
-   Password visibility toggle
-   ========================================================= */
+/* Password visibility toggle */
 
 .password-field {
     position: relative;
@@ -275,38 +219,28 @@ h1 {
 
 .password-toggle {
     position: absolute;
-
     top: 50%;
     right: 6px;
-
     transform: translateY(-50%);
-
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     min-height: 38px;
-
     padding: 6px 10px;
-
     border: 0;
     border-radius: 6px;
-
     background-color: transparent;
-    color: #8F3030;
-
+    color: light-dark(#8F3030, #ffaba2);
     font-size: 13px;
     font-weight: 700;
     line-height: 1.4;
-
     cursor: pointer;
-
     transition: background-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .password-toggle:hover {
-        background-color: #FFF0F0;
+        background-color: light-dark(#FFF0F0, var(--night-raised));
     }
 }
 
@@ -315,55 +249,39 @@ h1 {
     outline-offset: 2px;
 }
 
-/* =========================================================
-   Small helper text
-   ========================================================= */
+/* Small helper text */
 
 .auth-note {
     margin: 16px 0 0;
-
-    color: #666666;
-
+    color: light-dark(#666666, var(--night-muted));
     font-size: 13px;
     line-height: 1.6;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Checkboxes
-   ========================================================= */
+/* Checkboxes */
 
 .checkbox-group {
     display: flex;
     align-items: flex-start;
-
     min-width: 0;
     min-height: 44px;
-
     gap: 10px;
-
     margin: 14px 0;
     padding: 8px 0;
-
     font-size: 14px;
     line-height: 1.5;
-
     overflow-wrap: anywhere;
     cursor: pointer;
 }
 
 .checkbox-group input {
     flex-shrink: 0;
-
     width: 20px;
     height: 20px;
-
     margin: 0;
-
     accent-color: #B53E3E;
-
     cursor: pointer;
 }
 
@@ -373,114 +291,90 @@ h1 {
 }
 
 .checkbox-group a {
-    color: #B53E3E;
+    color: light-dark(#B53E3E, #ffaba2);
     text-decoration: underline;
 }
 
-/* =========================================================
-   Submit button
-   ========================================================= */
+/* Submit button */
 
 .submit-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     width: 100%;
     min-width: 0;
     min-height: 48px;
-
     padding: 12px 16px;
-
-    background-color: #FF6B6B;
-    color: #1A1A2E;
-
+    background-color: light-dark(#262628, #201b18); color: light-dark(white, var(--night-text));
     border: 1px solid transparent;
     border-radius: 8px;
-
     font-family: inherit;
     font-size: 16px;
     font-weight: 700;
     line-height: 1.4;
-
     text-align: center;
     text-decoration: none;
     overflow-wrap: anywhere;
-
     cursor: pointer;
-
     transition: background-color 0.2s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
     .submit-button:not(:disabled):hover {
-        background-color: #F05D5D;
+        background-color: light-dark(#424247, #201b18);
     }
 }
 
 .submit-button:disabled {
-    background-color: #D5D5D5;
-    color: #595959;
+    background-color: light-dark(#D5D5D5, #403730);
+    color: light-dark(#595959, var(--night-text));
     cursor: not-allowed;
 }
 
-/* =========================================================
-   Field validation errors
-   ========================================================= */
+/* Field validation errors */
 
 .error {
     display: block;
-
     max-width: 100%;
     min-width: 0;
-
     margin-top: 6px;
-
-    color: #B91C1C;
-
+    color: light-dark(#B91C1C, #ffaba2);
     font-size: 13px;
     line-height: 1.6;
-
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Notifications
-   ========================================================= */
+/* Notifications */
 
 .error-summary,
 .success-message,
 .warning-message {
     width: 100%;
     min-width: 0;
-
     margin-bottom: 20px;
     padding: 12px 14px;
-
     border: 1px solid transparent;
     border-radius: 8px;
-
     font-size: 14px;
     line-height: 1.6;
-
     overflow-wrap: anywhere;
 }
 
 .error-summary {
-    background-color: #FEE2E2;
-    color: #991B1B;
+    background-color: light-dark(#FEE2E2, #403730);
+    color: light-dark(#991B1B, #ffaba2);
     border-color: #FCA5A5;
 }
 
 .success-message {
-    background-color: #DCFCE7;
-    color: #166534;
+    background-color: light-dark(#DCFCE7, #403730);
+    color: light-dark(#166534, #b3daca);
     border-color: #86EFAC;
 }
 
 .warning-message {
-    background-color: #FEF3C7;
-    color: #92400E;
+    background-color: light-dark(#FEF3C7, #403730);
+    color: light-dark(#92400E, #ffaba2);
     border-color: #FCD34D;
 }
 
@@ -497,24 +391,19 @@ h1 {
     margin-top: 4px;
 }
 
-/* =========================================================
-   Authentication links
-   ========================================================= */
+/* Authentication links */
 
 .auth-link {
     margin: 22px 0 0;
-
     font-size: 14px;
     line-height: 1.6;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .auth-link a,
 .back-link {
-    color: #B53E3E;
-
+    color: light-dark(#B53E3E, #ffaba2);
     font-weight: 700;
     text-decoration: underline;
     text-underline-offset: 3px;
@@ -530,50 +419,37 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: center;
-
     max-width: 100%;
     min-height: 44px;
-
     margin-top: 12px;
     padding: 8px 0;
-
     font-size: 14px;
     line-height: 1.5;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .auth-link a:hover,
 .back-link:hover {
-    color: #8F3030;
+    color: light-dark(#8F3030, #ffaba2);
 }
 
-/* =========================================================
-   Authentication footer
-   ========================================================= */
+/* Authentication footer */
 
 .footer {
     flex-shrink: 0;
-
     width: 100%;
     min-width: 0;
-
     padding: 20px 16px;
-
-    background-color: #1A1A2E;
-    color: #FFFFFF;
-
+    background-color: light-dark(#1A1A2E, #201b18);
+    color: var(--ui-inverse);
     font-size: 14px;
     line-height: 1.6;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Administration dashboard
-   ========================================================= */
+/* Administration dashboard */
 
 .admin-card {
     max-width: 700px;
@@ -581,64 +457,46 @@ h1 {
 
 .admin-card h2 {
     margin: 24px 0 16px;
-
     font-size: 20px;
     line-height: 1.4;
-
     overflow-wrap: anywhere;
 }
 
 .stats-grid {
     display: grid;
-
     width: 100%;
     min-width: 0;
-
-    grid-template-columns:
-        repeat(2, minmax(0, 1fr));
-
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
-
     margin-bottom: 24px;
 }
 
 .stat-card {
     min-width: 0;
-
     padding: clamp(14px, 2vw, 20px);
-
-    background-color: #F5F5F5;
-
-    border: 1px solid #E5E5E5;
+    background-color: light-dark(#F5F5F5, var(--night-raised));
+    border: 1px solid light-dark(#E5E5E5, var(--night-edge));
     border-radius: 12px;
-
     text-align: center;
     overflow-wrap: anywhere;
 }
 
 .stat-card strong {
     display: block;
-
     margin-bottom: 8px;
-
-    color: #1A1A2E;
-
-    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--ui-ink);
+    font-size: clamp(24px, 3vw, 32px);
     line-height: 1.3;
 }
 
 .stat-card span {
     display: block;
-
-    color: #666666;
-
+    color: light-dark(#666666, var(--night-muted));
     font-size: 14px;
     line-height: 1.5;
 }
 
-/* =========================================================
-   Mobile layout
-   ========================================================= */
+/* Mobile layout */
 
 @media (max-width: 480px) {
     .auth-container {
@@ -647,7 +505,6 @@ h1 {
 
     .auth-card {
         padding: 20px;
-
         border-radius: 12px;
     }
 
@@ -672,9 +529,7 @@ h1 {
     }
 }
 
-/* =========================================================
-   Small phones
-   ========================================================= */
+/* Small phones */
 
 @media (max-width: 360px) {
     .auth-container {
@@ -692,9 +547,7 @@ h1 {
     }
 }
 
-/* =========================================================
-   Short landscape screens
-   ========================================================= */
+/* Short landscape screens */
 
 @media (max-height: 500px) {
     .auth-container {
@@ -702,9 +555,7 @@ h1 {
     }
 }
 
-/* =========================================================
-   Reduced motion
-   ========================================================= */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
     *,

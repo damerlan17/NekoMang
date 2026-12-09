@@ -17,7 +17,7 @@
 
             <span aria-hidden="true">/</span>
 
-            <a href="{{ route('profile.index') }}">Личный кабинет</a>
+            <a href="{{ route('library.index') }}">Моя библиотека</a>
 
             <span aria-hidden="true">/</span>
 
@@ -125,7 +125,7 @@
                         Сохранить изменения
                     </button>
 
-                    <a href="{{ route('profile.index') }}"
+                    <a href="{{ route('library.index') }}"
                        class="profile-button profile-button-secondary">
                         Отмена
                     </a>
@@ -286,9 +286,9 @@
 
         @endunless
 
-        <a href="{{ route('profile.index') }}"
+        <a href="{{ route('library.index') }}"
            class="profile-back-link">
-            ← Вернуться в личный кабинет
+            ← Вернуться в библиотеку
         </a>
 
     </div>

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Manga;
 use App\Models\Chapter;
+use App\Models\ReadingProgress;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 use Illuminate\Http\JsonResponse;
@@ -153,22 +155,26 @@ class ReaderController extends Controller
 
         $validated = $request->validate([
             'chapter_page_id' => ['required', 'integer'],
+            'scroll_position' => ['sometimes', 'integer', 'between:0,10000'],
+            'observed_at' => ['sometimes', 'integer', 'min:0'],
         ]);
 
         $page = $chapter->pages()->findOrFail($validated['chapter_page_id']);
         abort_unless(Storage::disk('public')->exists($page->image_path), 404);
 
-        \App\Models\ReadingProgress::query()->upsert(
-            [[
-                'user_id' => $request->user()->id,
-                'manga_id' => $manga->id,
-                'chapter_page_id' => $page->id,
-                'updated_at' => now(),
-            ]],
-            ['user_id', 'manga_id'],
-            ['chapter_page_id', 'updated_at']
-        );
-
+        $observed = min($validated['observed_at'] ?? now()->getTimestampMs(), now()->getTimestampMs());
+        DB::transaction(function () use ($request, $manga, $page, $validated, $observed) {
+            $user = $request->user();
+            $user->newQuery()->whereKey($user->id)->lockForUpdate()->firstOrFail();
+            $progress = ReadingProgress::firstOrNew(['user_id' => $user->id, 'manga_id' => $manga->id]);
+            if ($progress->observed_at > $observed) {
+                return;
+            }
+            $progress->chapter_page_id = $page->id;
+            $progress->scroll_position = $validated['scroll_position'] ?? 0;
+            $progress->observed_at = $observed;
+            $progress->save();
+        });
         return response()->json(['saved' => true]);
     }
 }

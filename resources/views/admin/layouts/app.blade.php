@@ -2,6 +2,7 @@
 <html lang="ru">
 
 <head>
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/layout.css') }}">
 
     <meta charset="UTF-8">
 
@@ -24,6 +25,7 @@
 
     @stack('styles')
 
+    @include('partials.theme-head')
 </head>
 
 <body class="admin-body">
@@ -100,18 +102,6 @@
             @yield('content')
 
         </main>
-
-        <footer class="admin-footer">
-
-            <span>
-                &copy; {{ date('Y') }} NekoMang
-            </span>
-
-            <span>
-                Панель управления информационной системой
-            </span>
-
-        </footer>
 
     </div>
 

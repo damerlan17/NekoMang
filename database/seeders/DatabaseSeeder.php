@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             MangaSeeder::class,
             MangaCoverSeeder::class,
             ChapterSeeder::class,
+            CatalogContentSeeder::class,
             DemoDataSeeder::class,
         ]);
     }

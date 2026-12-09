@@ -1,7 +1,4 @@
-
-/* =========================================================
-   NekoMang — Responsive Catalog
-   ========================================================= */
+/* NekoMang — Responsive Catalog */
 
 .catalog-page {
     width: 100%;
@@ -16,7 +13,7 @@
 
 .catalog-title {
     margin: 0;
-    font-size: clamp(1.75rem, 3vw, 2.625rem);
+    font-size: clamp(28px, 3vw, 42px);
     font-weight: 700;
     line-height: 1.3;
     color: var(--color-text, #1A1A2E);
@@ -27,23 +24,21 @@
 .catalog-description {
     max-width: 1000px;
     margin: clamp(16px, 2.4vw, 34px) auto 0;
-    font-size: clamp(1rem, 1.5vw, 1.3125rem);
+    font-size: clamp(16px, 1.5vw, 21px);
     line-height: 1.6;
     color: var(--color-muted, #737373);
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Filter panel
-   ========================================================= */
+/* Filter panel */
 
 .catalog-filter-panel {
     width: 100%;
     min-width: 0;
-    margin-top: clamp(24px, 4.7vw, 68px);
-    padding: clamp(14px, 2vw, 28px);
-    background-color: #FFFFFF;
-    border-radius: 15px;
+    margin-top: clamp(16px, 2vw, 28px);
+    padding: clamp(12px, 1.5vw, 20px);
+    background-color: var(--ui-panel);
+    border-radius: 4px;
 }
 
 .catalog-filter-form {
@@ -75,9 +70,9 @@
     min-width: 0;
     min-height: 50px;
     padding: 10px 12px;
-    background-color: #FFFFFF;
+    background-color: var(--ui-panel);
     color: var(--color-text, #1A1A2E);
-    border: 1px solid #9CA3AF;
+    border: 1px solid light-dark(#9CA3AF, var(--night-edge));
     border-radius: 10px;
     font-family: inherit;
     font-size: 15px;
@@ -90,8 +85,8 @@
 }
 
 .catalog-filter-select:disabled {
-    background-color: #F5F5F5;
-    color: #737373;
+    background-color: light-dark(#F5F5F5, var(--night-raised));
+    color: light-dark(#737373, var(--night-muted));
     cursor: not-allowed;
     opacity: 1;
 }
@@ -105,9 +100,7 @@
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Filter actions
-   ========================================================= */
+/* Filter actions */
 
 .catalog-filter-actions {
     grid-column: 1 / -1;
@@ -148,30 +141,28 @@
 
 .catalog-filter-submit,
 .catalog-show-all {
-    background-color: #FF6B6B;
-    color: #1A1A2E;
+    background-color: light-dark(#FF6B6B, #93453f);
+    color: var(--ui-ink);
 }
 
 .catalog-filter-submit:hover,
 .catalog-show-all:hover {
-    background-color: #F05D5D;
+    background-color: light-dark(#F05D5D, #93453f);
     border-color: #F05D5D;
 }
 
 .catalog-filter-reset,
 .catalog-reset-search {
-    background-color: #FFFFFF;
-    color: #B53E3E;
+    background-color: var(--ui-panel);
+    color: light-dark(#B53E3E, #ffaba2);
 }
 
 .catalog-filter-reset:hover,
 .catalog-reset-search:hover {
-    background-color: #FFF0F0;
+    background-color: light-dark(#FFF0F0, var(--night-raised));
 }
 
-/* =========================================================
-   Active filters
-   ========================================================= */
+/* Active filters */
 
 .catalog-active-filters {
     display: flex;
@@ -182,8 +173,8 @@
     gap: 16px;
     margin: 24px 0;
     padding: clamp(14px, 1.6vw, 22px);
-    background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
+    background-color: var(--ui-panel);
+    border: 1px solid light-dark(#E0E0E0, var(--night-edge));
     border-radius: 10px;
 }
 
@@ -196,7 +187,7 @@
 }
 
 .catalog-active-filters-title {
-    color: #666666;
+    color: light-dark(#666666, var(--night-muted));
     font-size: 14px;
     font-weight: 700;
     overflow-wrap: anywhere;
@@ -214,18 +205,16 @@
     max-width: 100%;
     min-width: 0;
     padding: 8px 12px;
-    background-color: #FFF0F0;
-    color: #B53E3E;
-    border: 1px solid #FFD1D1;
+    background-color: light-dark(#FFF0F0, var(--night-raised));
+    color: light-dark(#B53E3E, #ffaba2);
+    border: 1px solid light-dark(#FFD1D1, var(--night-edge));
     border-radius: 20px;
     font-size: 13px;
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Catalog results
-   ========================================================= */
+/* Catalog results */
 
 .catalog-results {
     width: 100%;
@@ -246,7 +235,7 @@
 .catalog-results-title {
     min-width: 0;
     margin: 0;
-    font-size: clamp(1.25rem, 2vw, 1.5rem);
+    font-size: clamp(20px, 2vw, 24px);
     font-weight: 700;
     line-height: 1.4;
     color: var(--color-text, #1A1A2E);
@@ -257,13 +246,11 @@
     margin: 0;
     font-size: 14px;
     line-height: 1.5;
-    color: #666666;
+    color: light-dark(#666666, var(--night-muted));
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Responsive manga grid
-   ========================================================= */
+/* Responsive manga grid */
 
 .catalog-grid {
     display: grid;
@@ -274,9 +261,7 @@
     gap: clamp(12px, 1.6vw, 24px);
 }
 
-/* =========================================================
-   Manga cards
-   ========================================================= */
+/* Manga cards */
 
 .catalog-card {
     box-sizing: border-box;
@@ -286,7 +271,7 @@
     min-width: 0;
     padding: clamp(10px, 1.2vw, 18px);
     gap: clamp(8px, 1vw, 15px);
-    background-color: #FFFFFF;
+    background-color: var(--ui-panel);
     border-radius: 10px;
     color: var(--color-text, #1A1A2E);
     transition:
@@ -304,7 +289,7 @@
     object-fit: cover;
     object-position: center;
     border-radius: 6px;
-    background-color: #E5E7EB;
+    background-color: light-dark(#E5E7EB, #403730);
 }
 
 .catalog-card-placeholder {
@@ -318,10 +303,10 @@
     aspect-ratio: 11 / 14;
     flex-shrink: 0;
     padding: clamp(6px, 1vw, 15px);
-    background-color: #1A1A2E;
-    color: #FF6B6B;
+    background-color: light-dark(#1A1A2E, #201b18);
+    color: light-dark(#FF6B6B, #ffaba2);
     border-radius: 6px;
-    font-size: clamp(1rem, 1.5vw, 1.375rem);
+    font-size: clamp(16px, 1.5vw, 22px);
     font-weight: 700;
     line-height: 1.4;
     text-align: center;
@@ -332,7 +317,7 @@
     width: 100%;
     min-width: 0;
     margin: 0;
-    font-size: clamp(0.875rem, 1.2vw, 1.0625rem);
+    font-size: clamp(14px, 1.2vw, 17px);
     font-weight: 700;
     line-height: 1.45;
     color: var(--color-text, #1A1A2E);
@@ -344,55 +329,51 @@
     width: 100%;
     min-width: 0;
     margin: 0;
-    color: #666666;
-    font-size: clamp(0.8125rem, 1.05vw, 0.9375rem);
+    color: light-dark(#666666, var(--night-muted));
+    font-size: clamp(13px, 1.05vw, 15px);
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Manga statuses
-   ========================================================= */
+/* Manga statuses */
 
 .catalog-card-status {
     align-self: flex-start;
     max-width: 100%;
     min-width: 0;
     padding: 6px 10px;
-    border-radius: 15px;
+    border-radius: 4px;
     font-size: 12px;
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
 
 .catalog-status-ongoing {
-    background-color: #FFF3CD;
-    color: #856404;
+    background-color: light-dark(#FFF3CD, #403730);
+    color: light-dark(#856404, #ffaba2);
 }
 
 .catalog-status-completed {
-    background-color: #DCFCE7;
-    color: #166534;
+    background-color: light-dark(#DCFCE7, #403730);
+    color: light-dark(#166534, #b3daca);
 }
 
 .catalog-status-hiatus {
-    background-color: #DBEAFE;
-    color: #1D4ED8;
+    background-color: light-dark(#DBEAFE, #403730);
+    color: light-dark(#1D4ED8, #b3daca);
 }
 
 .catalog-status-cancelled {
-    background-color: #FEE2E2;
-    color: #991B1B;
+    background-color: light-dark(#FEE2E2, #403730);
+    color: light-dark(#991B1B, #ffaba2);
 }
 
 .catalog-status-unknown {
-    background-color: #E5E7EB;
-    color: #4B5563;
+    background-color: light-dark(#E5E7EB, #403730);
+    color: light-dark(#4B5563, var(--night-muted));
 }
 
-/* =========================================================
-   Manga genres
-   ========================================================= */
+/* Manga genres */
 
 .catalog-card-genres {
     display: flex;
@@ -407,8 +388,8 @@
     max-width: 100%;
     min-width: 0;
     padding: 4px 8px;
-    background-color: #F5F5F5;
-    color: #595959;
+    background-color: light-dark(#F5F5F5, var(--night-raised));
+    color: light-dark(#595959, var(--night-text));
     border-radius: 5px;
     font-size: 12px;
     line-height: 1.4;
@@ -422,15 +403,13 @@
     }
 }
 
-/* =========================================================
-   Empty catalog
-   ========================================================= */
+/* Empty catalog */
 
 .catalog-empty {
     width: 100%;
     min-width: 0;
     padding: clamp(24px, 4vw, 50px) 16px;
-    background-color: #FFFFFF;
+    background-color: var(--ui-panel);
     border-radius: 10px;
     text-align: center;
 }
@@ -438,7 +417,7 @@
 .catalog-empty-title {
     margin: 0 0 15px;
     color: var(--color-text, #1A1A2E);
-    font-size: clamp(1.125rem, 2vw, 1.375rem);
+    font-size: clamp(18px, 2vw, 22px);
     font-weight: 700;
     line-height: 1.4;
     overflow-wrap: anywhere;
@@ -446,7 +425,7 @@
 
 .catalog-empty-description {
     margin: 0;
-    color: #666666;
+    color: light-dark(#666666, var(--night-muted));
     font-size: 15px;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -456,9 +435,7 @@
     margin-top: 20px;
 }
 
-/* =========================================================
-   Search summary
-   ========================================================= */
+/* Search summary */
 
 .catalog-search-summary {
     display: flex;
@@ -469,8 +446,8 @@
     gap: 16px;
     margin: 24px 0;
     padding: clamp(14px, 1.6vw, 22px);
-    background-color: #FFFFFF;
-    border: 1px solid #E0E0E0;
+    background-color: var(--ui-panel);
+    border: 1px solid light-dark(#E0E0E0, var(--night-edge));
     border-left: 4px solid #FF6B6B;
     border-radius: 10px;
 }
@@ -481,20 +458,18 @@
 }
 
 .catalog-search-label {
-    color: #666666;
+    color: light-dark(#666666, var(--night-muted));
     font-size: 14px;
 }
 
 .catalog-search-value {
     margin-left: 5px;
-    color: #1A1A2E;
+    color: var(--ui-ink);
     font-size: 16px;
     overflow-wrap: anywhere;
 }
 
-/* =========================================================
-   Search and filter errors
-   ========================================================= */
+/* Search and filter errors */
 
 .catalog-search-error {
     display: flex;
@@ -505,8 +480,8 @@
     gap: 15px;
     margin: 24px 0;
     padding: clamp(14px, 1.6vw, 22px);
-    background-color: #FEE2E2;
-    color: #991B1B;
+    background-color: light-dark(#FEE2E2, #403730);
+    color: light-dark(#991B1B, #ffaba2);
     border: 1px solid #FCA5A5;
     border-radius: 10px;
     overflow-wrap: anywhere;
@@ -519,9 +494,7 @@
     line-height: 1.6;
 }
 
-/* =========================================================
-   Medium desktop
-   ========================================================= */
+/* Medium desktop */
 
 @media (max-width: 1399px) {
     .catalog-grid {
@@ -529,9 +502,7 @@
     }
 }
 
-/* =========================================================
-   Small desktop
-   ========================================================= */
+/* Small desktop */
 
 @media (max-width: 1100px) {
     .catalog-filter-form {
@@ -543,9 +514,7 @@
     }
 }
 
-/* =========================================================
-   Tablet
-   ========================================================= */
+/* Tablet */
 
 @media (max-width: 1000px) {
     .catalog-grid {
@@ -568,9 +537,7 @@
     }
 }
 
-/* =========================================================
-   Mobile
-   ========================================================= */
+/* Mobile */
 
 @media (max-width: 600px) {
     .catalog-grid {
@@ -615,9 +582,7 @@
     }
 }
 
-/* =========================================================
-   Small phones
-   ========================================================= */
+/* Small phones */
 
 @media (max-width: 480px) {
     .catalog-grid {
@@ -653,9 +618,7 @@
     }
 }
 
-/* =========================================================
-   Keyboard accessibility
-   ========================================================= */
+/* Keyboard accessibility */
 
 .catalog-filter-select:focus-visible,
 .catalog-filter-submit:focus-visible,
@@ -666,9 +629,7 @@
     outline-offset: 3px;
 }
 
-/* =========================================================
-   Reduced motion
-   ========================================================= */
+/* Reduced motion */
 
 @media (prefers-reduced-motion: reduce) {
     .catalog-card,

@@ -1,32 +1,52 @@
-/* =========================================================
-   NekoMang — Global Responsive Layout
-   ========================================================= */
+html {
+    --ui-ink: light-dark(#1a1a2e, var(--night-text));
+    --ui-panel: light-dark(#ffffff, var(--night-panel));
+    --ui-secondary: light-dark(#666675, var(--night-muted));
+    --ui-caption: light-dark(#686875, var(--night-muted));
+    --ui-line: light-dark(#dedee5, var(--night-edge));
+    --ui-soft-line: light-dark(#e8e8ed, var(--night-edge));
+    --ui-inverse: light-dark(#ffffff, var(--night-text));
+    color-scheme: dark;
+    --night-page: #191613;
+    --night-panel: #26221e;
+    --night-raised: #342d28;
+    --night-edge: #564a40;
+    --night-text: #f3ece4;
+    --night-muted: #c4b8aa;
+}
+html[data-site-theme="light"] { color-scheme: light; }
+html[data-site-theme="dark"] body { background-color: var(--night-page); color: var(--night-text); }
+.site-theme-choice {
+    color-scheme: dark;
+    color: #fff3e8;
+    background: #312a25;
+    border: 1px solid #796a5d;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font: inherit;
+    max-width: 100%;
+}
 
-:root {
-    --color-background: #F5F5F5;
+/* NekoMang — Global Responsive Layout */
+
+html {
+    --color-background: light-dark(#fafafa, var(--night-panel));
     --color-dark: #1A1A2E;
     --color-primary: #FF6B6B;
     --color-white: #FFFFFF;
-    --color-text: #1A1A2E;
-    --color-muted: #737373;
-    --color-border: #E0E0E0;
-
-    --color-success: #15803D;
-    --color-danger: #B91C1C;
-
+    --color-text: var(--ui-ink);
+    --color-muted: light-dark(#737373, var(--night-muted));
+    --color-border: light-dark(#E0E0E0, var(--night-edge));
+    --color-success: light-dark(#15803D, #b3daca);
+    --color-danger: light-dark(#B91C1C, #ffaba2);
     --radius-small: 6px;
-    --radius-medium: 10px;
-    --radius-large: 15px;
-
+    --radius-medium: 5px;
+    --radius-large: 8px;
     --font-family: 'Inter', Arial, sans-serif;
-
     --container-max-width: 1440px;
 }
 
-
-/* =========================================================
-   Global reset
-   ========================================================= */
+/* Global reset */
 
 *,
 *::before,
@@ -37,9 +57,7 @@
 html {
     margin: 0;
     padding: 0;
-
     width: 100%;
-
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -47,71 +65,53 @@ html {
 body {
     margin: 0;
     padding: 0;
-
     width: 100%;
-
     background-color: var(--color-background);
     color: var(--color-text);
-
     font-family: var(--font-family);
     font-size: 16px;
     line-height: 1.5;
-
     overflow-wrap: break-word;
 }
 
-
-/* =========================================================
-   Main page structure
-   ========================================================= */
+/* Main page structure */
 
 .site-body {
     min-height: 100vh;
     min-height: 100dvh;
-
     display: flex;
     flex-direction: column;
 }
 
 .site-header {
     flex-shrink: 0;
-
     width: 100%;
     min-width: 0;
 }
 
 .site-main {
     flex: 1;
-
     width: 100%;
     min-width: 0;
 }
 
 .site-footer {
     flex-shrink: 0;
-
     width: 100%;
     min-width: 0;
 }
 
-
-/* =========================================================
-   Main responsive container
-   ========================================================= */
+/* Main responsive container */
 
 .layout-container {
     width: 95%;
     max-width: var(--container-max-width);
     min-width: 0;
-
     margin-left: auto;
     margin-right: auto;
 }
 
-
-/* =========================================================
-   Typography
-   ========================================================= */
+/* Typography */
 
 h1,
 h2,
@@ -120,15 +120,12 @@ h4,
 h5,
 h6 {
     margin-top: 0;
-
     font-weight: 700;
-
     overflow-wrap: break-word;
 }
 
 p {
     margin-top: 0;
-
     overflow-wrap: break-word;
 }
 
@@ -141,10 +138,7 @@ strong {
     font-weight: 700;
 }
 
-
-/* =========================================================
-   Responsive media
-   ========================================================= */
+/* Responsive media */
 
 img,
 video {
@@ -160,17 +154,13 @@ svg {
     max-width: 100%;
 }
 
-
-/* =========================================================
-   Form controls
-   ========================================================= */
+/* Form controls */
 
 button,
 input,
 select,
 textarea {
     font: inherit;
-
     max-width: 100%;
 }
 
@@ -192,10 +182,7 @@ button:disabled {
     cursor: not-allowed;
 }
 
-
-/* =========================================================
-   Keyboard accessibility
-   ========================================================= */
+/* Keyboard accessibility */
 
 a:focus-visible,
 button:focus-visible,
@@ -207,32 +194,21 @@ summary:focus-visible {
     outline-offset: 3px;
 }
 
-
-/* =========================================================
-   Skip navigation link
-   ========================================================= */
+/* Skip navigation link */
 
 .site-skip-link {
     position: absolute;
-
     top: 10px;
     left: 10px;
-
     z-index: 9999;
-
     max-width: calc(100% - 20px);
-
     padding: 12px 18px;
-
-    background-color: var(--color-white);
-    color: var(--color-dark);
-
+    background-color: light-dark(var(--color-white), var(--night-panel));
+    color: light-dark(var(--color-dark), var(--night-text));
     border: 2px solid var(--color-primary);
     border-radius: var(--radius-medium);
-
     font-size: 14px;
     font-weight: 700;
-
     transform: translateY(calc(-100% - 20px));
 }
 
@@ -240,10 +216,7 @@ summary:focus-visible {
     transform: translateY(0);
 }
 
-
-/* =========================================================
-   System messages
-   ========================================================= */
+/* System messages */
 
 .site-messages {
     padding-top: 20px;
@@ -254,18 +227,13 @@ summary:focus-visible {
 .alert {
     display: flex;
     align-items: flex-start;
-
     gap: 12px;
-
     margin: 0 0 12px;
     padding: 14px 18px;
-
     border: 1px solid var(--color-border);
     border-radius: var(--radius-medium);
-
     font-size: 14px;
     line-height: 1.6;
-
     overflow-wrap: anywhere;
 }
 
@@ -273,16 +241,11 @@ summary:focus-visible {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
     flex: 0 0 24px;
-
     width: 24px;
     height: 24px;
-
     border-radius: 50%;
-
     background-color: rgba(0, 0, 0, 0.08);
-
     font-size: 13px;
     font-weight: 700;
     line-height: 1;
@@ -294,7 +257,6 @@ summary:focus-visible {
 
 .site-alert-body strong {
     display: block;
-
     margin-bottom: 2px;
 }
 
@@ -305,9 +267,8 @@ summary:focus-visible {
 .site-alert-success,
 .flash-success,
 .alert-success {
-    background-color: #DCFCE7;
-    color: #166534;
-
+    background-color: light-dark(#DCFCE7, #403730);
+    color: light-dark(#166534, #b3daca);
     border-color: #86EFAC;
 }
 
@@ -315,18 +276,16 @@ summary:focus-visible {
 .flash-error,
 .alert-error,
 .alert-danger {
-    background-color: #FEE2E2;
-    color: #991B1B;
-
+    background-color: light-dark(#FEE2E2, #403730);
+    color: light-dark(#991B1B, #ffaba2);
     border-color: #FCA5A5;
 }
 
 .site-alert-warning,
 .flash-warning,
 .alert-warning {
-    background-color: #FEF3C7;
-    color: #92400E;
-
+    background-color: light-dark(#FEF3C7, #403730);
+    color: light-dark(#92400E, #ffaba2);
     border-color: #FCD34D;
 }
 
@@ -341,23 +300,16 @@ summary:focus-visible {
     margin-top: 4px;
 }
 
-
-/* =========================================================
-   Tablet layout
-   ========================================================= */
+/* Tablet layout */
 
 @media (max-width: 768px) {
 
     .site-messages {
         padding-top: 16px;
     }
-
 }
 
-
-/* =========================================================
-   Mobile layout
-   ========================================================= */
+/* Mobile layout */
 
 @media (max-width: 480px) {
 
@@ -384,16 +336,11 @@ summary:focus-visible {
     .alert {
         padding: 12px 14px;
         margin-bottom: 10px;
-
         font-size: 13px;
     }
-
 }
 
-
-/* =========================================================
-   Small mobile devices
-   ========================================================= */
+/* Small mobile devices */
 
 @media (max-width: 360px) {
 
@@ -402,13 +349,9 @@ summary:focus-visible {
     .alert {
         padding: 10px 12px;
     }
-
 }
 
-
-/* =========================================================
-   Reduced motion accessibility
-   ========================================================= */
+/* Reduced motion accessibility */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -419,5 +362,4 @@ summary:focus-visible {
     .site-skip-link {
         transition: none;
     }
-
 }

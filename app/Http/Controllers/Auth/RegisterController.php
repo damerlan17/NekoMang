@@ -22,6 +22,7 @@ class RegisterController extends Controller
         $validated = $request->validate(
             [
                 'username' => [
+                    'bail',
                     'required',
                     'string',
                     'min:3',
@@ -30,6 +31,7 @@ class RegisterController extends Controller
                 ],
 
                 'email' => [
+                    'bail',
                     'required',
                     'string',
                     'email',
@@ -38,14 +40,24 @@ class RegisterController extends Controller
                 ],
 
                 'password' => [
+                    'bail',
                     'required',
                     'string',
                     'min:8',
                     'max:72',
+                    function (string $attribute, string $value, \Closure $fail): void {
+                        if (strlen($value) > 72) {
+                            $fail('Пароль должен занимать не более 72 байт. Сократите его.');
+                        }
+                        if (str_contains($value, "\0")) {
+                            $fail('Пароль содержит недопустимый символ.');
+                        }
+                    },
                     'confirmed',
                 ],
 
                 'terms' => [
+                    'bail',
                     'required',
                     'accepted',
                 ],

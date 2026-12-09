@@ -96,10 +96,7 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
 
-    Route::get('/profile', [
-        ProfileController::class,
-        'index',
-    ])->name('profile.index');
+    Route::get('/profile', fn () => redirect()->route('library.index'))->name('profile.index');
 
     Route::get('/profile/edit', [
         ProfileController::class,

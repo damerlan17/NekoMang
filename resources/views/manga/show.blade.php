@@ -20,6 +20,10 @@
           href="{{ asset('nekomang/css/custom/pagination.css') }}">
 @endpush
 
+@push('scripts')
+    <script src="{{ asset('nekomang/js/reading-progress.js') }}" defer></script>
+@endpush
+
 @section('content')
 
     <div class="site-container manga-container">
@@ -79,7 +83,25 @@
 
                 @endif
 
+                                @php
+                    $publisherUrl = [
+                        'naruto' => 'https://www.viz.com/naruto',
+                        'one-piece' => 'https://www.viz.com/one-piece',
+                        'death-note' => 'https://www.viz.com/death-note',
+                        'demon-slayer' => 'https://www.viz.com/demon-slayer-kimetsu-no-yaiba',
+                        'attack-on-titan' => 'https://kodansha.us/series/attack-on-titan/volume-1/',
+                        'solo-leveling' => 'https://yenpress.com/titles/9781975319434-solo-leveling-vol-1-comic',
+                    ][$manga->slug] ?? null;
+                @endphp
+                @if ($publisherUrl)
+                    <p><a href="{{ $publisherUrl }}">Официальное издание на английском</a></p>
+                @endif
                 <div class="manga-actions">
+                    @guest
+                        <a hidden id="guest-resume" class="manga-button manga-button-primary"
+                           data-book="{{ $manga->id }}" data-reader-url="{{ route('reader.show', ['manga' => $manga->slug, 'chapter' => 'CHAPTER_ID']) }}">Продолжить чтение</a>
+
+                    @endguest
 
                     @if ($readingPosition)
                         <a class="manga-button manga-button-primary" href="{{ $readingPosition['url'] }}">

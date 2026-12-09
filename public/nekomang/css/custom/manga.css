@@ -1,7 +1,4 @@
-
-/* =========================================
-   NekoMang — страница произведения
-   ========================================= */
+/* NekoMang — страница произведения */
 
 .manga-container {
     width: 95%;
@@ -21,21 +18,21 @@
     margin-bottom: 28px;
     font-size: 14px;
     line-height: 1.6;
-    color: #666675;
+    color: var(--ui-secondary);
 }
 
 .manga-breadcrumbs a {
-    color: #555565;
+    color: light-dark(#555565, var(--night-muted));
     text-decoration: none;
 }
 
 .manga-breadcrumbs a:hover {
-    color: #b63d3d;
+    color: light-dark(#b63d3d, #ffaba2);
     text-decoration: underline;
 }
 
 .manga-breadcrumbs [aria-current="page"] {
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-weight: 700;
     overflow-wrap: anywhere;
 }
@@ -45,11 +42,11 @@
 .manga-overview {
     display: grid;
     grid-template-columns: minmax(0, 300px) minmax(0, 1fr);
-    gap: 48px;
+    gap: clamp(20px, 3vw, 42px);
     padding: 32px;
-    background: #ffffff;
-    border-radius: 14px;
-    box-shadow: 0 4px 18px rgba(26, 26, 46, 0.06);
+    background: var(--ui-panel);
+    border-radius: 4px;
+    border: 1px solid light-dark(#e3e3e3, var(--night-edge));
 }
 
 .manga-sidebar {
@@ -63,7 +60,7 @@
     aspect-ratio: 3 / 4;
     object-fit: cover;
     border-radius: 10px;
-    background: #e8e8ed;
+    background: light-dark(#e8e8ed, var(--night-raised));
 }
 
 .manga-cover-placeholder {
@@ -73,15 +70,15 @@
     justify-content: center;
     gap: 12px;
     padding: 20px;
-    color: #ff6b6b;
-    background: #1a1a2e;
+    color: light-dark(#ff6b6b, #ffaba2);
+    background: light-dark(#1a1a2e, #201b18);
     text-align: center;
     font-size: 26px;
     font-weight: 700;
 }
 
 .manga-cover-placeholder small {
-    color: #ffffff;
+    color: var(--ui-inverse);
     font-size: 13px;
     font-weight: 400;
 }
@@ -112,27 +109,27 @@
 }
 
 .manga-button-primary {
-    color: #1a1a2e;
-    background: #ff6b6b;
+    color: var(--ui-ink);
+    background: light-dark(#ff6b6b, #93453f);
 }
 
 .manga-button-primary:hover {
-    background: #ff8585;
+    background: light-dark(#ff8585, #93453f);
 }
 
 .manga-button-secondary {
-    color: #1a1a2e;
-    border-color: #dedee5;
-    background: #ffffff;
+    color: var(--ui-ink);
+    border-color: var(--ui-line);
+    background: var(--ui-panel);
 }
 
 .manga-button-secondary:hover {
-    background: #f0f0f4;
+    background: light-dark(#f0f0f4, var(--night-raised));
 }
 
 .manga-button-disabled {
-    color: #666675;
-    background: #e9e9ee;
+    color: var(--ui-secondary);
+    background: light-dark(#e9e9ee, var(--night-raised));
 }
 
 /* Название */
@@ -153,7 +150,7 @@
     margin: 0;
     font-size: clamp(24px, 3vw, 40px);
     line-height: 1.25;
-    color: #1a1a2e;
+    color: var(--ui-ink);
     overflow-wrap: anywhere;
 }
 
@@ -164,28 +161,28 @@
     border-radius: 6px;
     font-size: 13px;
     font-weight: 700;
-    background: #eeeeF2;
-    color: #555565;
+    background: light-dark(#eeeeF2, var(--night-raised));
+    color: light-dark(#555565, var(--night-muted));
 }
 
 .manga-status-ongoing {
-    background: #e0f3e7;
-    color: #21643b;
+    background: light-dark(#e0f3e7, #403730);
+    color: light-dark(#21643b, var(--night-muted));
 }
 
 .manga-status-completed {
-    background: #e1edff;
-    color: #244e91;
+    background: light-dark(#e1edff, #403730);
+    color: light-dark(#244e91, #b3daca);
 }
 
 .manga-status-hiatus {
-    background: #fff0cf;
-    color: #805a10;
+    background: light-dark(#fff0cf, #403730);
+    color: light-dark(#805a10, #ffaba2);
 }
 
 .manga-status-cancelled {
-    background: #ffe2e2;
-    color: #9c3030;
+    background: light-dark(#ffe2e2, #403730);
+    color: light-dark(#9c3030, #ffaba2);
 }
 
 /* Рейтинг и статистика */
@@ -205,22 +202,22 @@
     padding: 16px;
     min-width: 0;
     border-radius: 8px;
-    background: #f5f5f7;
+    background: light-dark(#f5f5f7, var(--night-raised));
 }
 
 .manga-statistic-label {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
 }
 
 .manga-statistic strong {
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: 18px;
     overflow-wrap: anywhere;
 }
 
 .manga-statistic .manga-rating {
-    color: #9b6208;
+    color: light-dark(#9b6208, #ffaba2);
 }
 
 /* Характеристики */
@@ -235,7 +232,7 @@
     align-items: start;
     gap: 16px;
     padding: 16px 0;
-    border-bottom: 1px solid #e8e8ee;
+    border-bottom: 1px solid light-dark(#e8e8ee, var(--night-edge));
 }
 
 .manga-detail-row:last-child {
@@ -243,7 +240,7 @@
 }
 
 .manga-detail-row dt {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 15px;
     line-height: 1.6;
 }
@@ -251,7 +248,7 @@
 .manga-detail-row dd {
     min-width: 0;
     margin: 0;
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: 15px;
     font-weight: 500;
     line-height: 1.6;
@@ -273,14 +270,14 @@
     min-height: 36px;
     padding: 6px 12px;
     border-radius: 6px;
-    background: #f0f0f4;
-    color: #1a1a2e;
+    background: light-dark(#f0f0f4, var(--night-raised));
+    color: var(--ui-ink);
     font-size: 13px;
     text-decoration: none;
 }
 
 .manga-genre:hover {
-    background: #ffe0e0;
+    background: light-dark(#ffe0e0, #403730);
 }
 
 /* Общие секции */
@@ -288,23 +285,23 @@
 .manga-section {
     margin-top: 36px;
     padding: 28px 32px;
-    border-radius: 14px;
-    background: #ffffff;
-    box-shadow: 0 4px 18px rgba(26, 26, 46, 0.06);
+    border-radius: 4px;
+    background: var(--ui-panel);
+    border: 1px solid light-dark(#e3e3e3, var(--night-edge));
 }
 
 .manga-section-title {
     margin: 0 0 24px;
     padding-left: 14px;
     border-left: 5px solid #ff6b6b;
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: clamp(21px, 2.5vw, 28px);
     line-height: 1.4;
 }
 
 .manga-description p {
     margin: 0;
-    color: #3c3c4a;
+    color: light-dark(#3c3c4a, var(--night-text));
     font-size: 16px;
     line-height: 1.9;
     white-space: pre-line;
@@ -331,7 +328,7 @@
 }
 
 .manga-chapter-total {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 14px;
 }
 
@@ -348,9 +345,9 @@
     gap: 20px;
     min-width: 0;
     padding: 18px 20px;
-    border: 1px solid #e4e4eb;
+    border: 1px solid light-dark(#e4e4eb, var(--night-edge));
     border-radius: 8px;
-    background: #fafafa;
+    background: light-dark(#fafafa, var(--night-panel));
 }
 
 .manga-chapter-information {
@@ -359,14 +356,14 @@
 
 .manga-chapter-title {
     margin: 0;
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: 17px;
     line-height: 1.5;
 }
 
 .manga-chapter-name {
     margin: 5px 0 0;
-    color: #444454;
+    color: light-dark(#444454, var(--night-text));
     font-size: 14px;
     line-height: 1.6;
     overflow-wrap: anywhere;
@@ -374,7 +371,7 @@
 
 .manga-chapter-meta {
     margin: 6px 0 0;
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
     line-height: 1.5;
 }
@@ -386,8 +383,8 @@
     min-height: 44px;
     padding: 10px 20px;
     border-radius: 6px;
-    background: #ff6b6b;
-    color: #1a1a2e;
+    background: light-dark(#ff6b6b, #93453f);
+    color: var(--ui-ink);
     font-size: 14px;
     font-weight: 700;
     text-decoration: none;
@@ -395,11 +392,11 @@
 }
 
 .manga-chapter-link:hover {
-    background: #ff8585;
+    background: light-dark(#ff8585, #93453f);
 }
 
 .manga-chapter-unavailable {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
     text-align: right;
 }
@@ -407,14 +404,14 @@
 .manga-empty {
     padding: 40px 20px;
     text-align: center;
-    color: #666675;
-    background: #f5f5f7;
+    color: var(--ui-secondary);
+    background: light-dark(#f5f5f7, var(--night-raised));
     border-radius: 8px;
 }
 
 .manga-empty h3 {
     margin: 0 0 12px;
-    color: #1a1a2e;
+    color: var(--ui-ink);
 }
 
 .manga-empty p {
@@ -450,7 +447,6 @@
         grid-template-columns: minmax(100px, 36%) minmax(0, 1fr);
         gap: 12px;
     }
-
 }
 
 /* Мобильные устройства */
@@ -487,7 +483,6 @@
         font-size: 15px;
         line-height: 1.8;
     }
-
 }
 
 /* Маленькие экраны */
@@ -555,7 +550,6 @@
     .manga-chapter-unavailable {
         text-align: left;
     }
-
 }
 
 /* Уменьшение анимации */
@@ -568,5 +562,5 @@
         transition: none;
         animation: none;
     }
-
 }
+.manga-actions [hidden] { display: none; }

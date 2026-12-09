@@ -22,6 +22,7 @@ class LoginController extends Controller
         $validated = $request->validate(
             [
                 'email' => [
+                    'bail',
                     'required',
                     'string',
                     'email',
@@ -29,8 +30,10 @@ class LoginController extends Controller
                 ],
 
                 'password' => [
+                    'bail',
                     'required',
                     'string',
+                    'not_regex:/\x00/',
                 ],
 
                 'remember' => [
@@ -44,6 +47,8 @@ class LoginController extends Controller
 
                 'email.email' =>
                     'Введите корректную электронную почту.',
+
+                'password.not_regex' => 'Пароль содержит недопустимый символ.',
 
                 'password.required' =>
                     'Введите пароль.',

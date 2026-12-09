@@ -12,18 +12,18 @@
     flex-direction: column;
     gap: 12px;
     padding: 24px;
-    border: 1px solid #dedee5;
+    border: 1px solid var(--ui-line);
     border-radius: 10px;
-    background: #fff;
+    background: light-dark(#fff, var(--night-panel));
 }
 
 .management-stat span {
     font-size: 13px;
-    color: #666675;
+    color: var(--ui-secondary);
 }
 
 .management-stat strong {
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: 32px;
     line-height: 1.2;
 }
@@ -55,7 +55,7 @@
 }
 
 .management-field label {
-    color: #1a1a2e;
+    color: var(--ui-ink);
     font-size: 14px;
     font-weight: 700;
 }
@@ -65,11 +65,11 @@
     width: 100%;
     min-height: 44px;
     padding: 10px 12px;
-    border: 1px solid #dcdce5;
+    border: 1px solid light-dark(#dcdce5, var(--night-edge));
     border-radius: 8px;
     box-sizing: border-box;
-    background: #fff;
-    color: #1a1a2e;
+    background: light-dark(#fff, var(--night-panel));
+    color: var(--ui-ink);
     font-family: inherit;
     font-size: 14px;
 }
@@ -106,8 +106,8 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffe0e0;
-    color: #1a1a2e;
+    background: light-dark(#ffe0e0, #403730);
+    color: var(--ui-ink);
     font-weight: 700;
 }
 
@@ -120,17 +120,17 @@
 }
 
 .management-role-admin {
-    background: #e9e4ff;
-    color: #5b21b6;
+    background: light-dark(#e9e4ff, #403730);
+    color: light-dark(#5b21b6, #b3daca);
 }
 
 .management-role-reader {
-    background: #e8f4ec;
-    color: #166534;
+    background: light-dark(#e8f4ec, var(--night-raised));
+    color: light-dark(#166534, #b3daca);
 }
 
 .management-muted {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -149,7 +149,7 @@
 
 .management-result {
     padding: 16px;
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 13px;
 }
 
@@ -171,7 +171,7 @@
     gap: 12px;
     padding-top: 20px;
     margin-top: 24px;
-    border-top: 1px solid #dedee5;
+    border-top: 1px solid var(--ui-line);
 }
 
 .management-warning {
@@ -179,8 +179,8 @@
     margin: 20px 0;
     border: 1px solid #fed7aa;
     border-radius: 8px;
-    background: #fff7ed;
-    color: #9a3412;
+    background: light-dark(#fff7ed, var(--night-raised));
+    color: light-dark(#9a3412, #ffaba2);
     font-size: 13px;
     line-height: 1.7;
 }
@@ -198,11 +198,11 @@
     grid-template-columns: 1fr 1fr;
     gap: 12px;
     padding: 12px 0;
-    border-bottom: 1px solid #dedee5;
+    border-bottom: 1px solid var(--ui-line);
 }
 
 .management-details dt {
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 14px;
 }
 
@@ -228,14 +228,14 @@
 }
 
 .management-error {
-    color: #b91c1c;
+    color: light-dark(#b91c1c, #ffaba2);
     font-size: 13px;
 }
 
 .management-empty {
     padding: 40px 20px;
     text-align: center;
-    color: #666675;
+    color: var(--ui-secondary);
 }
 
 .management-pagination {
@@ -271,7 +271,7 @@
 }
 
 .management-manga-link {
-    color: #b83c3c;
+    color: light-dark(#b83c3c, #ffaba2);
     font-size: 14px;
     font-weight: 700;
 }
@@ -289,18 +289,18 @@
 }
 
 .management-star-filled {
-    color: #d58b00;
+    color: light-dark(#d58b00, #ffaba2);
 }
 
 .management-star-empty {
-    color: #d5d5df;
+    color: light-dark(#d5d5df, var(--night-text));
 }
 
 .management-review-comment {
     padding: 16px;
     margin: 20px 0;
     border-radius: 8px;
-    background: #f5f5f7;
+    background: light-dark(#f5f5f7, var(--night-raised));
     font-size: 14px;
     line-height: 1.8;
     white-space: pre-wrap;
@@ -309,8 +309,8 @@
 
 .management-delete-review {
     padding-top: 16px;
-    border-top: 1px solid #dedee5;
-    color: #b91c1c;
+    border-top: 1px solid var(--ui-line);
+    color: light-dark(#b91c1c, #ffaba2);
     font-size: 13px;
 }
 

@@ -1,18 +1,14 @@
-
-/* =========================================
-   NekoMang — читалка манги
-   ========================================= */
+/* NekoMang — читалка манги */
 
 .reader-container {
-    --reader-surface: #ffffff;
-    --reader-background: #f0f0f4;
-    --reader-text: #1a1a2e;
-    --reader-muted: #666675;
-    --reader-border: #dedee5;
-    --reader-hover: #f5f5f7;
+    --reader-surface: var(--ui-panel);
+    --reader-background: light-dark(#f0f0f4, var(--night-raised));
+    --reader-text: var(--ui-ink);
+    --reader-muted: var(--ui-secondary);
+    --reader-border: var(--ui-line);
+    --reader-hover: light-dark(#f5f5f7, var(--night-raised));
     --reader-accent: #ff6b6b;
     --reader-image-width: 800px;
-
     width: 95%;
     max-width: 1440px;
     min-width: 0;
@@ -23,19 +19,6 @@
 
 .reader-container [hidden] {
     display: none !important;
-}
-
-/* Тёмная тема */
-
-.reader-container[data-theme="dark"] {
-    --reader-surface: #1a1a2e;
-    --reader-background: #11111d;
-    --reader-text: #f5f5f5;
-    --reader-muted: #b7b7c8;
-    --reader-border: #404057;
-    --reader-hover: #292940;
-
-    color-scheme: dark;
 }
 
 /* Ширина изображения */
@@ -60,19 +43,19 @@
     flex-wrap: wrap;
     gap: 10px;
     margin-bottom: 24px;
-    color: #666675;
+    color: var(--ui-secondary);
     font-size: 14px;
     line-height: 1.6;
 }
 
 .reader-breadcrumbs a {
-    color: #555565;
+    color: light-dark(#555565, var(--night-muted));
     text-decoration: none;
     overflow-wrap: anywhere;
 }
 
 .reader-breadcrumbs a:hover {
-    color: #b63d3d;
+    color: light-dark(#b63d3d, #ffaba2);
     text-decoration: underline;
 }
 
@@ -191,13 +174,13 @@ a.reader-chapter-item:hover {
 }
 
 .reader-chapter-item.is-active {
-    color: #1a1a2e;
-    background: #ff6b6b;
+    color: var(--ui-ink);
+    background: light-dark(#ff6b6b, #93453f);
     border-color: #ff6b6b;
 }
 
 .reader-chapter-item.is-active small {
-    color: #333344;
+    color: light-dark(#333344, var(--night-text));
 }
 
 .reader-chapter-item.is-disabled {
@@ -364,12 +347,12 @@ a.reader-chapter-item:hover {
 }
 
 .reader-button-primary {
-    color: #1a1a2e;
-    background: #ff6b6b;
+    color: var(--ui-ink);
+    background: light-dark(#ff6b6b, #93453f);
 }
 
 .reader-button-primary:hover {
-    background: #ff8585;
+    background: light-dark(#ff8585, #93453f);
 }
 
 .reader-button-secondary {
@@ -435,12 +418,12 @@ a.reader-chapter-item:hover {
 }
 
 .reader-finish a {
-    color: #b63d3d;
+    color: light-dark(#b63d3d, #ffaba2);
     font-weight: 700;
 }
 
 .reader-container[data-theme="dark"] .reader-finish a {
-    color: #ff8585;
+    color: light-dark(#ff8585, #ffaba2);
 }
 
 .reader-keyboard-hint {
@@ -477,7 +460,6 @@ a.reader-chapter-item:hover {
     .reader-image-area {
         padding: 8px;
     }
-
 }
 
 /* Мобильные устройства */
@@ -507,7 +489,6 @@ a.reader-chapter-item:hover {
     .reader-keyboard-hint {
         display: none;
     }
-
 }
 
 /* Маленькие экраны */
@@ -568,7 +549,6 @@ a.reader-chapter-item:hover {
     .reader-chapter-navigation {
         grid-template-columns: minmax(0, 1fr);
     }
-
 }
 
 /* Уменьшение анимации */
@@ -581,5 +561,4 @@ a.reader-chapter-item:hover {
         transition: none;
         animation: none;
     }
-
 }

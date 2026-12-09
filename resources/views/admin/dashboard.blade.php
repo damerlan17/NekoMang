@@ -4,159 +4,26 @@
     @php
         $types = \App\Models\Manga::TYPES;
     @endphp
-    <section class="admin-welcome">
-        <div>
-            <span class="admin-eyebrow">
-                Панель управления
-            </span>
-            <h1>
-                Добро пожаловать, {{ auth()->user()->username }}!
-            </h1>
-            <p>
-                Управляйте содержимым сайта и отслеживайте
-                состояние информационной системы NekoMang.
-            </p>
+    <header class="editor-toolbar">
+        <h1>Редакция каталога</h1>
+        <div class="admin-quick-actions">
+            <a class="admin-button admin-button-primary" href="{{ route('admin.manga.create') }}">Добавить мангу</a>
+            <a class="admin-button admin-button-secondary" href="{{ route('admin.chapters.create') }}">Добавить главу</a>
+            <a class="admin-button admin-button-secondary" href="{{ route('admin.genres.create') }}">Добавить жанр</a>
         </div>
-        <span class="admin-badge admin-badge-success">
-            Доступ разрешён
-        </span>
-    </section>
-    <section class="admin-section">
-        <div class="admin-section-heading">
-            <h2>Статистика системы</h2>
-            <span class="admin-muted">
-                Данные из MySQL
-            </span>
-        </div>
-        <div class="admin-stats-grid">
-            @foreach ($statistics as $statistic)
-                <article class="admin-stat-card">
-                    <span class="admin-stat-label">
-
-                        {{ $statistic['label'] }}
-
-                    </span>
-                    <strong class="admin-stat-value">
-
-                        {{ number_format($statistic['value'], 0, ',', ' ') }}
-
-                    </strong>
-                    <div class="admin-stat-top">
-                        @if ($statistic['route'] && Route::has($statistic['route']))
-                            <a href="{{ route($statistic['route']) }}"
-                               class="admin-stat-link"
-                               aria-label="Открыть раздел {{ $statistic['label'] }}">
-                                ->
-                            </a>
-
-                        @endif
-
-                    </div>
-                </article>
-
-            @endforeach
-
-        </div>
-
-    </section>
-
-    <section class="admin-section">
-
-        <div class="admin-section-heading">
-
-            <h2>Активность пользователей</h2>
-
-        </div>
-
-        <div class="admin-activity-grid">
-
-            @foreach ($activity as $label => $value)
-
-                <article class="admin-activity-card">
-
-                    <span>{{ $label }}</span>
-
-                    <strong>
-
-                        {{ number_format($value, 0, ',', ' ') }}
-
-                    </strong>
-
-                </article>
-
-            @endforeach
-
-        </div>
-
-    </section>
-
-    <section class="admin-section">
-
-        <div class="admin-section-heading">
-
-            <h2>Быстрые действия</h2>
-
-        </div>
-
-        <div class="admin-panel admin-quick-actions">
-            @if (Route::has('admin.manga.create'))
-                <a href="{{ route('admin.manga.create') }}"
-                   class="admin-button admin-button-primary">
-                    + Добавить мангу
-                </a>
-            @else
-                <button class="admin-button admin-button-primary"
-                        type="button"
-                        disabled>
-                    + Добавить мангу
-                </button>
-            @endif
-            @if (Route::has('admin.genres.create'))
-                <a href="{{ route('admin.genres.create') }}"
-                   class="admin-button admin-button-secondary">
-                    + Добавить жанр
-                </a>
-            @else
-                <button class="admin-button admin-button-secondary"
-                        type="button"
-                        disabled>
-                    + Добавить жанр
-                </button>
-
-            @endif
-
-            @if (Route::has('admin.chapters.index'))
-
-                <a href="{{ route('admin.chapters.index') }}"
-                   class="admin-button admin-button-secondary">
-
-                    Управление главами
-
-                </a>
-
-            @else
-
-                <button class="admin-button admin-button-secondary"
-                        type="button"
-                        disabled>
-
-                    Управление главами
-
-                </button>
-
-            @endif
-
-            <a href="{{ route('catalog.index') }}"
-               class="admin-button admin-button-secondary">
-
-                Открыть каталог
-
-            </a>
-
-        </div>
-
-    </section>
-
+    </header>
+    <nav class="editor-counts" aria-label="Разделы каталога">
+        @foreach ($statistics as $statistic)
+            <div>
+                @if ($statistic['route'])
+                    <a href="{{ route($statistic['route']) }}">{{ $statistic['label'] }}</a>
+                @else
+                    {{ $statistic['label'] }}
+                @endif
+                <strong>{{ number_format($statistic['value'], 0, ',', ' ') }}</strong>
+            </div>
+        @endforeach
+    </nav>
     <div class="admin-dashboard-grid">
 
         <section class="admin-panel">
@@ -200,7 +67,7 @@
 
                             <td>
 
-                                <a href="{{ route('manga.show', ['manga' => $manga->slug]) }}"
+                                <a href="{{ route('admin.manga.edit', $manga) }}"
                                    class="admin-table-title">
 
                                     {{ $manga->title }}
@@ -354,4 +221,33 @@
 
     </div>
 
+    <section class="admin-section">
+
+        <div class="admin-section-heading">
+
+            <h2>Активность пользователей</h2>
+
+        </div>
+
+        <div class="admin-activity-grid">
+
+            @foreach ($activity as $label => $value)
+
+                <article class="admin-activity-card">
+
+                    <span>{{ $label }}</span>
+
+                    <strong>
+
+                        {{ number_format($value, 0, ',', ' ') }}
+
+                    </strong>
+
+                </article>
+
+            @endforeach
+
+        </div>
+
+    </section>
 @endsection

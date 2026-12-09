@@ -58,7 +58,7 @@
             <a href="{{ route('catalog.index') }}"
                class="favorite-button favorite-button-primary">
 
-                + Найти историю
+                + Добавить мангу
 
             </a>
 
@@ -66,10 +66,6 @@
 
         <nav class="favorites-navigation"
              aria-label="Личные разделы">
-
-            <a href="{{ route('profile.index') }}">
-                Личный кабинет
-            </a>
 
             <a href="{{ route('library.index') }}">
                 Моя библиотека
@@ -130,9 +126,7 @@
 
                             <span class="favorite-heart"
                                   aria-hidden="true">
-
                                 ♥
-
                             </span>
 
                         </a>

@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const storageKey = 'nekomang.reader.settings.v1';
 
-    const themeSelect = document.getElementById('reader-theme');
+
     const widthSelect = document.getElementById('reader-width');
     const resetButton = document.getElementById('reader-reset-settings');
     const settingsPanel = document.getElementById('reader-settings');
@@ -20,11 +20,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const image = document.getElementById('reader-image');
     const imageError = document.getElementById('reader-image-error');
 
-    const allowedThemes = ['light', 'dark'];
+
     const allowedWidths = ['narrow', 'normal', 'wide'];
 
     const defaultSettings = {
-        theme: 'light',
+
         width: 'normal'
     };
 
@@ -41,9 +41,7 @@ document.addEventListener('DOMContentLoaded', function () {
             return result;
         }
 
-        if (allowedThemes.includes(value.theme)) {
-            result.theme = value.theme;
-        }
+
 
         if (allowedWidths.includes(value.width)) {
             result.width = value.width;
@@ -97,12 +95,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function applySettings() {
 
-        reader.dataset.theme = settings.theme;
+
         reader.dataset.width = settings.width;
 
-        if (themeSelect) {
-            themeSelect.value = settings.theme;
-        }
+
 
         if (widthSelect) {
             widthSelect.value = settings.width;
@@ -121,25 +117,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (keyboardHint) {
         keyboardHint.hidden = false;
-    }
-
-    // Изменение темы.
-
-    if (themeSelect) {
-
-        themeSelect.addEventListener('change', function () {
-
-            if (!allowedThemes.includes(this.value)) {
-                return;
-            }
-
-            settings.theme = this.value;
-
-            applySettings();
-            saveSettings();
-
-        });
-
     }
 
     // Изменение ширины.

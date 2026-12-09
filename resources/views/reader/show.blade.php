@@ -18,9 +18,7 @@
 
 @push('scripts')
     <script src="{{ asset('nekomang/js/reader.js') }}" defer></script>
-    @auth
-        <script src="{{ asset('nekomang/js/reading-progress.js') }}" defer></script>
-    @endauth
+    <script src="{{ asset('nekomang/js/reading-progress.js') }}" defer></script>
 @endpush
 
 @section('content')
@@ -28,7 +26,7 @@
     <div
         class="reader-container"
         id="reader"
-        data-theme="light"
+        
         data-width="normal"
         data-previous-url="{{ $previousPageUrl ?? '' }}"
         data-next-url="{{ $nextPageUrl ?? '' }}"
@@ -194,7 +192,7 @@
                                 Тема оформления
                             </label>
 
-                            <select id="reader-theme">
+                            <select id="reader-theme" data-theme-choice>
 
                                 <option value="light">
                                     Светлая
@@ -346,6 +344,11 @@
                         <img
                             class="reader-image"
                             id="reader-image"
+                            data-book="{{ $manga->id }}"
+                            data-owner="{{ auth()->id() ?? 'guest' }}"
+                            data-page="{{ $pageNumber }}"
+                            data-chapter="{{ $chapter->id }}"
+                            data-server-time="{{ now()->getTimestampMs() }}"
                             @auth
                                 data-progress-url="{{ route('reader.progress', ['manga' => $manga->slug, 'chapter' => $chapter->id]) }}"
                                 data-page-id="{{ $currentPage->id }}"
