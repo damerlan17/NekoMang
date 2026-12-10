@@ -1,4 +1,3 @@
-
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -8,13 +7,14 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
+        $lengthFunction = DB::connection()->getDriverName() === 'sqlite'
+            ? 'LENGTH'
+            : 'CHAR_LENGTH';
+
         if (DB::table('users')
-            ->whereRaw('CHAR_LENGTH(name) > 50')
+            ->whereRaw($lengthFunction . '(name) > 50')
             ->exists()) {
             throw new \RuntimeException(
                 'Existing usernames exceed 50 characters.'
@@ -42,16 +42,11 @@ return new class extends Migration
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
             $table->dropColumn('avatar_alt');
-
             $table->string('username', 255)->change();
-
             $table->renameIndex(
                 'users_username_unique',
                 'users_name_unique'
