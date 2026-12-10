@@ -31,28 +31,42 @@
 - PHP 8.2+ и Laravel 12
 - MySQL / MariaDB (в тестах используется отдельная база)
 - Blade, обычный CSS и немного JavaScript без тяжёлых фреймворков
-- Vite для сборки фронтенда
+- CSS и JavaScript без шага сборки (файлы находятся в `public/nekomang`)
 - PHPUnit для тестов
 
-## Быстрый старт
+## Быстрый старт: локальный запуск в Windows
 
-### 1. Зависимости
+### Требования
 
-```bash
+- PHP 8.2+ с расширением `pdo_sqlite` (вариант по умолчанию) или `pdo_mysql` для MySQL.
+- Composer 2.
+- Node.js и npm нужны только для команды `composer dev`; для обычного запуска они не требуются.
+
+### 1. Клонирование и зависимости
+
+```powershell
+cd D:\xampp\htdocs
+git clone https://github.com/damerlan17/NekoMang.git NekoMang
+cd NekoMang
 composer install
-npm install
 ```
 
-### 2. Окружение
+При `composer install` Composer автоматически создаёт отсутствующий файл
+`database/database.sqlite`. Создавать его вручную не нужно.
 
-```bash
-copy .env.example .env
+### 2. Локальная конфигурация
+
+```powershell
+Copy-Item .env.example .env
 php artisan key:generate
 ```
 
-Откройте `.env` и настройте базу данных.
+В `.env.example` по умолчанию выбрана SQLite и задано окружение `local`.
+Для локального запуска менять настройки базы не нужно. `.env` содержит
+локальные параметры и пароль; не добавляйте его в Git.
 
-**Вариант с MySQL (как в XAMPP):**
+**Если нужен MySQL/XAMPP**, сначала создайте базу `nekomang`, затем измените
+в `.env` параметры подключения:
 
 ```env
 DB_CONNECTION=mysql
@@ -63,39 +77,33 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-Создайте базу `nekomang` в phpMyAdmin или через консоль MySQL.
+Укажите пароль MySQL, который настроен на вашем компьютере.
 
-**Вариант с SQLite:**
-
-```env
-DB_CONNECTION=sqlite
-```
-
-И создайте пустой файл базы (PowerShell):
+### 3. Таблицы, демо-данные и файлы
 
 ```powershell
-New-Item database/database.sqlite -ItemType File -Force
-```
-
-### 3. База и демо-данные
-
-```bash
 php artisan migrate --seed
 php artisan storage:link
 ```
 
-`storage:link` нужен, чтобы открывались обложки и аватары из
-`storage/app/public`.
+Миграции создают таблицы, а сидеры наполняют локальную базу демонстрационными
+жанрами, произведениями, главами и аккаунтами. `storage:link` связывает
+`storage/app/public` с `public/storage`, чтобы отображались обложки и аватары.
 
 ### 4. Запуск
 
-```bash
+```powershell
 php artisan serve
 ```
 
 Откройте [http://127.0.0.1:8000](http://127.0.0.1:8000).
 
-Стили и скрипты подключаются из папки public. Команда composer dev запускает сервер, очередь и журнал.
+Для общего dev-режима вместо `php artisan serve` можно выполнить `npm install`,
+затем `composer dev`. Он запускает веб-сервер, очередь и просмотр журнала.
+
+> Файл `.env` и сама база данных не хранятся в Git. После нового клонирования
+> `migrate --seed` создаст демонстрационное содержимое. Записи из локальной
+> MySQL-базы автоматически в репозиторий не попадут.
 
 ## Демо-аккаунты
 
