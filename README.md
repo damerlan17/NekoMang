@@ -1,59 +1,349 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# NekoMang
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+NekoMang — информационная система для поиска, просмотра и чтения манги, манхвы и маньхуа.
 
-## About Laravel
+Проект разработан в рамках курсовой работы с использованием фреймворка Laravel.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Функциональные возможности
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Гость
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Просмотр главной страницы.
+- Просмотр каталога произведений.
+- Поиск, фильтрация и сортировка.
+- Просмотр информации о произведениях.
+- Чтение манги.
+- Регистрация и авторизация.
 
-## Learning Laravel
+### Зарегистрированный пользователь
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- Управление личной библиотекой.
+- Добавление произведений в избранное.
+- Изменение статуса чтения.
+- Сохранение прогресса чтения.
+- Просмотр истории чтения.
+- Добавление оценок и отзывов.
+- Изменение данных аккаунта и аватара.
+- Смена пароля.
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### Администратор
 
-## Laravel Sponsors
+- Просмотр статистики информационной системы.
+- Добавление, редактирование и удаление произведений.
+- Управление жанрами.
+- Управление главами и страницами манги.
+- Управление пользователями.
+- Модерация отзывов.
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+Интерфейс поддерживает светлую и тёплую тёмную темы.
 
-### Premium Partners
+## Используемые технологии
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+| Технология | Назначение |
+|---|---|
+| PHP 8.2+ | Серверная часть |
+| Laravel 12 | Фреймворк приложения |
+| MySQL 8.0 | База данных |
+| Blade | Шаблонизация страниц |
+| HTML5 | Структура интерфейса |
+| CSS3 | Оформление интерфейса |
+| JavaScript | Интерактивность |
+| Composer | Управление PHP-зависимостями |
+| Git | Контроль версий |
 
-## Contributing
+## Системные требования
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Для запуска проекта необходимо установить:
 
-## Code of Conduct
+- PHP версии 8.2 или выше.
+- Composer 2.
+- MySQL Server 8.0.
+- Git.
+- PhpStorm или другой редактор кода.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Необходимые расширения PHP: OpenSSL, PDO, PDO MySQL, Mbstring, Fileinfo, XML, Ctype, cURL, DOM, Tokenizer, Intl.
 
-## Security Vulnerabilities
+Дополнительно можно использовать XAMPP и phpMyAdmin для управления локальным окружением и базой данных.
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Инструкция по установке и запуску
 
-## License
+### 1. Скачивание проекта
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Откройте терминал и выполните:
+
+```bash
+git clone -b nekomang-stable https://github.com/damerlan17/NekoMang.git
+cd NekoMang
+```
+
+### 2. Установка зависимостей
+
+```bash
+composer install
+```
+
+Composer загрузит Laravel и необходимые библиотеки проекта.
+
+### 3. Создание файла конфигурации
+
+Для Windows PowerShell:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+Для Linux и macOS:
+
+```bash
+cp .env.example .env
+```
+
+Сгенерируйте ключ приложения:
+
+```bash
+php artisan key:generate
+```
+
+### 4. Создание базы данных
+
+Запустите MySQL Server.
+
+Подключитесь к MySQL через phpMyAdmin, MySQL Workbench или командную строку.
+
+Выполните SQL-запрос:
+
+```sql
+CREATE DATABASE IF NOT EXISTS nekomang
+CHARACTER SET utf8mb4
+COLLATE utf8mb4_unicode_ci;
+```
+
+### 5. Настройка подключения к базе данных
+
+Откройте файл `.env` в корневой папке проекта.
+
+Укажите следующие параметры:
+
+```ini
+APP_NAME=NekoMang
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://127.0.0.1:8000
+
+APP_LOCALE=ru
+APP_FALLBACK_LOCALE=en
+
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=nekomang
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+В поле `DB_PASSWORD` необходимо указать пароль своего пользователя MySQL.
+
+Для локальной разработки используется режим `APP_DEBUG=true`. При размещении сайта на публичном сервере этот параметр необходимо отключить.
+
+### 6. Создание таблиц базы данных
+
+При первой установке на пустую базу данных выполните:
+
+```bash
+php artisan migrate --seed
+```
+
+Команда создаст необходимые таблицы и заполнит базу демонстрационными данными.
+
+Если используется ранее сохранённая база данных, импортируйте её резервную копию вместо повторного заполнения демонстрационными данными.
+
+### 7. Подключение файлового хранилища
+
+```bash
+php artisan storage:link
+```
+
+Команда создаёт ссылку на публичное файловое хранилище, необходимое для отображения обложек, аватаров и страниц манги.
+
+Загруженные пользователями изображения находятся в папке:
+
+```text
+storage/app/public
+```
+
+При переносе существующего проекта необходимо отдельно скопировать содержимое этой папки.
+
+### 8. Очистка кеша приложения
+
+```bash
+php artisan optimize:clear
+```
+
+### 9. Запуск платформы
+
+```bash
+php artisan serve
+```
+
+После запуска откройте в браузере:
+
+http://127.0.0.1:8000
+
+Административная панель доступна по адресу:
+
+http://127.0.0.1:8000/admin
+
+Для доступа к административной панели необходимо авторизоваться под аккаунтом администратора.
+
+## Демонстрационные аккаунты
+
+После заполнения новой базы данных демонстрационными данными доступны следующие аккаунты.
+
+### Администратор
+
+- Электронная почта: `admin@nekomang.test`
+- Пароль: `Admin12345!`
+
+### Читатель
+
+- Электронная почта: `reader@nekomang.test`
+- Пароль: `Reader12345!`
+
+Данные аккаунты предназначены исключительно для локальной демонстрации проекта. При публичном размещении платформы необходимо удалить демонстрационные аккаунты или изменить их пароли.
+
+## Повторный запуск проекта
+
+После первоначальной установки повторно устанавливать Composer-зависимости и создавать базу данных не требуется.
+
+Для повторного запуска необходимо:
+
+1. Запустить MySQL Server.
+2. Открыть терминал в папке проекта.
+3. Выполнить команду:
+
+```bash
+php artisan serve
+```
+
+4. Перейти по адресу http://127.0.0.1:8000.
+
+Для остановки локального сервера нажмите `Ctrl + C` в терминале.
+
+## Структура проекта
+
+```text
+NekoMang/
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   └── Middleware/
+│   └── Models/
+├── bootstrap/
+├── config/
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── lang/
+│   └── ru/
+├── public/
+│   └── nekomang/
+│       ├── css/
+│       ├── fonts/
+│       ├── img/
+│       └── js/
+├── resources/
+│   └── views/
+├── routes/
+├── storage/
+│   └── app/
+│       └── public/
+├── .env.example
+├── artisan
+├── composer.json
+└── README.md
+```
+
+## Возможные ошибки
+
+### No application encryption key has been specified
+
+Не создан ключ приложения.
+
+```bash
+php artisan key:generate
+php artisan optimize:clear
+```
+
+### SQLSTATE Connection refused
+
+Не удалось подключиться к MySQL.
+
+Необходимо проверить:
+
+- Запущен ли MySQL Server.
+- Правильно ли указан порт.
+- Правильно ли настроено подключение в `.env`.
+
+### Access denied for user
+
+Неверно указано имя пользователя или пароль MySQL.
+
+Проверьте параметры `DB_USERNAME` и `DB_PASSWORD` в файле `.env`.
+
+### Unknown database
+
+База данных не создана или неправильно указано её название.
+
+Создайте базу данных `nekomang` и проверьте параметр `DB_DATABASE`.
+
+### Не отображаются изображения
+
+Выполните:
+
+```bash
+php artisan storage:link
+php artisan optimize:clear
+```
+
+Убедитесь, что необходимые изображения действительно находятся в папке `storage/app/public`.
+
+Если изображения отсутствуют, восстановите их из резервной копии или загрузите через административную панель.
+
+### Порт 8000 уже используется
+
+Запустите приложение на другом порту:
+
+```bash
+php artisan serve --port=8001
+```
+
+Откройте http://127.0.0.1:8001.
+
+## Безопасность
+
+В информационной системе предусмотрены:
+
+- Хеширование паролей.
+- CSRF-защита форм.
+- Разграничение прав доступа.
+- Серверная валидация данных.
+- Проверка загружаемых файлов.
+- Ограничение доступа к административной панели.
+
+Файл `.env`, содержащий конфиденциальные настройки приложения, не должен публиковаться в GitHub.
+
+## Автор проекта
+
+**Разработчик:** Учунак Дамерлан
+
+**Группа:** 441
+
+**Тип проекта:** курсовая работа.
+
+**Название информационной системы:** NekoMang.
+
+## Репозиторий
+
+https://github.com/damerlan17/NekoMang
+
+Рабочая ветка проекта: `nekomang-stable`.
