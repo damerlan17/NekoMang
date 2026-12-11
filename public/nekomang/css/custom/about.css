@@ -1,0 +1,236 @@
+.about-page {
+    padding-top: 24px;
+    padding-bottom: 48px;
+    color: #1A1A2E;
+}
+
+.about-breadcrumb {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    color: #777777;
+    font-size: 14px;
+}
+
+.about-breadcrumb a {
+    color: #FF6B6B;
+    text-decoration: none;
+}
+
+.about-hero {
+    padding: 80px 24px;
+    background: #1A1A2E;
+    color: #FFFFFF;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.about-hero h1 {
+    margin: 0 0 20px;
+    font-size: clamp(30px, 5vw, 48px);
+}
+
+.about-hero h1 span {
+    color: #FF6B6B;
+}
+
+.about-hero p {
+    margin-bottom: 30px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+.about-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 12px 26px;
+    border-radius: 8px;
+    background: #FF6B6B;
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.about-button:hover {
+    background: #E85C5C;
+}
+
+.about-section {
+    margin-top: 40px;
+}
+
+.about-section h2 {
+    position: relative;
+    margin: 0 0 24px;
+    padding-bottom: 12px;
+    font-size: 26px;
+}
+
+.about-section h2::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: #FF6B6B;
+}
+
+.about-section p {
+    margin-bottom: 12px;
+    line-height: 1.8;
+}
+
+.about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.about-card {
+    padding: 24px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+}
+
+.about-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: #FFF0F0;
+    color: #FF6B6B;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+.about-card h3 {
+    margin: 18px 0 12px;
+    font-size: 18px;
+}
+
+.about-card p {
+    margin: 0;
+    color: #666666;
+    font-size: 15px;
+}
+
+.about-developer {
+    padding: 28px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+}
+
+.about-details {
+    margin-top: 24px;
+}
+
+.about-details div {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid #E5E5E5;
+}
+
+.about-details dt {
+    color: #777777;
+}
+
+.about-details dd {
+    margin: 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.about-bottom {
+    margin-top: 40px;
+    padding: 40px 24px;
+    background: #FFFFFF;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.about-bottom p {
+    margin: 16px 0 24px;
+}
+
+/* Warm dark theme */
+
+html[data-site-theme="warm"] .about-page {
+    color: #F1E5D8;
+}
+
+html[data-site-theme="warm"] .about-hero {
+    background: #2C241E;
+}
+
+html[data-site-theme="warm"] .about-card,
+html[data-site-theme="warm"] .about-developer,
+html[data-site-theme="warm"] .about-bottom {
+    background: #352C24;
+    border-color: #695747;
+}
+
+html[data-site-theme="warm"] .about-card p,
+html[data-site-theme="warm"] .about-details dt,
+html[data-site-theme="warm"] .about-breadcrumb {
+    color: #BDAA97;
+}
+
+html[data-site-theme="warm"] .about-number {
+    background: #49382B;
+    color: #E9A16F;
+}
+
+html[data-site-theme="warm"] .about-hero h1 span,
+html[data-site-theme="warm"] .about-breadcrumb a {
+    color: #E9A16F;
+}
+
+html[data-site-theme="warm"] .about-button {
+    background: #E9A16F;
+    color: #211C18;
+}
+
+html[data-site-theme="warm"] .about-section h2::after {
+    background: #E9A16F;
+}
+
+html[data-site-theme="warm"] .about-details div {
+    border-color: #695747;
+}
+
+@media (max-width: 900px) {
+    .about-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .about-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-hero {
+        padding: 48px 20px;
+    }
+
+    .about-details div {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+
+    .about-developer {
+        padding: 20px;
+    }
+
+    .about-section h2 {
+        font-size: 23px;
+    }
+}

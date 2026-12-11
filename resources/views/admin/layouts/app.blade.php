@@ -1,5 +1,10 @@
 <!DOCTYPE html>
 <html lang="ru">
+<link rel="stylesheet"
+      href="{{ asset('nekomang/css/custom/admin-validation.css') }}">
+
+<script src="{{ asset('nekomang/js/admin-validation.js') }}"
+        defer></script>
 
 <head>
 
@@ -30,6 +35,8 @@
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/theme.css') }}">
 
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/validation.css') }}">
 </head>
 
 <body class="admin-body">
@@ -127,6 +134,9 @@
         defer></script>
 
 @stack('scripts')
+
+<script src="{{ asset('nekomang/js/content-validation.js') }}"
+        defer></script>
 
 </body>
 

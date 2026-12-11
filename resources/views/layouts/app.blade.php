@@ -49,6 +49,8 @@
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/theme.css') }}">
 
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/validation.css') }}">
 </head>
 
 <body class="site-body @yield('body-class')">

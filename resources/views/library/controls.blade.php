@@ -57,6 +57,11 @@
                 @endforeach
 
             </select>
+            @error('status')
+            <p class="form-error" role="alert">
+                {{ $message }}
+            </p>
+            @enderror
 
             <button type="submit"
                     class="library-button">

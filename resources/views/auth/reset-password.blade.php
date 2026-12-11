@@ -10,14 +10,14 @@
 
     <link rel="stylesheet"
           href="{{ asset('css/auth.css') }}">
+    <script src="{{ asset('nekomang/js/theme.js') }}"></script>
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/theme.css') }}">
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/layout.css') }}">
+    <link rel="stylesheet" href="{{ asset('nekomang/css/custom/header.css') }}">
 </head>
 <body>
 
-<header class="header">
-    <a href="{{ route('home') }}" class="logo">
-        NekoMang
-    </a>
-</header>
+@include('partials.header')
 
 <main class="auth-container">
 
@@ -132,5 +132,6 @@
     &copy; {{ date('Y') }} NekoMang
 </footer>
 
+    <script src="{{ asset('nekomang/js/header.js') }}" defer></script>
 </body>
 </html>

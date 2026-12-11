@@ -684,3 +684,73 @@
         transform: none;
     }
 }
+
+/* NekoMang catalog search */
+
+.catalog-search-panel {
+    margin-bottom: 24px;
+}
+
+.catalog-search-form {
+    display: flex;
+    gap: 12px;
+    width: 100%;
+}
+
+.catalog-search-form input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 12px 16px;
+    background: #FFFFFF;
+    color: #1A1A2E;
+    border: 1px solid #D9D9D9;
+    border-radius: 8px;
+    font: inherit;
+}
+
+.catalog-search-form input:focus {
+    border-color: #FF6B6B;
+    outline: 2px solid rgba(255, 107, 107, 0.25);
+}
+
+.catalog-search-form button {
+    min-height: 48px;
+    padding: 12px 32px;
+    background: #FF6B6B;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.catalog-search-form button:hover {
+    background: #E85C5C;
+}
+
+html[data-site-theme="warm"] .catalog-search-form input[type="search"] {
+    background: #352C24;
+    color: #F1E5D8;
+    border-color: #695747;
+}
+
+html[data-site-theme="warm"] .catalog-search-form input::placeholder {
+    color: #BDAA97;
+}
+
+html[data-site-theme="warm"] .catalog-search-form button {
+    background: #E9A16F;
+    color: #211C18;
+}
+
+@media (max-width: 480px) {
+    .catalog-search-form {
+        flex-direction: column;
+    }
+
+    .catalog-search-form button {
+        width: 100%;
+    }
+}

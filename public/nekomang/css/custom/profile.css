@@ -449,3 +449,58 @@
     }
 
 }
+/* ==========================================
+   Валидация настроек профиля
+   ========================================== */
+
+.profile-edit-page .form-error {
+    display: block;
+    margin-top: 6px;
+    color: #B42318;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.profile-edit-page .form-error[hidden] {
+    display: none !important;
+}
+
+.profile-edit-page input[aria-invalid="true"] {
+    border-color: #DC4444 !important;
+}
+
+.profile-edit-page input[aria-invalid="true"]:focus {
+    box-shadow: 0 0 0 2px rgba(220, 68, 68, 0.15);
+}
+
+.profile-edit-page .profile-button:disabled {
+    background: #D4D4D4 !important;
+    color: #666666 !important;
+    border-color: transparent !important;
+    cursor: not-allowed;
+    opacity: 1;
+}
+
+.profile-edit-page input[type="checkbox"][aria-invalid="true"] {
+    outline: 2px solid #DC4444;
+    outline-offset: 2px;
+}
+
+/* Тёплая тёмная тема */
+
+html[data-site-theme="warm"] .profile-edit-page .form-error {
+    color: #FFB5A7 !important;
+}
+
+html[data-site-theme="warm"] .profile-edit-page input[aria-invalid="true"] {
+    border-color: #FF9B8F !important;
+}
+
+html[data-site-theme="warm"] .profile-edit-page .profile-button:disabled {
+    background: #51463C !important;
+    color: #C9B9A8 !important;
+}
+
+html[data-site-theme="warm"] .profile-edit-page input[type="checkbox"][aria-invalid="true"] {
+    outline-color: #FF9B8F;
+}

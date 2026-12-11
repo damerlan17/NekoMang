@@ -73,6 +73,41 @@
             </p>
         </section>
 
+        <section class="catalog-search-panel">
+
+            <form action="{{ route('catalog.index') }}"
+                  method="GET"
+                  class="catalog-search-form"
+                  role="search">
+
+                @if ($genre !== '')
+                    <input type="hidden" name="genre" value="{{ $genre }}">
+                @endif
+
+                @if ($status !== '')
+                    <input type="hidden" name="status" value="{{ $status }}">
+                @endif
+
+                <input type="hidden" name="sort" value="{{ $sort }}">
+
+                <input type="search"
+                       id="catalog-search"
+                       name="search"
+                       value="{{ $search }}"
+                       maxlength="100"
+                       aria-label="Поиск манги"
+                       placeholder="Введите название манги..."
+                       autocomplete="off">
+
+                <button type="submit">
+                    Найти
+                </button>
+
+            </form>
+
+        </section>
+
+
         {{-- Catalog filters --}}
 
         <section

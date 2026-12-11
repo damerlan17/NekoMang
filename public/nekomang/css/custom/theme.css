@@ -1128,3 +1128,149 @@ html[data-site-theme="warm"] .admin-body .admin-theme-toggle .admin-theme-sun {
         height: 36px;
     }
 }
+
+/* ==========================================
+   Тёмная тема — авторизация и регистрация
+   ========================================== */
+
+html[data-site-theme="warm"] body:has(.auth-container) {
+    background-color: #211C18 !important;
+    color: #F1E5D8 !important;
+    color-scheme: dark;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .header,
+html[data-site-theme="warm"] body:has(.auth-container) .footer {
+    background-color: #2C241E !important;
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] .auth-container {
+    background-color: #211C18 !important;
+}
+
+html[data-site-theme="warm"] .auth-card {
+    background-color: #352C24 !important;
+    color: #F1E5D8 !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+}
+
+html[data-site-theme="warm"] .auth-card h1,
+html[data-site-theme="warm"] .auth-card h2,
+html[data-site-theme="warm"] .auth-card label {
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .subtitle {
+    color: #BDAA97 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .form-group input {
+    background-color: #29221C !important;
+    color: #F1E5D8 !important;
+    border-color: #695747 !important;
+}
+
+html[data-site-theme="warm"] .auth-card input::placeholder {
+    color: #BDAA97 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .form-group input:focus {
+    border-color: #E9A16F !important;
+    box-shadow: 0 0 0 2px rgba(233, 161, 111, 0.15);
+}
+
+html[data-site-theme="warm"] .auth-card input.field-invalid,
+html[data-site-theme="warm"] .auth-card input[aria-invalid="true"] {
+    border-color: #FF9B8F !important;
+}
+
+html[data-site-theme="warm"] .auth-card .error,
+html[data-site-theme="warm"] .auth-card .validation-error {
+    color: #FFB5A7 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .error-summary {
+    background-color: #422923 !important;
+    color: #FFB5A7 !important;
+    border-color: #B66A5B !important;
+}
+
+html[data-site-theme="warm"] .auth-card .success-message {
+    background-color: #294536 !important;
+    color: #A7E5B5 !important;
+    border-color: #527A60 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .checkbox-group {
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] .auth-card input[type="checkbox"] {
+    accent-color: #E9A16F;
+}
+
+html[data-site-theme="warm"] .auth-card .submit-button:not(:disabled) {
+    background-color: #E9A16F !important;
+    color: #211C18 !important;
+}
+
+html[data-site-theme="warm"] .auth-card .submit-button:not(:disabled):hover {
+    background-color: #F2B58B !important;
+}
+
+html[data-site-theme="warm"] .auth-card .submit-button:disabled {
+    background-color: #51463C !important;
+    color: #C9B9A8 !important;
+    cursor: not-allowed;
+}
+
+html[data-site-theme="warm"] .auth-card .auth-link,
+html[data-site-theme="warm"] .auth-card .checkbox-group span {
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] .auth-card a,
+html[data-site-theme="warm"] body:has(.auth-container) .logo {
+    color: #E9A16F !important;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) :focus-visible {
+    outline-color: #E9A16F !important;
+}
+
+/* Общий хедер на страницах авторизации */
+
+body:has(.auth-container) .site-header {
+    flex-shrink: 0;
+}
+
+body:has(.auth-container) .auth-container {
+    flex: 1 0 auto;
+}
+
+body:has(.auth-container) .header-inner {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .site-header {
+    background-color: #2C241E !important;
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .site-logo {
+    color: #E9A16F !important;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .header-link {
+    color: #F1E5D8 !important;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .header-link:hover {
+    color: #E9A16F !important;
+}
+
+html[data-site-theme="warm"] body:has(.auth-container) .header-menu-toggle span {
+    background-color: #F1E5D8 !important;
+}

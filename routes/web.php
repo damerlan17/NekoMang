@@ -158,3 +158,5 @@ require __DIR__ . '/chapters.php';
 
 require __DIR__ . '/reviews.php';
 require __DIR__ . '/management.php';
+
+Route::view('/about', 'about')->name('about');
