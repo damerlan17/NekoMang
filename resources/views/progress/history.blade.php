@@ -9,47 +9,82 @@
             ->get();
     @endphp
 
-    <section class="profile-section"
-             style="margin-top: 24px; margin-bottom: 32px;">
-
-        <h2 class="profile-section-title">
-            История чтения
-        </h2>
+    <section class="reading-history">
 
         @forelse ($history as $progress)
 
             @php
+                $manga = $progress->manga;
+
                 $position = \App\Support\ReadingPosition::from($progress);
+
+                $hasCover = $manga->cover
+                    && \Illuminate\Support\Facades\Storage::disk('public')
+                        ->exists($manga->cover);
             @endphp
 
-            <article class="profile-card reading-history-item">
+            <article class="reading-history-card">
 
-                <h3>
-                    <a href="{{ route('manga.show', [
-                        'manga' => $progress->manga->slug,
-                    ]) }}">
-                        {{ $progress->manga->title }}
-                    </a>
-                </h3>
+                <a class="reading-history-cover"
+                   href="{{ route('manga.show', $manga->slug) }}">
 
-                @include('progress.position', [
-                    'position' => $position,
-                ])
+                    @if ($hasCover)
 
-                <p class="profile-muted">
-                    Последнее открытие:
-                    {{ $progress->updated_at?->format('d.m.Y H:i') }}
-                </p>
+                        <img
+                            src="{{ asset('storage/' . $manga->cover) }}"
+                            alt="{{ $manga->title }}"
+                            loading="lazy"
+                        >
+
+                    @else
+
+                        <div class="reading-history-placeholder">
+                            NekoMang
+                            <small>Нет обложки</small>
+                        </div>
+
+                    @endif
+
+                </a>
+
+                <div class="reading-history-content">
+
+                    <h3>
+                        <a href="{{ route('manga.show', $manga->slug) }}">
+                            {{ $manga->title }}
+                        </a>
+                    </h3>
+
+                    @include('progress.position', [
+                        'position' => $position,
+                    ])
+
+                    <p class="reading-history-date">
+                        Последнее чтение:
+                        {{ $progress->updated_at?->format('d.m.Y H:i') }}
+                    </p>
+
+                </div>
 
             </article>
 
         @empty
 
-            <p>История чтения пока пуста.</p>
+            <div class="reading-history-empty">
 
-            <a href="{{ route('catalog.index') }}">
-                Перейти в каталог
-            </a>
+                <h2>История чтения пока пуста</h2>
+
+                <p>
+                    Начните читать мангу, чтобы здесь
+                    появились ваши произведения.
+                </p>
+
+                <a class="library-button"
+                   href="{{ route('catalog.index') }}">
+                    Перейти в каталог
+                </a>
+
+            </div>
 
         @endforelse
 

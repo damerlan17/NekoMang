@@ -1,106 +1,46 @@
-
 <footer class="site-footer">
 
     <div class="layout-container footer-inner">
 
-        {{-- Авторские права --}}
         <p class="footer-copyright">
-            &copy; {{ now()->year }} NekoMang —
-            Все права защищены
+            &copy; {{ now()->year }} NekoMang — Все права защищены
         </p>
 
-        {{-- Навигация подвала --}}
-        <nav class="footer-navigation"
-             aria-label="Навигация в подвале сайта">
+        <nav class="footer-navigation" aria-label="Навигация в подвале">
 
-            {{-- О нас --}}
-            @if (Route::has('about'))
+            <a class="footer-link" href="{{ route('home') }}">
+                Главная
+            </a>
 
-                <a href="{{ route('about') }}"
-                   class="footer-link {{ request()->routeIs('about') ? 'is-active' : '' }}">
-                    О нас
-                </a>
+            <a class="footer-link" href="{{ route('catalog.index') }}">
+                Каталог
+            </a>
 
-            @else
+            <a class="footer-link" href="{{ route('home') }}#popular-manga-title">
+                Популярное
+            </a>
 
-                <span class="footer-link is-disabled"
-                      aria-disabled="true"
-                      title="Страница находится в разработке">
-                    О нас
-                </span>
+            <a class="footer-link" href="{{ route('home') }}#new-manga-title">
+                Новинки
+            </a>
 
-            @endif
-
-            {{-- Библиотека --}}
-            @if (Route::has('library.index'))
-
-                <a href="{{ route('library.index') }}"
-                   class="footer-link {{ request()->routeIs('library.*') ? 'is-active' : '' }}">
-                    Библиотека
-                </a>
-
-            @else
-
-                <span class="footer-link is-disabled"
-                      aria-disabled="true"
-                      title="Раздел находится в разработке">
-                    Библиотека
-                </span>
-
-            @endif
-
-            {{-- Избранное --}}
-            @if (Route::has('favorites.index'))
-
-                <a href="{{ route('favorites.index') }}"
-                   class="footer-link {{ request()->routeIs('favorites.*') ? 'is-active' : '' }}">
-                    Избранное
-                </a>
-
-            @else
-
-                <span class="footer-link is-disabled"
-                      aria-disabled="true"
-                      title="Раздел находится в разработке">
-                    Избранное
-                </span>
-
-            @endif
-
-            {{-- Каталог --}}
-            @if (Route::has('catalog.index'))
-
-                <a href="{{ route('catalog.index') }}"
-                   class="footer-link {{ request()->routeIs('catalog.*') ? 'is-active' : '' }}">
-                    Каталог
-                </a>
-
-            @else
-
-                <span class="footer-link is-disabled"
-                      aria-disabled="true"
-                      title="Каталог находится в разработке">
-                    Каталог
-                </span>
-
-            @endif
-
-            {{-- Авторизация --}}
             @guest
-
-                <a href="{{ route('login') }}"
-                   class="footer-link">
+                <a class="footer-link" href="{{ route('login') }}">
                     Войти
                 </a>
-
             @else
-
-                <a href="{{ route('profile.index') }}"
-                   class="footer-link {{ request()->routeIs('profile.*') ? 'is-active' : '' }}">
-                    Личный кабинет
+                <a class="footer-link" href="{{ route('library.index') }}">
+                    Моя библиотека
                 </a>
-
             @endguest
+
+            @if(Route::has('about'))
+                <a class="footer-link" href="{{ route('about') }}">
+                    О нас
+                </a>
+            @else
+                <span class="footer-link">О нас</span>
+            @endif
 
         </nav>
 

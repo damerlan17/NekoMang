@@ -66,70 +66,71 @@
 
                 </div>
 
-                <nav class="library-navigation"
-                     aria-label="Личные разделы">
+                <nav class="library-navigation" aria-label="Личные разделы">
 
-                    <a href="{{ route('profile.index') }}">
-                        Личный кабинет
-                    </a>
+    <a href="{{ route('library.index') }}"
+       @class([
+    'library-nav-active' =>
+        !in_array(request('section'), ['favorites', 'history'], true)
+])>
+        Моя библиотека
+    </a>
 
-                    <a href="{{ route('library.index') }}"
-                       class="library-nav-active"
-                       aria-current="page">
+    <a href="{{ route('library.index', [
+    'section' => 'favorites'
+]) }}"
+   @class([
+       'library-nav-active' =>
+           request('section') === 'favorites'
+   ])>
+        Избранное
+    </a>
 
-                        Моя библиотека
+    <a href="{{ route('library.index', ['section' => 'history']) }}"
+   @class(['library-nav-active' => request('section') === 'history'])>
+        История чтения
+    </a>
 
-                    </a>
+    <a href="{{ route('profile.edit') }}">
+        Настройки профиля
+    </a>
 
-                    @if (Route::has('favorites.index'))
+    @if($user->isAdmin())
+        <a href="{{ route('admin.dashboard') }}">
+            Панель администратора
+        </a>
+    @endif
 
-                        <a href="{{ route('favorites.index') }}">
-                            Избранное
-                        </a>
+    <form method="POST" action="{{ route('logout') }}">
+        @csrf
 
-                    @else
+        <button type="submit" class="library-logout">
+            Выйти из аккаунта
+        </button>
+    </form>
 
-                        <span class="library-nav-disabled">
-                        Избранное
-                    </span>
-
-                    @endif
-
-                    <a href="{{ route('library.index', [
-                    'status' => 'reading',
-                ]) }}">
-                        Читаемое
-                    </a>
-
-                    <a href="{{ route('library.index', [
-                    'status' => 'completed',
-                ]) }}">
-                        Прочитанное
-                    </a>
-
-                    <a href="{{ route('profile.edit') }}">
-                        Настроить профиль
-                    </a>
-
-                    <form action="{{ route('logout') }}"
-                          method="POST">
-
-                        @csrf
-
-                        <button type="submit"
-                                class="library-logout">
-                            Выход
-                        </button>
-
-                    </form>
-
-                </nav>
+</nav>
 
             </aside>
 
             {{-- Основная часть библиотеки --}}
 
             <section class="library-content">
+
+    @if (request('section') === 'favorites')
+
+        @include('library.favorites')
+
+    @elseif (request('section') === 'history')
+
+        <div class="library-heading">
+            <h1>История чтения</h1>
+        </div>
+
+        @include('progress.history', ['user' => $user])
+
+    @else
+
 
                 <div class="library-heading">
 
@@ -202,21 +203,13 @@
                 @if ($entries->count())
 
                     <div class="library-grid">
-                        @php
-                            $readingPositions = $user->readingProgress()
-                                ->whereIn('manga_id', $entries->pluck('manga_id'))
-                                ->with(['chapterPage.chapter', 'manga'])
-                                ->get()
-                                ->keyBy('manga_id');
-                        @endphp
+                        
                         @foreach ($entries as $entry)
 
                             @php
                                 $manga = $entry->manga;
 
-                                $position = \App\Support\ReadingPosition::from(
-                                    $readingPositions->get($manga->id)
-                                );
+                                
                             @endphp
 
                             <article class="library-card">
@@ -284,63 +277,11 @@
                                         ) }}
 
                                     </p>
-                                    @include('progress.position', ['position' => $position])
+                                    
 
-                                    <form action="{{ route('library.store', [
-                                            'manga' => $manga->slug,
-                                        ]) }}"
-                                          method="POST"
-                                          class="library-form">
+                                    
 
-                                        @csrf
-
-                                        <label for="status-{{ $entry->id }}">
-                                            Статус чтения
-                                        </label>
-
-                                        <select id="status-{{ $entry->id }}"
-                                                name="status"
-                                                required>
-
-                                            @foreach ($statuses as $value => $label)
-
-                                                <option value="{{ $value }}"
-                                                    @selected($entry->status === $value)>
-
-                                                    {{ $label }}
-
-                                                </option>
-
-                                            @endforeach
-
-                                        </select>
-
-                                        <button type="submit"
-                                                class="library-button">
-
-                                            Сохранить
-
-                                        </button>
-
-                                    </form>
-
-                                    <form action="{{ route('library.destroy', [
-                                            'manga' => $manga->slug,
-                                        ]) }}"
-                                          method="POST"
-                                          class="library-form">
-
-                                        @csrf
-                                        @method('DELETE')
-
-                                        <button type="submit"
-                                                class="library-button library-button-remove">
-
-                                            Удалить
-
-                                        </button>
-
-                                    </form>
+                                    
 
                                 </div>
 
@@ -413,10 +354,15 @@
 
                 @endif
 
-            </section>
+            
+    @endif
+</section>
 
         </div>
 
     </div>
+
+
+
 
 @endsection

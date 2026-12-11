@@ -758,7 +758,7 @@ a.admin-table-title:hover {
         padding-bottom: 12px;
     }
 
-    .admin-body.admin-js:not(.admin-menu-open)
+    .admin-body.admin-js:not(.admin-menu-open),
     .admin-sidebar {
         display: none;
     }
@@ -866,4 +866,469 @@ a.admin-table-title:hover {
         animation: none !important;
     }
 
+}
+
+/* Оформление панели управления */
+
+.admin-body {
+    --admin-background: var(--nm-bg, #f5f5f5);
+    --admin-sidebar: var(--nm-header, #1a1a2e);
+    --admin-accent: var(--nm-accent, #ff6b6b);
+    --admin-text: var(--nm-text, #1a1a2e);
+    --admin-muted: var(--nm-muted, #777777);
+    --admin-border: var(--nm-border, #dddddd);
+    --admin-white: var(--nm-card, #ffffff);
+
+    --admin-sidebar-width: 220px;
+    --admin-radius: 5px;
+
+    font-size: 14px;
+}
+
+.admin-content {
+    max-width: 1400px;
+    padding: 24px;
+}
+
+.admin-page-title {
+    font-size: 26px;
+    margin: 0 0 20px;
+}
+
+.admin-sidebar {
+    padding: 20px 12px;
+}
+
+.admin-brand {
+    padding: 8px 12px 24px;
+}
+
+.admin-brand-name {
+    font-size: 24px;
+}
+
+.admin-brand-description {
+    font-size: 12px;
+    letter-spacing: 0;
+    color: #cccccc;
+}
+
+.admin-navigation {
+    gap: 4px;
+}
+
+.admin-navigation-label {
+    font-size: 12px;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: normal;
+}
+
+.admin-nav-link {
+    min-height: 40px;
+    padding: 10px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    transition: none;
+}
+
+.admin-nav-link.is-active {
+    color: var(--nm-accent-text, #1a1a2e);
+}
+
+.admin-nav-icon,
+.admin-sidebar-bottom,
+.admin-header-caption {
+    display: none;
+}
+
+.admin-header {
+    min-height: 60px;
+    padding: 12px 24px;
+}
+
+.admin-header-heading strong {
+    font-size: 17px;
+}
+
+.admin-user-info small {
+    font-size: 12px;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.admin-panel {
+    padding: 18px;
+    border-radius: 5px;
+    box-shadow: none;
+}
+
+.admin-panel h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.admin-section {
+    margin-bottom: 20px;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    color: var(--admin-text);
+}
+
+.admin-table th {
+    background: var(--nm-hover, #eeeeee);
+    color: var(--admin-text);
+    text-align: left;
+    font-weight: 600;
+}
+
+.admin-table th,
+.admin-table td {
+    padding: 12px;
+    border-bottom: 1px solid var(--admin-border);
+}
+
+.admin-table tbody tr:hover {
+    background: var(--nm-hover, #f5f5f5);
+}
+
+.admin-table a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.admin-button {
+    min-height: 36px;
+    padding: 8px 14px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 500;
+    box-shadow: none;
+    transition: none;
+}
+
+.admin-button-primary {
+    color: var(--nm-accent-text, #1a1a2e);
+}
+
+.admin-button-secondary {
+    background: var(--admin-white);
+    border-color: var(--admin-border);
+    color: var(--admin-text);
+}
+
+.admin-footer {
+    font-size: 12px;
+    padding: 14px 24px;
+}
+
+.admin-body input,
+.admin-body select,
+.admin-body textarea {
+    border-radius: 4px;
+}
+
+.admin-body .crud-field input,
+.admin-body .crud-field select,
+.admin-body .crud-field textarea {
+    background: var(--nm-input, #ffffff);
+    color: var(--admin-text);
+    border-color: var(--admin-border);
+}
+
+@media (max-width: 768px) {
+    .admin-content {
+        padding: 14px;
+    }
+
+    .admin-header {
+        padding: 12px;
+    }
+
+    .admin-panel {
+        padding: 12px;
+    }
+}
+
+/* Простое оформление административной панели */
+
+.admin-body {
+    font-size: 14px;
+}
+
+.admin-body .admin-content {
+    max-width: none;
+    padding: 24px;
+}
+
+.admin-body h1 {
+    font-size: 25px;
+    font-weight: 600;
+}
+
+.admin-body h2 {
+    font-size: 18px;
+}
+
+.admin-body h3 {
+    font-size: 16px;
+}
+
+.admin-body .admin-panel {
+    padding: 16px;
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.admin-body .crud-heading {
+    margin-bottom: 20px;
+}
+
+.admin-body .crud-heading p {
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+/* Таблицы */
+
+.admin-body .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.admin-body .admin-table th {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.admin-body .admin-table th,
+.admin-body .admin-table td {
+    padding: 10px 12px;
+    vertical-align: middle;
+}
+
+.admin-body .admin-table td a {
+    text-decoration: none;
+}
+
+.admin-body .admin-table td a:hover {
+    text-decoration: underline;
+}
+
+/* Кнопки */
+
+.admin-body .admin-button {
+    min-height: 34px;
+    padding: 7px 12px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    box-shadow: none;
+    transition: none;
+    text-decoration: none !important;
+}
+
+.admin-body .admin-button:hover {
+    transform: none;
+}
+
+/* Кнопка возвращения на сайт */
+
+.admin-body .admin-header .admin-site-link {
+    background: transparent !important;
+    color: #ffffff !important;
+    border: 1px solid #777777 !important;
+}
+
+.admin-body .admin-header .admin-site-link:hover {
+    background: rgba(255, 255, 255, 0.1) !important;
+}
+
+/* Боковое меню */
+
+.admin-body .admin-nav-link {
+    font-size: 14px;
+    border-radius: 4px;
+    min-height: 38px;
+    transition: none;
+}
+
+/* Обложки в таблице манги */
+
+.admin-body .crud-cover,
+.admin-body .crud-cover-placeholder {
+    width: 48px;
+    height: 65px;
+    border-radius: 3px;
+    object-fit: cover;
+}
+
+.admin-body .crud-manga-info {
+    gap: 12px;
+}
+
+/* Жанры */
+
+.admin-body .genre-admin-slug {
+    background: transparent !important;
+    color: var(--admin-text) !important;
+    border: none !important;
+    padding: 0;
+    font-size: 13px;
+}
+
+.admin-body .genre-admin-count,
+.admin-body .chapter-count {
+    background: transparent !important;
+    color: var(--admin-text) !important;
+    border: none !important;
+    padding: 0;
+    min-width: 0;
+    font-weight: 400;
+}
+
+/* Действия с главами */
+
+.admin-body .chapter-actions {
+    gap: 6px;
+}
+
+.admin-body .chapter-delete-details {
+    padding: 7px 10px;
+    border-radius: 4px;
+    margin-top: 6px;
+}
+
+.admin-body .chapter-delete-details summary {
+    font-size: 13px;
+    cursor: pointer;
+}
+
+/* Формы */
+
+.admin-body .crud-field input,
+.admin-body .crud-field select,
+.admin-body .crud-field textarea,
+.admin-body .chapter-field input,
+.admin-body .chapter-field select,
+.admin-body .management-field input,
+.admin-body .management-field select {
+    border-radius: 4px;
+    font-size: 14px;
+    padding: 9px 12px;
+    min-height: 36px;
+    box-shadow: none;
+}
+
+.admin-body .crud-field label,
+.admin-body .chapter-field label,
+.admin-body .management-field label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* Компактная статистика пользователей и отзывов */
+
+.admin-body .management-stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.admin-body .management-stat {
+    display: flex;
+    flex: 1 1 200px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 12px 16px !important;
+    min-height: 0;
+    border-radius: 4px !important;
+    box-shadow: none !important;
+    background: var(--admin-white) !important;
+    border: 1px solid var(--admin-border);
+}
+
+.admin-body .management-stat span {
+    font-size: 13px;
+    color: var(--admin-muted);
+}
+
+.admin-body .management-stat strong {
+    margin: 0;
+    font-size: 18px !important;
+    color: var(--admin-text);
+}
+
+/* Пользователи */
+
+.admin-body .management-avatar {
+    width: 34px;
+    height: 34px;
+}
+
+.admin-body .management-role {
+    padding: 4px 8px;
+    font-size: 12px;
+    border-radius: 4px;
+}
+
+/* Отзывы */
+
+.admin-body .management-review-list {
+    gap: 12px;
+}
+
+.admin-body .management-review {
+    padding: 16px;
+}
+
+.admin-body .management-review-header {
+    margin-bottom: 12px;
+}
+
+.admin-body .management-review-comment {
+    min-height: 0;
+    padding: 12px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-size: 14px;
+    line-height: 1.5;
+    background: var(--admin-background);
+    color: var(--admin-text);
+}
+
+.admin-body .management-review-rating {
+    font-size: 14px;
+}
+
+.admin-body .management-result {
+    font-size: 13px;
+    padding: 8px 0;
+}
+
+/* Адаптация под небольшие экраны */
+
+@media (max-width: 768px) {
+    .admin-body .admin-content {
+        padding: 12px;
+    }
+
+    .admin-body .management-stat {
+        flex-basis: 100%;
+    }
+
+    .admin-body .admin-table-wrapper {
+        overflow-x: auto;
+    }
 }

@@ -908,3 +908,103 @@
         animation: none;
     }
 }
+
+/* Desktop proportions: original NekoMang prototype */
+@media (min-width: 1001px) {
+    .site-header { padding: 0; min-height: 100px; display: flex; align-items: center; }
+    .site-header .header-inner { width: 95%; max-width: none; min-height: 100px; }
+    .site-header .site-logo { font-size: 27px; }
+    .site-header .header-link { font-size: 16px; }
+}
+
+/* Figma header */
+
+.site-header {
+    background: #1A1A2E;
+    color: #FFFFFF;
+}
+
+.site-header .site-logo {
+    color: #FF6B6B;
+    font-size: 27px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-header .header-link,
+.site-header .header-login-button {
+    color: #FFFFFF;
+    background: transparent;
+    border: none;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 400;
+    padding: 8px 0;
+    min-width: 0;
+    box-shadow: none;
+}
+
+.site-header .header-link:hover,
+.site-header .header-login-button:hover {
+    color: #FF6B6B;
+    background: transparent;
+}
+
+.site-header .header-link::after {
+    display: none;
+}
+
+.site-header .header-avatar {
+    width: 30px;
+    height: 30px;
+    background: #FF6B6B;
+}
+
+.site-header .header-username {
+    font-size: 15px;
+}
+
+@media (min-width: 1001px) {
+
+    .site-header {
+        min-height: 89px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    .site-header .header-inner {
+        width: 91.5%;
+        max-width: none;
+        min-height: 89px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .site-header .header-navigation {
+        flex: 0 1 auto;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        margin-left: auto;
+        gap: 22px;
+    }
+
+    .site-header .header-nav {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 22px;
+    }
+
+    .site-header .header-actions {
+        flex: 0 0 auto;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header .site-logo {
+        font-size: 23px;
+    }
+}

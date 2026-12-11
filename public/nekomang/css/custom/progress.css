@@ -1,6 +1,166 @@
-.reading-position { display: grid; gap: 8px; width: 100%; min-width: 0; }
-.reading-position p { margin: 0; font-size: 13px; color: #686875; }
-.reading-position progress { width: 100%; height: 12px; accent-color: #ff6b6b; }
-.reading-position a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px; background: #ff6b6b; color: #1a1a2e; border-radius: 6px; font-size: 14px; font-weight: 700; text-align: center; }
-.reading-history-item { margin-bottom: 12px; }
-.reading-history-item h3 { margin-top: 0; }
+/* История чтения внутри библиотеки */
+
+.reading-history {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    margin-top: 24px;
+    margin-bottom: 32px;
+}
+
+.reading-history-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 20px;
+    background: #FFFFFF;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+}
+
+.reading-history-cover {
+    display: block;
+    flex: 0 0 140px;
+    width: 140px;
+    aspect-ratio: 11 / 14;
+    overflow: hidden;
+    border-radius: 8px;
+    background: #EDEDED;
+}
+
+.reading-history-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.reading-history-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 8px;
+    color: #777777;
+    font-size: 15px;
+}
+
+.reading-history-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.reading-history-content h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0 0 18px;
+}
+
+.reading-history-content h3 a {
+    color: #1A1A2E;
+    text-decoration: none;
+}
+
+.reading-history-content h3 a:hover {
+    color: #FF6B6B;
+}
+
+.reading-history-content .reading-position {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.reading-history-content .reading-position p {
+    color: #777777;
+    font-size: 14px;
+    margin: 0;
+}
+
+.reading-history-content progress {
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border: none;
+    border-radius: 10px;
+    background: #EDEDED;
+    overflow: hidden;
+}
+
+.reading-history-content progress::-webkit-progress-bar {
+    background: #EDEDED;
+    border-radius: 10px;
+}
+
+.reading-history-content progress::-webkit-progress-value {
+    background: #FF6B6B;
+    border-radius: 10px;
+}
+
+.reading-history-content progress::-moz-progress-bar {
+    background: #FF6B6B;
+    border-radius: 10px;
+}
+
+.reading-history-content .library-button {
+    align-self: flex-start;
+    width: auto;
+    min-height: 44px;
+    padding: 12px 24px;
+    background: #FF6B6B;
+    color: #1A1A2E;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.reading-history-content .library-button:hover {
+    background: #F45757;
+}
+
+.reading-history-date {
+    color: #999999;
+    font-size: 13px;
+    margin: 16px 0 0;
+}
+
+.reading-history-empty {
+    padding: 48px 24px;
+    text-align: center;
+    background: #FFFFFF;
+    border-radius: 10px;
+}
+
+.reading-history-empty p {
+    color: #777777;
+    margin: 16px 0 24px;
+}
+
+@media (max-width: 600px) {
+    .reading-history-card {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .reading-history-cover {
+        flex-basis: 90px;
+        width: 90px;
+    }
+
+    .reading-history-content h3 {
+        font-size: 16px;
+    }
+
+    .reading-history-content .library-button {
+        width: 100%;
+        padding: 10px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .reading-history-date {
+        font-size: 11px;
+    }
+}

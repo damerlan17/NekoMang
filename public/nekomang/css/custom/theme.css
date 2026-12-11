@@ -1,0 +1,1130 @@
+/* NekoMang — Light and Warm Dark themes */
+
+:root {
+    color-scheme: light;
+
+    --nm-bg: #F5F5F5;
+    --nm-header: #1A1A2E;
+    --nm-card: #FFFFFF;
+    --nm-hover: #EDEDED;
+    --nm-input: #FFFFFF;
+    --nm-border: #DDDDDD;
+
+    --nm-text: #1A1A2E;
+    --nm-muted: #777777;
+    --nm-header-text: #FFFFFF;
+
+    --nm-accent: #FF6B6B;
+    --nm-accent-hover: #F45757;
+    --nm-accent-text: #1A1A2E;
+
+    --nm-hero: #494949;
+    --nm-danger: #B93636;
+}
+
+:root[data-site-theme="warm"] {
+    color-scheme: dark;
+
+    --nm-bg: #211C18;
+    --nm-header: #2C241E;
+    --nm-card: #352C25;
+    --nm-hover: #45382E;
+    --nm-input: #29211C;
+    --nm-border: #514236;
+
+    --nm-text: #F1E3D2;
+    --nm-muted: #BDAA97;
+    --nm-header-text: #F1E3D2;
+
+    --nm-accent: #E9A16F;
+    --nm-accent-hover: #F4B88C;
+    --nm-accent-text: #211C18;
+
+    --nm-hero: #30251E;
+    --nm-danger: #FFA08A;
+}
+
+/* =========================================
+   Основной фон
+   ========================================= */
+
+html,
+body.site-body,
+body.admin-body,
+.site-main,
+.admin-content,
+.admin-workspace {
+    background-color: var(--nm-bg);
+    color: var(--nm-text);
+}
+
+/* =========================================
+   Шапка и подвал
+   ========================================= */
+
+.site-header,
+.site-footer,
+.admin-sidebar,
+.admin-header,
+.admin-footer {
+    background: var(--nm-header) !important;
+    color: var(--nm-header-text);
+}
+
+.site-header .site-logo,
+.site-footer .footer-link {
+    color: var(--nm-accent) !important;
+}
+
+.site-header .header-link,
+.site-footer .footer-copyright {
+    color: var(--nm-header-text) !important;
+}
+
+.site-header .header-link:hover,
+.site-footer a.footer-link:hover {
+    color: var(--nm-accent-hover) !important;
+}
+
+/* =========================================
+   Переключатель темы
+   ========================================= */
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 42px;
+    height: 42px;
+    padding: 8px;
+
+    flex-shrink: 0;
+
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--nm-accent);
+
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.theme-toggle svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.theme-toggle .theme-sun {
+    display: none;
+}
+
+:root[data-site-theme="warm"] .theme-toggle .theme-sun {
+    display: block;
+}
+
+:root[data-site-theme="warm"] .theme-toggle .theme-moon {
+    display: none;
+}
+
+/* =========================================
+   Главная страница
+   ========================================= */
+
+.home-hero {
+    background: var(--nm-hero) !important;
+    color: #FFFFFF !important;
+}
+
+.home-hero h1,
+.home-hero p {
+    color: #FFFFFF !important;
+}
+
+.home-section-line {
+    background: var(--nm-accent) !important;
+}
+
+/* =========================================
+   Карточки манги и категорий
+   ========================================= */
+
+.site-main :is(
+    .home-category-card,
+    .home-manga-card,
+    .catalog-card,
+    .manga-card,
+    .category-card,
+    .library-card,
+    .library-favorite-card,
+    .favorite-card,
+    .reading-history-card
+) {
+    background: var(--nm-card) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+.site-main :is(
+    .home-category-card,
+    .home-manga-card,
+    .catalog-card,
+    .manga-card,
+    .category-card,
+    .library-card,
+    .library-favorite-card,
+    .favorite-card,
+    .reading-history-card
+) :is(h2, h3, h4, a, strong) {
+    color: var(--nm-text) !important;
+}
+
+.site-main :is(
+    .home-category-card,
+    .home-manga-card,
+    .catalog-card,
+    .library-card,
+    .favorite-card
+):hover {
+    border-color: var(--nm-accent) !important;
+}
+
+.site-main :is(
+    .home-category-card,
+    .home-manga-card,
+    .catalog-card,
+    .library-card,
+    .favorite-card
+) a:hover {
+    color: var(--nm-accent) !important;
+}
+
+/* Изображения не перекрашиваем */
+
+.site-main img {
+    filter: none;
+}
+
+/* =========================================
+   Панели и контейнеры
+   ========================================= */
+
+:is(
+    .catalog-filter-panel,
+    .catalog-active-filters,
+    .catalog-search-summary,
+    .library-sidebar,
+    .library-tabs,
+    .library-empty,
+    .library-favorites-empty,
+    .reading-history-empty,
+    .profile-section,
+    .profile-card,
+    .manga-overview,
+    .manga-section,
+    .manga-statistic,
+    .manga-chapter,
+    .reviews-section,
+    .reviews-summary,
+    .reviews-form-panel,
+    .reviews-guest,
+    .reviews-empty,
+    .favorites-hero,
+    .favorites-empty,
+    .home-empty,
+    .catalog-empty,
+    .manga-empty,
+    .neko-error-card,
+    .admin-panel
+) {
+    background: var(--nm-card) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+/* =========================================
+   Текст и заголовки
+   ========================================= */
+
+.site-main :is(h1, h2, h3, h4, label, legend),
+.admin-content :is(h1, h2, h3, h4, label, legend) {
+    color: var(--nm-text);
+}
+
+.site-main :is(
+    .home-manga-card p,
+    .catalog-card p,
+    .library-chapters,
+    .library-heading p,
+    .library-favorite-info p,
+    .reading-history-date,
+    .reading-history-content p,
+    .library-breadcrumbs,
+    .reader-breadcrumbs,
+    .reader-breadcrumbs a
+) {
+    color: var(--nm-muted) !important;
+}
+
+.site-main :is(
+    .library-card,
+    .library-sidebar,
+    .reading-history-card,
+    .manga-overview,
+    .manga-section,
+    .profile-card
+) a {
+    color: var(--nm-text);
+}
+
+/* =========================================
+   Формы
+   ========================================= */
+
+.site-main :is(input, select, textarea),
+.admin-content :is(input, select, textarea) {
+    background-color: var(--nm-input) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--nm-muted);
+}
+
+/* =========================================
+   Библиотека
+   ========================================= */
+
+.library-navigation a,
+.favorites-navigation a,
+.library-tab {
+    color: var(--nm-text) !important;
+}
+
+.library-tab,
+.favorites-navigation a {
+    background: var(--nm-hover) !important;
+}
+
+.library-navigation a:hover,
+.library-tab:hover {
+    background: var(--nm-hover) !important;
+}
+
+.library-navigation .library-nav-active,
+.library-tab-active,
+.library-tab-active:hover,
+.favorites-navigation .favorites-nav-active {
+    background: var(--nm-accent) !important;
+    color: var(--nm-accent-text) !important;
+}
+
+.library-logout {
+    color: var(--nm-danger) !important;
+}
+
+.library-logout:hover {
+    background: var(--nm-hover) !important;
+}
+
+/* =========================================
+   Жанры и дополнительные элементы
+   ========================================= */
+
+:is(
+    .catalog-card-genre,
+    .catalog-filter-tag,
+    .manga-genre,
+    .manga-button-secondary,
+    .profile-button-secondary,
+    .favorite-button,
+    .nekomang-pagination-link
+) {
+    background: var(--nm-hover) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+/* =========================================
+   Основные кнопки
+   ========================================= */
+
+:is(
+    .library-button,
+    .manga-button-primary,
+    .catalog-filter-submit,
+    .catalog-show-all,
+    .profile-button,
+    .reader-button-primary,
+    .reviews-primary,
+    .favorite-button-primary,
+    .neko-error-primary,
+    .admin-button-primary,
+    .reading-position a
+) {
+    background: var(--nm-accent) !important;
+    border-color: var(--nm-accent) !important;
+    color: var(--nm-accent-text) !important;
+}
+
+:is(
+    .library-button,
+    .manga-button-primary,
+    .catalog-filter-submit,
+    .profile-button,
+    .reader-button-primary,
+    .reviews-primary,
+    .favorite-button-primary,
+    .admin-button-primary,
+    .reading-position a
+):hover {
+    background: var(--nm-accent-hover) !important;
+}
+
+/* =========================================
+   Прогресс чтения
+   ========================================= */
+
+progress {
+    accent-color: var(--nm-accent);
+}
+
+.reading-history-content progress::-webkit-progress-bar {
+    background: var(--nm-hover);
+}
+
+.reading-history-content progress::-webkit-progress-value {
+    background: var(--nm-accent);
+}
+
+.reading-history-content progress::-moz-progress-bar {
+    background: var(--nm-accent);
+}
+
+/* =========================================
+   Читалка
+   ========================================= */
+
+.reader-container,
+.reader-container[data-theme="dark"],
+.reader-container[data-theme="light"] {
+    --reader-surface: var(--nm-card);
+    --reader-background: var(--nm-bg);
+    --reader-text: var(--nm-text);
+    --reader-muted: var(--nm-muted);
+    --reader-border: var(--nm-border);
+    --reader-hover: var(--nm-hover);
+    --reader-accent: var(--nm-accent);
+
+    background-color: var(--nm-bg);
+    color: var(--nm-text);
+}
+
+.reader-container .reader-chapter-item.is-active {
+    background: var(--nm-accent) !important;
+    border-color: var(--nm-accent) !important;
+    color: var(--nm-accent-text) !important;
+}
+
+/* =========================================
+   Дополнительные настройки тёплой темы
+   ========================================= */
+
+:root[data-site-theme="warm"] :is(
+    .home-manga-cover,
+    .catalog-card-cover,
+    .library-cover,
+    .favorite-cover,
+    .reading-history-cover,
+    .manga-cover
+) {
+    background-color: var(--nm-hover);
+}
+
+:root[data-site-theme="warm"] :is(
+    .library-button-remove,
+    .library-favorite-remove,
+    .favorite-button-remove
+) {
+    background: transparent !important;
+    border-color: var(--nm-danger) !important;
+    color: var(--nm-danger) !important;
+}
+
+/* =========================================
+   Доступность
+   ========================================= */
+
+:focus-visible {
+    outline-color: var(--nm-accent);
+}
+
+@media (max-width: 1000px) {
+    .theme-toggle {
+        width: 44px;
+        height: 44px;
+    }
+}
+/* =========================================
+   Исправление тёплой тёмной темы
+   ========================================= */
+
+/* Основной текст */
+
+:root[data-site-theme="warm"] :is(
+    .manga-container,
+    .manga-information,
+    .manga-detail-row dd,
+    .manga-statistic strong,
+    .manga-description p,
+    .manga-chapter-title,
+    .manga-chapter-name,
+    .manga-breadcrumbs [aria-current="page"],
+    .library-current-status strong,
+    .library-controls h3,
+    .profile-page,
+    .profile-stat strong,
+    .reviews-section,
+    .reviews-comment,
+    .reviews-average,
+    .reviews-user
+) {
+    color: var(--nm-text) !important;
+}
+
+/* Второстепенный текст */
+
+:root[data-site-theme="warm"] :is(
+    .manga-detail-row dt,
+    .manga-statistic-label,
+    .manga-chapter-meta,
+    .manga-chapter-total,
+    .manga-breadcrumbs,
+    .manga-breadcrumbs a,
+    .manga-chapter-unavailable,
+    .library-user p,
+    .library-muted,
+    .library-current-status,
+    .library-form label,
+    .profile-breadcrumb,
+    .profile-breadcrumb a,
+    .profile-muted,
+    .profile-field small,
+    .profile-user-info p,
+    .profile-stat span,
+    .profile-navigation-card p,
+    .profile-settings-card > p,
+    .reviews-muted,
+    .reviews-summary p
+) {
+    color: var(--nm-muted) !important;
+}
+
+/* Панели профиля и отзывов */
+
+:root[data-site-theme="warm"] :is(
+    .profile-settings-card,
+    .profile-navigation-card,
+    .profile-stat,
+    .reviews-item,
+    .reviews-delete,
+    .reviews-form-panel,
+    .manga-statistic
+) {
+    background: var(--nm-card) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+/* Аватары без фотографии */
+
+:root[data-site-theme="warm"] :is(
+    .library-avatar,
+    .profile-avatar,
+    .reviews-avatar-placeholder,
+    .manga-cover-placeholder,
+    .library-cover-placeholder,
+    .reading-history-placeholder
+) {
+    background: var(--nm-header) !important;
+    color: var(--nm-accent) !important;
+}
+
+/* Разделительные линии */
+
+:root[data-site-theme="warm"] :is(
+    .manga-detail-row,
+    .library-user,
+    .library-controls,
+    .reviews-heading,
+    .manga-section-heading,
+    .profile-section
+) {
+    border-color: var(--nm-border) !important;
+}
+
+:root[data-site-theme="warm"] .manga-section-title {
+    border-color: var(--nm-accent) !important;
+}
+
+:root[data-site-theme="warm"] :is(
+    .manga-section-title,
+    .profile-section-title,
+    .reviews-heading
+)::after {
+    background-color: var(--nm-accent) !important;
+}
+
+/* Кнопки чтения глав */
+
+:root[data-site-theme="warm"] .manga-chapter-link {
+    background: var(--nm-accent) !important;
+    color: var(--nm-accent-text) !important;
+    border-color: var(--nm-accent) !important;
+}
+
+:root[data-site-theme="warm"] .manga-chapter-link:hover {
+    background: var(--nm-accent-hover) !important;
+}
+
+/* Второстепенные кнопки */
+
+:root[data-site-theme="warm"] :is(
+    .profile-button-secondary,
+    .manga-button-secondary
+) {
+    background: var(--nm-hover) !important;
+    border-color: var(--nm-border) !important;
+    color: var(--nm-text) !important;
+}
+
+/* Загрузка аватара */
+
+:root[data-site-theme="warm"] input::file-selector-button {
+    background: var(--nm-hover);
+    border: 1px solid var(--nm-border);
+    color: var(--nm-text);
+    border-radius: 6px;
+    padding: 8px 14px;
+    cursor: pointer;
+}
+
+/* Статусы библиотеки */
+
+:root[data-site-theme="warm"] .library-status-reading {
+    background: #294536 !important;
+    color: #A7E5B5 !important;
+}
+
+:root[data-site-theme="warm"] .library-status-planned {
+    background: #303D50 !important;
+    color: #B5D2FF !important;
+}
+
+:root[data-site-theme="warm"] .library-status-completed {
+    background: #49364F !important;
+    color: #E5C5F5 !important;
+}
+
+:root[data-site-theme="warm"] .library-status-on_hold {
+    background: #50402B !important;
+    color: #F5D29A !important;
+}
+
+:root[data-site-theme="warm"] .library-status-dropped {
+    background: #502F2F !important;
+    color: #FFB5B5 !important;
+}
+
+/* Статусы произведений */
+
+:root[data-site-theme="warm"] .manga-status-ongoing {
+    background: #294536 !important;
+    color: #A7E5B5 !important;
+}
+
+:root[data-site-theme="warm"] .manga-status-completed {
+    background: #303D50 !important;
+    color: #B5D2FF !important;
+}
+
+:root[data-site-theme="warm"] .manga-status-hiatus {
+    background: #50402B !important;
+    color: #F5D29A !important;
+}
+
+:root[data-site-theme="warm"] .manga-status-cancelled {
+    background: #502F2F !important;
+    color: #FFB5B5 !important;
+}
+
+/* Рейтинг и звёзды */
+
+:root[data-site-theme="warm"] :is(
+    .manga-statistic .manga-rating,
+    .star-filled
+) {
+    color: #F5C568 !important;
+}
+
+:root[data-site-theme="warm"] .star-empty {
+    color: #857363 !important;
+}
+
+:root[data-site-theme="warm"] .reviews-rating-options label {
+    color: #857363 !important;
+}
+
+:root[data-site-theme="warm"] .reviews-rating-options input:checked ~ label,
+:root[data-site-theme="warm"] .reviews-rating-options label:hover,
+:root[data-site-theme="warm"] .reviews-rating-options label:hover ~ label {
+    color: #F5C568 !important;
+}
+
+/* Опасные действия */
+
+:root[data-site-theme="warm"] :is(
+    .profile-button-danger,
+    .reviews-danger
+) {
+    background: #813D36 !important;
+    border-color: #A65349 !important;
+    color: #FFFFFF !important;
+}
+
+:root[data-site-theme="warm"] :is(
+    .profile-danger h2,
+    .reviews-error,
+    .library-logout
+) {
+    color: var(--nm-danger) !important;
+}
+
+:root[data-site-theme="warm"] :is(
+    .profile-back-link,
+    .library-text-link
+) {
+    color: var(--nm-accent) !important;
+}
+
+/* =========================================
+   Коричневая тема административной панели
+   ========================================= */
+
+/* Убираем лишние отступы вокруг сайта */
+
+html[data-site-theme="warm"],
+html[data-site-theme="warm"] body {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #211C18 !important;
+}
+
+/* Основные цвета админки */
+
+html[data-site-theme="warm"] .admin-body {
+    --admin-background: #211C18;
+    --admin-sidebar: #2D241C;
+    --admin-white: #352C24;
+    --admin-text: #F1E3D2;
+    --admin-muted: #BDAA97;
+    --admin-border: #514438;
+    --admin-accent: #E9A16F;
+}
+
+/* Карточки статистики и другие панели */
+
+html[data-site-theme="warm"] :is(
+    .management-stat,
+    .admin-stat-card,
+    .admin-activity-card,
+    .admin-welcome,
+    .admin-panel,
+    .chapter-page-card,
+    .genre-admin-note,
+    .chapter-upload,
+    .chapter-notice
+) {
+    background: #352C24 !important;
+    color: #F1E3D2 !important;
+    border-color: #514438 !important;
+    box-shadow: none !important;
+}
+
+/* Уменьшаем карточки статистики */
+
+.management-stat {
+    padding: 16px !important;
+    border-radius: 5px !important;
+    box-shadow: none !important;
+}
+
+.management-stat strong {
+    font-size: 24px !important;
+}
+
+/* Числа в карточках */
+
+html[data-site-theme="warm"] :is(
+    .management-stat strong,
+    .chapter-admin-panel h2,
+    .chapter-field label,
+    .management-field label,
+    .chapter-title-link,
+    .genre-admin-note strong,
+    .chapter-empty h3
+) {
+    color: #F1E3D2 !important;
+}
+
+/* Второстепенный текст */
+
+html[data-site-theme="warm"] :is(
+    .management-stat span,
+    .management-muted,
+    .management-result,
+    .management-details dt,
+    .management-empty,
+    .admin-muted,
+    .admin-table-caption,
+    .chapter-field small,
+    .chapter-upload p,
+    .chapter-image-missing,
+    .chapter-empty,
+    .admin-stat-label,
+    .admin-activity-card span
+) {
+    color: #BDAA97 !important;
+}
+
+/* Числа в таблицах и названия slug */
+
+html[data-site-theme="warm"] :is(
+    .genre-admin-slug,
+    .genre-admin-count,
+    .chapter-count,
+    .chapter-section-heading span,
+    .admin-badge-neutral
+) {
+    background: #493C30 !important;
+    color: #F1E3D2 !important;
+    border-color: #5D4C3D !important;
+}
+
+html[data-site-theme="warm"] .genre-admin-count:hover {
+    background: #E9A16F !important;
+    color: #211C18 !important;
+}
+
+/* Текст отзывов */
+
+html[data-site-theme="warm"] .management-review-comment {
+    background: #28211B !important;
+    color: #F1E3D2 !important;
+    border: 1px solid #514438 !important;
+    border-radius: 5px !important;
+}
+
+html[data-site-theme="warm"] .management-review-comment * {
+    color: inherit !important;
+}
+
+html[data-site-theme="warm"] .management-manga-link {
+    color: #E9A16F !important;
+}
+
+/* Удаление глав и предупреждения */
+
+html[data-site-theme="warm"] :is(
+    .chapter-delete-details,
+    .crud-confirmation,
+    .chapter-error-summary,
+    .admin-alert-error
+) {
+    background: #422923 !important;
+    color: #FFB5A7 !important;
+    border-color: #704238 !important;
+}
+
+html[data-site-theme="warm"] .chapter-delete-details summary {
+    color: #FFB5A7 !important;
+}
+
+html[data-site-theme="warm"] :is(
+    .management-warning,
+    .genre-admin-warning,
+    .admin-alert-warning
+) {
+    background: #493923 !important;
+    color: #F5D29A !important;
+    border-color: #705635 !important;
+}
+
+/* Роли пользователей */
+
+html[data-site-theme="warm"] .management-role-admin {
+    background: #49364F !important;
+    color: #E5C5F5 !important;
+}
+
+html[data-site-theme="warm"] .management-role-reader,
+html[data-site-theme="warm"] .admin-badge-success {
+    background: #294536 !important;
+    color: #A7E5B5 !important;
+}
+
+html[data-site-theme="warm"] .admin-badge-admin {
+    background: #50382A !important;
+    color: #F5BF98 !important;
+}
+
+/* Аватары */
+
+html[data-site-theme="warm"] :is(
+    .management-avatar-placeholder,
+    .admin-avatar-placeholder
+) {
+    background: #49382B !important;
+    color: #E9A16F !important;
+}
+
+/* Боковое меню */
+
+html[data-site-theme="warm"] .admin-sidebar {
+    background: #2D241C !important;
+}
+
+html[data-site-theme="warm"] .admin-nav-link {
+    color: #F1E3D2 !important;
+}
+
+html[data-site-theme="warm"] .admin-nav-link:not(.is-disabled):hover {
+    background: #493C30 !important;
+    color: #F1E3D2 !important;
+}
+
+html[data-site-theme="warm"] .admin-nav-link.is-active,
+html[data-site-theme="warm"] .admin-nav-link.is-active:hover {
+    background: #E9A16F !important;
+    color: #211C18 !important;
+}
+
+html[data-site-theme="warm"] .admin-nav-divider {
+    background: #514438 !important;
+}
+
+html[data-site-theme="warm"] :is(
+    .admin-navigation-label,
+    .admin-brand-description,
+    .admin-user-info small
+) {
+    color: #BDAA97 !important;
+}
+
+/* Поля ввода */
+
+html[data-site-theme="warm"] .admin-body :is(
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea
+) {
+    background: #28211B !important;
+    color: #F1E3D2 !important;
+    border-color: #514438 !important;
+    color-scheme: dark;
+}
+
+html[data-site-theme="warm"] .admin-body input::placeholder,
+html[data-site-theme="warm"] .admin-body textarea::placeholder {
+    color: #BDAA97 !important;
+}
+
+html[data-site-theme="warm"] .admin-body input::file-selector-button {
+    background: #493C30 !important;
+    color: #F1E3D2 !important;
+    border: 1px solid #514438 !important;
+}
+
+/* Таблицы */
+
+html[data-site-theme="warm"] .admin-table th {
+    background: #43362B !important;
+    color: #F1E3D2 !important;
+}
+
+html[data-site-theme="warm"] .admin-table td {
+    color: #F1E3D2 !important;
+    border-color: #514438 !important;
+}
+
+html[data-site-theme="warm"] .admin-table tbody tr:hover {
+    background: #3D3228 !important;
+}
+
+/* Кнопки */
+
+.admin-body a.admin-button {
+    text-decoration: none !important;
+}
+
+html[data-site-theme="warm"] .admin-button-primary {
+    background: #E9A16F !important;
+    color: #211C18 !important;
+    border-color: #E9A16F !important;
+}
+
+html[data-site-theme="warm"] .admin-button-primary:hover {
+    background: #F2B68C !important;
+}
+
+html[data-site-theme="warm"] .admin-button-secondary {
+    background: #352C24 !important;
+    color: #F1E3D2 !important;
+    border-color: #514438 !important;
+}
+
+html[data-site-theme="warm"] .admin-button-secondary:hover {
+    background: #493C30 !important;
+}
+
+html[data-site-theme="warm"] .admin-button-danger {
+    background: #813D36 !important;
+    color: #FFFFFF !important;
+    border-color: #A65349 !important;
+}
+
+html[data-site-theme="warm"] .admin-button-danger:hover {
+    background: #A65349 !important;
+}
+
+html[data-site-theme="warm"] :is(
+    .admin-text-link,
+    .chapter-title-link:hover
+) {
+    color: #E9A16F !important;
+}
+
+/* Звёзды рейтинга */
+
+html[data-site-theme="warm"] .management-star-filled {
+    color: #F5C568 !important;
+}
+
+html[data-site-theme="warm"] .management-star-empty {
+    color: #857363 !important;
+}
+
+/* Дополнительные элементы */
+
+html[data-site-theme="warm"] :is(
+    .crud-cover,
+    .crud-cover-placeholder,
+    .chapter-page-preview,
+    .admin-stat-link,
+    .admin-stat-icon
+) {
+    background: #493C30 !important;
+    color: #F1E3D2 !important;
+}
+
+html[data-site-theme="warm"] .crud-checkbox:hover {
+    background: #493C30 !important;
+}
+
+html[data-site-theme="warm"] :is(
+    .management-error,
+    .chapter-error,
+    .crud-error,
+    .management-delete-review
+) {
+    color: #FFB5A7 !important;
+}
+/* Переключатель темы в административной панели */
+
+.admin-body .admin-header-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-body .admin-theme-toggle {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 40px;
+    height: 40px;
+    padding: 0;
+
+    background: transparent !important;
+    color: #FF6B6B !important;
+
+    border: 1px solid #494959 !important;
+    border-radius: 6px;
+
+    cursor: pointer;
+    box-shadow: none;
+}
+
+.admin-body .admin-theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.06) !important;
+    border-color: #FF6B6B !important;
+}
+
+.admin-body .admin-theme-toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+.admin-body .admin-theme-toggle .admin-theme-moon {
+    display: block !important;
+}
+
+.admin-body .admin-theme-toggle .admin-theme-sun {
+    display: none !important;
+}
+
+/* Тёплая тёмная тема */
+
+html[data-site-theme="warm"] .admin-body .admin-theme-toggle {
+    background: transparent !important;
+    color: #EBA575 !important;
+    border-color: #655346 !important;
+}
+
+html[data-site-theme="warm"] .admin-body .admin-theme-toggle:hover {
+    background: #40342A !important;
+    border-color: #EBA575 !important;
+}
+
+html[data-site-theme="warm"] .admin-body .admin-theme-toggle .admin-theme-moon {
+    display: none !important;
+}
+
+html[data-site-theme="warm"] .admin-body .admin-theme-toggle .admin-theme-sun {
+    display: block !important;
+}
+
+@media (max-width: 600px) {
+    .admin-body .admin-header-right {
+        gap: 8px;
+    }
+
+    .admin-body .admin-theme-toggle {
+        width: 36px;
+        height: 36px;
+    }
+}

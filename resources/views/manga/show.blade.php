@@ -416,7 +416,6 @@
                                 @endif
 
                             </p>
-                            @include('reviews.section', ['manga' => $manga])
                         </div>
 
                         @if (
@@ -466,6 +465,8 @@
             </div>
 
         </section>
+
+        @include('reviews.section', ['manga' => $manga])
 
     </div>
 

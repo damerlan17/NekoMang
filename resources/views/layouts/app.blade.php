@@ -43,6 +43,12 @@
 
     @stack('styles')
 
+
+    <script src="{{ asset('nekomang/js/theme.js') }}"></script>
+
+    <link rel="stylesheet"
+          href="{{ asset('nekomang/css/custom/theme.css') }}">
+
 </head>
 
 <body class="site-body @yield('body-class')">
