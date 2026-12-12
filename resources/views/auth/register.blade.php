@@ -161,7 +161,7 @@
                 <input type="password"
                        id="password"
                        name="password"
-                       placeholder="Минимум 8 символов"
+                       placeholder="От 8 символов, буквы и цифры"
                        autocomplete="new-password"
                        minlength="8"
                        maxlength="72"
@@ -390,6 +390,14 @@
         } else if (passwordLength < 8) {
 
             passwordError = 'Пароль должен содержать минимум 8 символов.';
+
+        } else if (!/\p{L}/u.test(password.value)) {
+
+            passwordError = 'Пароль должен содержать хотя бы одну букву.';
+
+        } else if (!/[0-9]/.test(password.value)) {
+
+            passwordError = 'Пароль должен содержать хотя бы одну цифру.';
 
         } else if (passwordBytes > 72) {
 

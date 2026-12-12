@@ -99,6 +99,14 @@ document.addEventListener('DOMContentLoaded', function () {
                         return 'Пароль должен содержать минимум 8 символов.';
                     }
 
+                    if (!/\p{L}/u.test(value)) {
+                        return 'Пароль должен содержать хотя бы одну букву.';
+                    }
+
+                    if (!/[0-9]/.test(value)) {
+                        return 'Пароль должен содержать хотя бы одну цифру.';
+                    }
+
                     if (new TextEncoder().encode(value).length > 72) {
                         return 'Пароль слишком длинный.';
                     }

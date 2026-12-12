@@ -19,6 +19,10 @@ return Application::configure(
             'admin' => AdminMiddleware::class,
         ]);
 
+        $middleware->web(append: [
+            'throttle:website',
+        ]);
+
         $middleware->redirectGuestsTo(
             fn () => route('login')
         );

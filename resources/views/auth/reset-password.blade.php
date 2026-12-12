@@ -132,6 +132,8 @@
     &copy; {{ date('Y') }} NekoMang
 </footer>
 
-    <script src="{{ asset('nekomang/js/header.js') }}" defer></script>
+<script src="{{ asset('nekomang/js/header.js') }}" defer></script>
+<script src="{{ asset('nekomang/js/reset-password-validation.js') }}"
+        defer></script>
 </body>
 </html>

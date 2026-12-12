@@ -61,7 +61,7 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [
         LoginController::class,
         'store',
-    ])->name('login.store');
+    ])->middleware('throttle:login-requests')->name('login.store');
 
     Route::get('/forgot-password', [
         ForgotPasswordController::class,

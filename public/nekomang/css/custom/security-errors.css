@@ -1,0 +1,75 @@
+
+.security-error-page {
+    min-height: 65vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.security-error-card {
+    width: 100%;
+    max-width: 650px;
+    padding: 48px 30px;
+    background: #ffffff;
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    text-align: center;
+    color: #1a1a2e;
+}
+
+.security-error-code {
+    font-size: clamp(70px, 12vw, 110px);
+    font-weight: 700;
+    color: #ff6b6b;
+    line-height: 1;
+    margin-bottom: 24px;
+}
+
+.security-error-card h1 {
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.security-error-card p {
+    color: #666666;
+    line-height: 1.7;
+    margin-bottom: 26px;
+}
+
+.security-error-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 46px;
+    padding: 12px 24px;
+    background: #ff6b6b;
+    color: #ffffff;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.security-error-button:hover {
+    background: #e85c5c;
+}
+
+html[data-site-theme="warm"] .security-error-card {
+    background: #352c24;
+    border-color: #695747;
+    color: #f1e5d8;
+}
+
+html[data-site-theme="warm"] .security-error-card p {
+    color: #bdaa97;
+}
+
+html[data-site-theme="warm"] .security-error-code {
+    color: #e9a16f;
+}
+
+html[data-site-theme="warm"] .security-error-button {
+    background: #e9a16f;
+    color: #211c18;
+}
+

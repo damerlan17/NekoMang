@@ -163,7 +163,7 @@ class ProfileController extends Controller
             'password' => [
                 'required',
                 'string',
-                'min:8',
+                'min:8', new \App\Rules\SecurePassword(),
                 'max:72',
                 'confirmed',
                 'different:current_password',
