@@ -1,0 +1,319 @@
+
+/* Панель модерации NekoMang */
+
+.moderation-body .moderation-panel {
+    margin-bottom: 24px;
+    padding: 24px;
+}
+
+.moderation-body .moderation-panel h2 {
+    margin: 0 0 18px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.moderation-stat-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.moderation-stat-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #dddddd;
+    color: inherit;
+    text-decoration: none;
+}
+
+.moderation-stat-row:last-child {
+    border-bottom: 0;
+}
+
+.moderation-stat-row strong {
+    font-size: 20px;
+}
+
+a.moderation-stat-row:hover {
+    color: #e05252;
+}
+
+.moderation-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.moderation-body .moderation-section-heading h2 {
+    margin: 0;
+}
+
+.moderation-recent-review {
+    padding: 18px 0;
+    border-bottom: 1px solid #dddddd;
+}
+
+.moderation-recent-review:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.moderation-recent-review p {
+    margin: 10px 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.moderation-recent-review a {
+    display: inline-block;
+    margin-top: 6px;
+}
+
+.moderation-reason {
+    min-width: 180px;
+    max-width: 350px;
+    overflow-wrap: anywhere;
+}
+
+.moderation-reason p {
+    margin: 0 0 6px;
+}
+
+.moderation-blocked-by {
+    display: block;
+    margin-top: 6px;
+}
+
+.moderation-body .management-filter {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.moderation-body .management-filter .management-field {
+    flex: 1 1 240px;
+}
+
+.moderation-body .management-review-comment {
+    overflow-wrap: anywhere;
+}
+
+.moderation-body .admin-theme-toggle {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+}
+
+/* Тёплая тёмная тема */
+
+html[data-site-theme="warm"] .moderation-body {
+    color: #f0e5da;
+}
+
+html[data-site-theme="warm"] .moderation-body .admin-panel {
+    background: #352c24;
+    border-color: #514338;
+    color: #f0e5da;
+}
+
+html[data-site-theme="warm"] .moderation-stat-row,
+html[data-site-theme="warm"] .moderation-recent-review {
+    border-color: #514338;
+}
+
+html[data-site-theme="warm"] .moderation-body .management-muted {
+    color: #c4b5a5;
+}
+
+html[data-site-theme="warm"] a.moderation-stat-row:hover {
+    color: #ff9a8b;
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 600px) {
+
+    .moderation-body .moderation-panel {
+        padding: 16px;
+        margin-bottom: 16px;
+    }
+
+    .moderation-stat-row {
+        gap: 12px;
+        padding: 14px 0;
+    }
+
+    .moderation-stat-row strong {
+        font-size: 18px;
+    }
+
+    .moderation-body .management-filter {
+        align-items: stretch;
+    }
+
+    .moderation-body .management-filter .management-field {
+        flex-basis: 100%;
+    }
+
+    .moderation-body .management-filter .admin-button {
+        flex: 1;
+    }
+
+}
+
+
+/* Действия модератора */
+
+.moderation-actions-cell {
+    min-width: 180px;
+    vertical-align: top;
+}
+
+.moderation-action {
+    max-width: 360px;
+}
+
+.moderation-action summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.moderation-action summary::-webkit-details-marker {
+    display: none;
+}
+
+.moderation-action[open] > summary {
+    margin-bottom: 12px;
+}
+
+.moderation-action-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 220px;
+    padding: 16px;
+    background: #f8f8f8;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+}
+
+.moderation-action-form p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.moderation-action-form .crud-field {
+    margin: 0;
+}
+
+.moderation-action-form textarea {
+    width: 100%;
+    min-height: 90px;
+    padding: 10px 12px;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: 13px;
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #222222;
+    resize: vertical;
+}
+
+.moderation-action-form textarea:focus {
+    outline: 2px solid #ff6b6b;
+    outline-offset: 1px;
+}
+
+.moderation-checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    cursor: pointer;
+}
+
+.moderation-checkbox input {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    margin: 2px 0 0;
+    accent-color: #ff6b6b;
+}
+
+.moderation-button-success {
+    background: #287a43;
+    color: #ffffff;
+    border: 1px solid #287a43;
+}
+
+.moderation-button-success:hover {
+    background: #206336;
+    color: #ffffff;
+}
+
+.moderation-review-actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #dddddd;
+}
+
+/* Тёплая тёмная тема */
+
+html[data-site-theme="warm"] .moderation-action-form {
+    background: #2c241e;
+    border-color: #514338;
+    color: #f0e5da;
+}
+
+html[data-site-theme="warm"] .moderation-action-form textarea {
+    background: #352c24;
+    border-color: #665448;
+    color: #f0e5da;
+}
+
+html[data-site-theme="warm"] .moderation-action-form textarea::placeholder {
+    color: #b7a89b;
+}
+
+html[data-site-theme="warm"] .moderation-review-actions {
+    border-color: #514338;
+}
+
+html[data-site-theme="warm"] .moderation-button-success {
+    background: #346b47;
+    border-color: #4a855d;
+    color: #ffffff;
+}
+
+html[data-site-theme="warm"] .moderation-button-success:hover {
+    background: #407e55;
+}
+
+@media (max-width: 600px) {
+
+    .moderation-review-actions {
+        justify-content: stretch;
+    }
+
+    .moderation-review-actions .moderation-action {
+        width: 100%;
+        max-width: none;
+    }
+
+    .moderation-action-form {
+        min-width: 0;
+    }
+
+}

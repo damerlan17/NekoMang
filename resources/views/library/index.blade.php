@@ -101,6 +101,12 @@
         </a>
     @endif
 
+        @if($user->canModerate())
+        <a href="{{ route('moderation.dashboard') }}">
+            Панель модерации
+        </a>
+    @endif
+
     <form method="POST" action="{{ route('logout') }}">
         @csrf
 

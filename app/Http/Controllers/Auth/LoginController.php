@@ -92,6 +92,33 @@ class LoginController extends Controller
                 );
         }
 
+        $user = Auth::user();
+
+        if ($user->isBlocked()) {
+
+            $reason = $user->block_reason
+                ?: 'Причина не указана.';
+
+            Auth::logout();
+
+            $request->session()->invalidate();
+
+            $request->session()->regenerateToken();
+
+            RateLimiter::hit($key, 60);
+
+            return redirect()
+                ->route('login')
+                ->withErrors([
+                    'email' =>
+                        'Ваш аккаунт заблокирован. Причина: '
+                        . $reason,
+                ])
+                ->withInput(
+                    $request->only('email')
+                );
+        }
+
         RateLimiter::clear($key);
 
         $request->session()->regenerate();

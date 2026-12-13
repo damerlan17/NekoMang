@@ -12,12 +12,17 @@ class AdminMiddleware
         Request $request,
         Closure $next
     ): Response {
-        if (!$request->user()) {
+        $user = $request->user();
+
+        if (!$user) {
             return redirect()->route('login');
         }
 
-        if (!$request->user()->isAdmin()) {
-            abort(403, 'Доступ разрешён только администраторам.');
+        if (!$user->isAdmin() || $user->isBlocked()) {
+            abort(
+                403,
+                'Доступ разрешён только администраторам.'
+            );
         }
 
         return $next($request);

@@ -82,6 +82,14 @@
                 </span>
             @endif
         @endforeach
+
+        <a href="{{ route('moderation.dashboard') }}"
+           class="admin-nav-link">
+
+            Панель модерации
+
+        </a>
+
         <div class="admin-nav-divider"></div>
         <p class="admin-navigation-label">
             Аккаунт

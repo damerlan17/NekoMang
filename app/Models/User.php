@@ -32,6 +32,8 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_blocked' => 'boolean',
+            'blocked_at' => 'datetime',
         ];
     }
 
@@ -60,8 +62,37 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
+    public function blockedBy(): BelongsTo
+    {
+        return $this->belongsTo(
+            User::class,
+            'blocked_by'
+        );
+    }
+
     public function isAdmin(): bool
     {
         return $this->role?->slug === 'admin';
+    }
+
+    public function isModerator(): bool
+    {
+        return $this->role?->slug === 'moderator';
+    }
+
+    public function isReader(): bool
+    {
+        return $this->role?->slug === 'reader';
+    }
+
+    public function isBlocked(): bool
+    {
+        return (bool) $this->is_blocked;
+    }
+
+    public function canModerate(): bool
+    {
+        return !$this->isBlocked()
+            && ($this->isAdmin() || $this->isModerator());
     }
 }

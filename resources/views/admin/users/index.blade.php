@@ -1,3 +1,4 @@
+
 @extends('admin.layouts.app')
 
 @section('title', 'Управление пользователями')
@@ -5,8 +6,10 @@
 @push('styles')
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/admin-crud.css') }}">
+
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/admin-users.css') }}">
+
     <link rel="stylesheet"
           href="{{ asset('nekomang/css/custom/pagination.css') }}">
 @endpush
@@ -32,6 +35,11 @@
         <article class="management-stat">
             <span>Читатели</span>
             <strong>{{ $readersCount }}</strong>
+        </article>
+
+        <article class="management-stat">
+            <span>Модераторы</span>
+            <strong>{{ $moderatorsCount }}</strong>
         </article>
 
         <article class="management-stat">
@@ -85,16 +93,12 @@
 
             <button type="submit"
                     class="admin-button admin-button-primary">
-
                 Найти
-
             </button>
 
             <a href="{{ route('admin.users.index') }}"
                class="admin-button admin-button-secondary">
-
                 Сбросить
-
             </a>
 
         </form>
@@ -104,9 +108,7 @@
     <section class="admin-panel">
 
         <div class="management-result">
-
             Найдено пользователей: {{ $users->total() }}
-
         </div>
 
         <div class="admin-table-wrapper">
@@ -114,16 +116,15 @@
             <table class="admin-table management-table">
 
                 <thead>
-
                 <tr>
                     <th>ID</th>
                     <th>Пользователь</th>
                     <th>Email</th>
                     <th>Роль</th>
+                    <th>Статус</th>
                     <th>Регистрация</th>
                     <th>Действия</th>
                 </tr>
-
                 </thead>
 
                 <tbody>
@@ -141,24 +142,14 @@
                                 @if ($user->avatar_url)
 
                                     <img class="management-avatar"
-                                         src="{{ asset(
-                                             'storage/' .
-                                             $user->avatar_url
-                                         ) }}"
-                                         alt="{{ $user->avatar_alt
-                                             ?: 'Аватар' }}">
+                                         src="{{ asset('storage/' . $user->avatar_url) }}"
+                                         alt="{{ $user->avatar_alt ?: 'Аватар' }}">
 
                                 @else
 
                                     <span class="management-avatar management-avatar-placeholder">
 
-                                        {{ mb_strtoupper(
-                                            mb_substr(
-                                                $user->username,
-                                                0,
-                                                1
-                                            )
-                                        ) }}
+                                        {{ mb_strtoupper(mb_substr($user->username, 0, 1)) }}
 
                                     </span>
 
@@ -174,12 +165,14 @@
 
                         <td>
 
-                            <span class="management-role {{ $user->isAdmin()
-                                ? 'management-role-admin'
-                                : 'management-role-reader' }}">
+                            <span class="management-role
+                                {{ $user->isAdmin()
+                                    ? 'management-role-admin'
+                                    : ($user->isModerator()
+                                        ? 'management-role-moderator'
+                                        : 'management-role-reader') }}">
 
-                                {{ $user->role?->name
-                                    ?? 'Не назначена' }}
+                                {{ $user->role?->name ?? 'Не назначена' }}
 
                             </span>
 
@@ -187,8 +180,24 @@
 
                         <td>
 
-                            {{ $user->created_at?->format('d.m.Y') }}
+                            @if ($user->isBlocked())
 
+                                <span class="management-status-blocked">
+                                    Заблокирован
+                                </span>
+
+                            @else
+
+                                <span class="management-status-active">
+                                    Активен
+                                </span>
+
+                            @endif
+
+                        </td>
+
+                        <td>
+                            {{ $user->created_at?->format('d.m.Y') }}
                         </td>
 
                         <td>
@@ -196,33 +205,27 @@
                             @if ((int) auth()->id() === (int) $user->id)
 
                                 <span class="management-muted">
-
                                     Ваш аккаунт
+                                </span>
 
+                            @elseif ($user->isAdmin())
+
+                                <span class="management-protected">
+                                    Аккаунт защищён
                                 </span>
 
                             @else
 
                                 <div class="management-actions">
 
-                                    <a href="{{ route(
-                                        'admin.users.edit',
-                                        $user
-                                    ) }}"
+                                    <a href="{{ route('admin.users.edit', $user) }}"
                                        class="admin-button admin-button-secondary">
-
                                         Изменить
-
                                     </a>
 
-                                    <a href="{{ route(
-                                        'admin.users.delete',
-                                        $user
-                                    ) }}"
+                                    <a href="{{ route('admin.users.delete', $user) }}"
                                        class="admin-button admin-button-danger">
-
                                         Удалить
-
                                     </a>
 
                                 </div>
@@ -237,11 +240,9 @@
 
                     <tr>
 
-                        <td colspan="6"
+                        <td colspan="7"
                             class="management-empty">
-
                             Пользователи не найдены.
-
                         </td>
 
                     </tr>
@@ -258,9 +259,7 @@
 
             <div class="management-pagination">
 
-                {{ $users->onEachSide(1)->links(
-                    'pagination.nekomang'
-                ) }}
+                {{ $users->onEachSide(1)->links('pagination.nekomang') }}
 
             </div>
 

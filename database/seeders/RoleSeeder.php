@@ -18,6 +18,10 @@ class RoleSeeder extends Seeder
                 'name' => 'Администратор',
                 'slug' => 'admin',
             ],
+            [
+                'name' => 'Модератор',
+                'slug' => 'moderator',
+            ],
         ];
 
         foreach ($roles as $role) {
