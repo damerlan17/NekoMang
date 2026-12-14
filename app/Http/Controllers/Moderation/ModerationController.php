@@ -56,7 +56,7 @@ class ModerationController extends Controller
         );
 
         $query = $this->manageableUsers($request)
-            ->with(['role', 'blockedBy']);
+            ->with('role');
 
         if ($blockedOnly) {
             $query->where('is_blocked', true);

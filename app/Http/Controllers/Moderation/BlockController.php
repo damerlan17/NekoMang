@@ -63,7 +63,6 @@ class BlockController extends Controller
             $target->is_blocked = true;
             $target->block_reason = $data['block_reason'];
             $target->blocked_at = now();
-            $target->blocked_by = $actor->id;
 
             $target->setRememberToken(Str::random(60));
 
@@ -120,7 +119,6 @@ class BlockController extends Controller
             $target->is_blocked = false;
             $target->block_reason = null;
             $target->blocked_at = null;
-            $target->blocked_by = null;
 
             $target->setRememberToken(Str::random(60));
 

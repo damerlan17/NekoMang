@@ -62,14 +62,6 @@ class User extends Authenticatable
         return $this->hasMany(Review::class);
     }
 
-    public function blockedBy(): BelongsTo
-    {
-        return $this->belongsTo(
-            User::class,
-            'blocked_by'
-        );
-    }
-
     public function isAdmin(): bool
     {
         return $this->role?->slug === 'admin';

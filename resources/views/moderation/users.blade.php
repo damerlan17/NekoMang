@@ -184,17 +184,6 @@
 
                                 </small>
 
-                                @if ($user->blockedBy)
-
-                                    <small class="moderation-blocked-by">
-
-                                        Заблокировал:
-                                        {{ $user->blockedBy->username }}
-
-                                    </small>
-
-                                @endif
-
                             @else
 
                                 —
